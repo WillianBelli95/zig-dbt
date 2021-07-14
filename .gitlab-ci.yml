@@ -1,0 +1,35 @@
+image: node:14-alpine
+
+stages:
+  - build
+  - deploy
+
+Build:
+  image: docker
+  stage: build
+  only:
+    - develop
+    - master
+  script:
+    - docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN $CI_REGISTRY
+    - docker build --pull -t $CI_REGISTRY_IMAGE:v$CI_PIPELINE_ID -f Dockerfile .
+    - docker push $CI_REGISTRY_IMAGE:v$CI_PIPELINE_ID
+
+Deploy (DEV):
+  image: registry.cubos.io/cubos/cli
+  stage: deploy
+  only:
+    - develop
+  script:
+    - zig_dev_cluster_from_env KUBERNETES_DEV_TOKEN
+    - deploy
+
+Deploy (PRD):
+  image: registry.cubos.io/cubos/cli
+  stage: deploy
+  only:
+    - master
+  when: manual
+  script:
+    - zig_prd_cluster_from_env KUBERNETES_TOKEN
+    - deploy
