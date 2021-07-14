@@ -2,28 +2,16 @@ config:
   send_anonymous_usage_stats: False
   use_colors: False
 
+# example for redshift
 zig:
   target: dev
   outputs:
     dev:
-      type: postgres
-      host: dio.ccn1e0fkrqvo.us-east-1.rds.amazonaws.com
-      user: postgres
-      password: "12345678"
-      port: 5432
-      dbname: postgres
+      type: redshift
+      host: "{{ env_var('HOST') }}"
+      port: "{{ env_var('PORT') }}"
+      user: "{{ env_var('USER') }}"
+      pass: "{{ env_var('PASSWORD') }}"
+      dbname: "{{ env_var('DB_NAME') }}"
       schema: temp
       threads: 4
-# example for redshift
-# zig:
-#   target: dev
-#   outputs:
-#     dev:
-#       type: redshift
-#       host: "{{ env_var('HOST') }}"
-#       port: "{{ env_var('PORT') }}"
-#       user: "{{ env_var('USER') }}"
-#       pass: "{{ env_var('PASSWORD') }}"
-#       dbname: "{{ env_var('DB_NAME') }}"
-#       schema: temp
-#       threads: 4

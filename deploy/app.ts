@@ -16,6 +16,6 @@ export default [
       request: "100Mi",
       limit: isPrd ? "700Mi" : "300Mi",
     },
-    secretEnvs: ["REDSHIFT"],
+    secretEnvs: ["redshift"],
   }),
 ];
