@@ -1,0 +1,85 @@
+version: 1
+
+models:
+  - name: trd_buyer_payments
+    description: >
+      Tabela que unifica as trd_buyer_pre_payments, trd_buyer_post_payments e trd_buyer_ppu_payments
+      Resume todos os pagamentos realizados por um cliente, em um place, em um evento
+    docs:
+      show: true
+    meta:
+      owner: dados
+      model_maturity: in prd
+    columns:
+      - name: id
+        description: id das tabelas trd_buyer_pre_payments ou trd_buyer_post_payments ou trd_buyer_ppu_payments
+        quote: true
+        tests:
+          - not_null
+      - name: transactionid
+        description: chave da tabela trd_transactions
+        quote: true
+        tests:
+          - not_null
+      - name: userid
+        description: chave da tabela trd_users
+        quote: true
+        tests:
+          - not_null
+      - name: type
+        description: indicação de qual o tipo de pagamento. Pré, Post ou PPU
+        quote: true
+        tests:
+          - accepted_values:
+            values: ['post','pre','ppu']
+      - name: srcid
+        description: >
+          A origem do valor dependerá do type:
+          |--------|-----------------------|
+          |  type  | origem do srcid       |
+          |--------|-----------------------|
+          | pre    | rechargeid            |
+          | post   | postpaymentid         |
+          | ppu    | creditauthorizationid |
+          |--------|-----------------------|
+        quote: true
+        tests:
+          - not_null
+      - name: transactiontype
+        description: Tipo de transação (Normal, Entrance, etc...). TODO Validar se é uma lista pré definida e fixa
+        quote: true
+        tests:
+          - not_null
+      - name: paymenttype
+        description: Tipo/finalidade de pagamento realizado (FromApp, Bonus, etc..). TODO Validar se é uma lista pré definida e fixa
+        quote: true
+        tests:
+          - not_null
+      - name: eventid
+        description: chave da tabela events
+        quote: true
+        tests:
+          - not_null
+      - name: placeid
+        description: chave da tabela places
+        quote: true
+        tests:
+          - not_null
+      - name: isrelativetotip
+        description: Flag se foi uma gorjeta ou não
+        quote: true
+      - name: paid
+        description: Flag se o valor já foi pago ou não
+        quote: true
+      - name: paidbyapp
+        description: Flag se o valor foi pago pelo app ou não
+        quote: true
+      - name: isrefunded
+        description: Flag se o valor foi estornado ou não
+        quote: true
+      - name: value
+        description: Valor pago
+        quote: true
+        tests:
+          - not_null
+      

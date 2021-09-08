@@ -1,0 +1,50 @@
+version: 1
+
+models:
+  - name: trd_user_events
+    description: >
+      Tabela que resume o valor consumido (pago e não pago) por um cliente, em um evento, em um place
+    docs:
+      show: true
+    meta:
+      owner: dados
+      model_maturity: in prd
+    columns:
+      - name: eventid
+        description: chave da tabela events
+        quote: true
+        tests:
+          - not_null
+      - name: placeid
+        description: chave da tabela places
+        quote: true
+        tests:
+          - not_null
+      - name: userid
+        description: chave da tabela trd_users
+        quote: true
+        tests:
+          - not_null
+      - name: eventdate
+        description: 
+        quote: true
+        tests:
+          - not_null
+      - name: paid
+        description: Valor total pago pelo cliente
+        quote: true
+      - name: notpaid
+        description: Valor total pendente de pagamento pelo cliente
+        quote: true
+      - name: notusedrecharges
+        description: Valor total de recarga não consumida
+        quote: true
+      - name: checkintime
+        description: Data e hora do checkin
+        quote: true
+        tests:
+          - not_null
+      - name: checkouttime
+        description: Data e hora do checkout
+        quote: true
+      
