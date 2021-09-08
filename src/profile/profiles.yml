@@ -2,39 +2,16 @@ config:
   send_anonymous_usage_stats: False
   use_colors: False
 
+# example for redshift
 zig:
   target: dev
   outputs:
     dev:
       type: redshift
-      host: "{{ env_var('REDSHIFT_HOST_DEV') }}"
-      port: "{{ env_var('REDSHIFT_PORT_DEV') }}"
-      user: "{{ env_var('REDSHIFT_USER_DEV') }}"
-      pass: "{{ env_var('REDSHIFT_PASSWORD_DEV') }}"
-      dbname: "{{ env_var('REDSHIFT_DBNAME_DEV') }}"
-      schema: sandbox
+      host: "datalake-redshift-cluster-dev.c0prxcldd7es.us-east-1.redshift.amazonaws.com"
+      port: "5439"
+      user: "dbt"
+      pass: "A123b456c7@"
+      dbname: "lakehouse_dev"
+      schema: public
       threads: 4
-
-    prd:
-      type: redshift
-      host: "{{ env_var('REDSHIFT_HOST_PRD') }}"
-      port: "{{ env_var('REDSHIFT_PORT_PRD') }}"
-      user: "{{ env_var('REDSHIFT_USER_PRD') }}"
-      pass: "{{ env_var('REDSHIFT_PASSWORD_PRD') }}"
-      dbname: "{{ env_var('REDSHIFT_DBNAME_PRD') }}"
-      schema: temp
-      threads: 4
-
-
-#zig:
-#  target: dev
-#  outputs:
-#    dev:
-#      type: redshift
-#      host: zigpay-test-dev.chv2ccvqdbb1.us-east-1.redshift.amazonaws.com
-#      user: dalake_admin
-#      password: "A123b456c7"
-#      port: 5439
-#      dbname: dev
-#      schema: sandbox
-#      threads: 4
