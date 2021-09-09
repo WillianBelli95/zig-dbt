@@ -9,7 +9,7 @@ zig:
     dev:
       type: redshift
       host: "{{ env_var('REDSHIFT_HOST') }}"
-      port: "{{ env_var('REDSHIFT_DB_PORT') }}"
+      port: 5439
       user: "{{ env_var('REDSHIFT_DB_USERNAME') }}"
       pass: "{{ env_var('REDSHIFT_DB_PASSWORD') }}"
       dbname: "{{ env_var('REDSHIFT_DATABASE') }}"
