@@ -17,8 +17,3 @@ clean-targets:
 
 models:
   materialized: view
-    rfd:
-      +schema: rfd
-
-seeds:
-  +schema: mappings
