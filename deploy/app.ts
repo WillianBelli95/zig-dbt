@@ -1,7 +1,7 @@
 import { Cron, env } from "@cubos/kube-templates";
 import { isPrd, metadata } from "./_config";
 
-const AT_05_07 = "12 14 * * *";
+const AT_05_07 = "16 14 * * *";
 
 export default [
   new Cron(metadata, {
