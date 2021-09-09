@@ -10,8 +10,8 @@ zig:
       type: redshift
       host: "datalake-redshift-cluster-dev.c0prxcldd7es.us-east-1.redshift.amazonaws.com"
       port: "5439"
-      user: "dbt"
-      pass: "A123b456c7@"
+      user: "zigpay"
+      pass: "ten&fFmKkHt!fjJH7!sDxW"
       dbname: "lakehouse_dev"
       schema: public
       threads: 4

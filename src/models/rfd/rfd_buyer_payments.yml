@@ -35,13 +35,13 @@ models:
       - name: srcid
         description: >
           A origem do valor dependerá do type:
-          |--------|-----------------------|
+          +--------+-----------------------+
           |  type  | origem do srcid       |
-          |--------|-----------------------|
+          +--------+-----------------------+
           | pre    | rechargeid            |
           | post   | postpaymentid         |
           | ppu    | creditauthorizationid |
-          |--------|-----------------------|
+          +--------+-----------------------+
         quote: true
         tests:
           - not_null
