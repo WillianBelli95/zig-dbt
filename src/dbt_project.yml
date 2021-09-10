@@ -18,6 +18,8 @@ clean-targets:
   - "dbt_modules"
 
 models:
-  materialized: view
-    rfd:
-      +schema: 'rfd'
+  rfd:
+    +enabled: true
+    +materialized: table
+    +schema: 'rfd'
+    +full_refresh: true
