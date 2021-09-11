@@ -9,8 +9,6 @@ data-paths: ["data"]
 test-paths: ["tests"]
 analysis-paths: ["analysis"]
 macro-paths: ["macros"]
-snapshot-paths: ["snapshots"]
-asset-paths: ["assets"]
 
 target-path: "target"
 clean-targets:
@@ -18,8 +16,4 @@ clean-targets:
   - "dbt_modules"
 
 models:
-  rfd:
-    +enabled: true
-    +materialized: table
-    +schema: 'rfd'
-    +full_refresh: true
+  materialized: table
