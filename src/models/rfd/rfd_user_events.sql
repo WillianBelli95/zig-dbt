@@ -6,8 +6,8 @@
 
 WITH cte_buyer_payments AS (
     SELECT eventId, userId
-        , COALESCE(sum(CASE WHEN buyer_payments.paid = 'true' THEN buyer_payments.value ELSE 0 END), 0) paid
-        , COALESCE(sum(CASE WHEN buyer_payments.paid = 'false' THEN buyer_payments.value ELSE 0 END), 0) notPaid
+        , COALESCE(sum(CASE WHEN buyer_payments.paid THEN buyer_payments.value ELSE 0 END), 0) paid
+        , COALESCE(sum(CASE WHEN NOT buyer_payments.paid THEN buyer_payments.value ELSE 0 END), 0) notPaid
     FROM {{ref('rfd_buyer_payments')}} as buyer_payments
     WHERE buyer_payments."paymentType" <> 'Bonus'
         AND buyer_payments."paymentType" <> 'MinimumConsumption'

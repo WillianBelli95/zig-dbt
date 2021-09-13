@@ -25,17 +25,17 @@ INNER JOIN spectrum.trd_transactions ON ((spectrum.trd_buyer_pre_payments.transa
 LEFT JOIN spectrum.trd_recharges ON (spectrum.trd_recharges.id = spectrum.trd_buyer_pre_payments.rechargeid))
 UNION ALL SELECT
   trd_buyer_post_payments.id
-, trd_buyer_post_payments.transactionid
-, trd_buyer_post_payments.userid
+, trd_buyer_post_payments.transactionid transactionId
+, trd_buyer_post_payments.userid userId
 , 'post' as "type"
 , trd_buyer_post_payments.postpaymentid srcId
-, trd_buyer_post_payments.transactiontype
+, trd_buyer_post_payments.transactiontype transactionType
 , 'post' as "paymentType"
-, trd_buyer_post_payments.eventid
-, trd_buyer_post_payments.placeid
-, trd_buyer_post_payments.isrelativetotip
+, trd_buyer_post_payments.eventid eventId
+, trd_buyer_post_payments.placeid placeId
+, trd_buyer_post_payments.isrelativetotip isRelativeToTip
 , case trd_buyer_post_payments.paid when 'true' then True when 'false' then False else null end as paid
-, case trd_buyer_post_payments.paidbyapp when 'true' then True when 'false' then False else null end as paidbyapp
+, case trd_buyer_post_payments.paidbyapp when 'true' then True when 'false' then False else null end as paidByApp
 , trd_transactions.isrefunded isRefunded
 , trd_buyer_post_payments.value
 FROM
