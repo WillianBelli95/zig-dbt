@@ -3,7 +3,7 @@ config:
   use_colors: False
 
 zig:
-  target: dev
+  target: prod
   outputs:
     dev:
       type: redshift
