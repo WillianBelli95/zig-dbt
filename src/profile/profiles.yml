@@ -2,7 +2,6 @@ config:
   send_anonymous_usage_stats: False
   use_colors: False
 
-# example for redshift
 zig:
   target: dev
   outputs:

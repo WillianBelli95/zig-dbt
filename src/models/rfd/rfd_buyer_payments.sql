@@ -1,9 +1,3 @@
-{{
-    config(
-        materialized='table'
-    )
-}}
-
 SELECT
   trd_buyer_pre_payments.id
 , trd_buyer_pre_payments.transactionid
@@ -14,10 +8,10 @@ SELECT
 , (CASE WHEN ((trd_recharges.bonustype = 'MinimumConsumption') AND (trd_recharges.relativeto = 'Entrance')) THEN 'MinimumConsumption' WHEN (trd_buyer_pre_payments.type = 'MinimumConsumption') THEN 'BarConsumption' ELSE trd_buyer_pre_payments.type END) paymentType
 , trd_buyer_pre_payments.eventid
 , trd_buyer_pre_payments.placeid
-, trd_buyer_pre_payments.isrelativetotip
+, case trd_buyer_pre_payments.isrelativetotip when 'true' then True else False end as isrelativetotip
 , True as paid
 , (trd_buyer_pre_payments.type = 'FromApp') paidbyapp
-, trd_transactions.isrefunded
+, case trd_transactions.isrefunded when 'true' then True else False end as isrefunded
 , trd_buyer_pre_payments.value
 FROM
   ((spectrum.trd_buyer_pre_payments
@@ -33,10 +27,10 @@ UNION ALL SELECT
 , 'post' as "paymentType"
 , trd_buyer_post_payments.eventid eventId
 , trd_buyer_post_payments.placeid placeId
-, trd_buyer_post_payments.isrelativetotip isRelativeToTip
-, case trd_buyer_post_payments.paid when 'true' then True when 'false' then False else null end as paid
-, case trd_buyer_post_payments.paidbyapp when 'true' then True when 'false' then False else null end as paidByApp
-, trd_transactions.isrefunded isRefunded
+, case trd_buyer_post_payments.isrelativetotip when 'true' then True else False end as isRelativeToTip
+, case trd_buyer_post_payments.paid when 'true' then True else False end as paid
+, case trd_buyer_post_payments.paidbyapp when 'true' then True else False end as paidByApp
+, case trd_transactions.isrefunded when 'true' then True else False end as isRefunded
 , trd_buyer_post_payments.value
 FROM
   (spectrum.trd_buyer_post_payments
@@ -51,10 +45,10 @@ UNION ALL SELECT
 , 'ppu' as "paymentType"
 , trd_buyer_ppu_payments.eventid
 , trd_buyer_ppu_payments.placeid
-, trd_buyer_ppu_payments.isrelativetotip
-, True paid
-, True paidByApp
-, trd_transactions.isrefunded
+, case trd_buyer_ppu_payments.isrelativetotip when 'true' then True else False end as isrelativetotip
+, True as paid
+, True as paidByApp
+, case trd_transactions.isrefunded when 'true' then True else False end as isrefunded
 , trd_buyer_ppu_payments.value
 FROM
   (spectrum.trd_buyer_ppu_payments
