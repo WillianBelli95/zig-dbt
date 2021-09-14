@@ -3,7 +3,7 @@ SELECT id
     , createdat
     , updatedat
     , case isdeleted when 'true' then True else False end as isdeleted
-    , isforeign when 'true' then True else False end as isforeign
+    , case isforeign when 'true' then True else False end as isforeign
     , cpf
     , email
     , resetpasstoken
@@ -11,14 +11,14 @@ SELECT id
     , phone
     , birthdate
     , gender
-    , isblocked when 'true' then True else False end as isblocked
-    , isblockedfromapp when 'true' then True else False end as isblockedfromapp
-    , hassetupcomplete when 'true' then True else False end as hassetupcomplete
+    , case isblocked when 'true' then True else False end as isblocked
+    , case isblockedfromapp when 'true' then True else False end as isblockedfromapp
+    , case hassetupcomplete when 'true' then True else False end as hassetupcomplete
     , setupcompletedat
     , "name"
-    , hasreceivedfirstcardbonus when 'true' then True else False end as hasreceivedfirstcardbonus
+    , case hasreceivedfirstcardbonus when 'true' then True else False end as hasreceivedfirstcardbonus
     , ppulimit
-    , iswaitingforcpfdata when 'true' then True else False end as iswaitingforcpfdata
+    , case iswaitingforcpfdata when 'true' then True else False end as iswaitingforcpfdata
     , "state"
     , greeting
     , blockedreason
