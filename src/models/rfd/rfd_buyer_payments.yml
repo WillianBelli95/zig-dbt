@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: trd_buyer_payments
+  - name: rfd_buyer_payments
     description: >
       Tabela que unifica as trd_buyer_pre_payments, trd_buyer_post_payments e trd_buyer_ppu_payments
       Resume todos os pagamentos realizados por um cliente, em um place, em um evento
@@ -31,7 +31,7 @@ models:
         quote: true
         tests:
           - accepted_values:
-            values: ['post','pre','ppu']
+              values: ['post','pre','ppu']
       - name: srcid
         description: >
           A origem do valor dependerá do type:

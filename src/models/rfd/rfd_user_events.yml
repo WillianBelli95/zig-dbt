@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: trd_user_events
+  - name: rfd_user_events
     description: >
       Tabela que resume o valor consumido (pago e não pago) por um cliente, em um evento, em um place
     docs:
@@ -26,7 +26,7 @@ models:
         tests:
           - not_null
       - name: eventdate
-        description: 
+        description: data do evento
         quote: true
         tests:
           - not_null
