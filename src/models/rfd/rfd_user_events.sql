@@ -13,8 +13,8 @@ SELECT spectrum.trd_events.id AS "eventId"
 	, spectrum.trd_events."placeId"
 	, spectrum.trd_users.id AS "userId"
 	, spectrum.trd_events."beginAt" AS "eventDate"
-	, cte_buyer_payments.paid
-    , cte_buyer_payments.notPaid
+	, COALESCE(cte_buyer_payments.paid, 0) as paid
+    , COALESCE(cte_buyer_payments.notPaid, 0) as notPaid
 	, COALESCE((
 		SELECT COALESCE(sum((spectrum.trd_recharges."totalValue" - spectrum.trd_recharges."usedValue")), (0)) AS "coalesce"
 		FROM spectrum.trd_recharges
