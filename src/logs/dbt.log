@@ -1470,3 +1470,325 @@ select
 
 2021-09-15 13:59:58.447826 (MainThread): Flushing usage events
 2021-09-15 13:59:58.448819 (MainThread): ctrl-c
+2021-09-20 13:29:50.029321 (MainThread): Running with dbt=0.20.1
+2021-09-20 13:29:50.604527 (MainThread): running dbt with arguments Namespace(record_timing_info=None, debug=False, log_format='default', write_json=True, use_colors=None, strict=False, warn_error=False, partial_parse=None, single_threaded=False, test_new_parser=False, use_experimental_parser=False, project_dir=None, profiles_dir='C:\\Users\\diogo\\ZigPay\\_git\\zig-dbt\\src\\profile_local', profile=None, target=None, vars='{}', log_cache_events=False, use_cache=True, parse_only=False, threads=None, version_check=True, models=None, exclude=None, selector_name=None, state=None, full_refresh=False, defer=None, cls=<class 'dbt.task.compile.CompileTask'>, which='compile', rpc_method='compile')
+2021-09-20 13:29:50.606063 (MainThread): Tracking: do not track
+2021-09-20 13:29:50.653442 (MainThread): Partial parsing not enabled
+2021-09-20 13:29:50.971159 (MainThread): Parsing macros\generate_schema_name.sql
+2021-09-20 13:29:50.972161 (MainThread): Parsing macros\adapters.sql
+2021-09-20 13:29:50.993167 (MainThread): Parsing macros\catalog.sql
+2021-09-20 13:29:51.003168 (MainThread): Parsing macros\relations.sql
+2021-09-20 13:29:51.004160 (MainThread): Parsing macros\materializations\snapshot_merge.sql
+2021-09-20 13:29:51.004160 (MainThread): Parsing macros\adapters.sql
+2021-09-20 13:29:51.024170 (MainThread): Parsing macros\catalog.sql
+2021-09-20 13:29:51.026171 (MainThread): Parsing macros\relations.sql
+2021-09-20 13:29:51.027160 (MainThread): Parsing macros\materializations\snapshot_merge.sql
+2021-09-20 13:29:51.028162 (MainThread): Parsing macros\core.sql
+2021-09-20 13:29:51.032156 (MainThread): Parsing macros\adapters\common.sql
+2021-09-20 13:29:51.073156 (MainThread): Parsing macros\etc\datetime.sql
+2021-09-20 13:29:51.080159 (MainThread): Parsing macros\etc\get_custom_alias.sql
+2021-09-20 13:29:51.081168 (MainThread): Parsing macros\etc\get_custom_database.sql
+2021-09-20 13:29:51.083162 (MainThread): Parsing macros\etc\get_custom_schema.sql
+2021-09-20 13:29:51.084166 (MainThread): Parsing macros\etc\is_incremental.sql
+2021-09-20 13:29:51.086170 (MainThread): Parsing macros\etc\query.sql
+2021-09-20 13:29:51.086170 (MainThread): Parsing macros\materializations\helpers.sql
+2021-09-20 13:29:51.096123 (MainThread): Parsing macros\materializations\test.sql
+2021-09-20 13:29:51.102156 (MainThread): Parsing macros\materializations\common\merge.sql
+2021-09-20 13:29:51.114166 (MainThread): Parsing macros\materializations\incremental\helpers.sql
+2021-09-20 13:29:51.116163 (MainThread): Parsing macros\materializations\incremental\incremental.sql
+2021-09-20 13:29:51.123143 (MainThread): Parsing macros\materializations\seed\seed.sql
+2021-09-20 13:29:51.142135 (MainThread): Parsing macros\materializations\snapshot\snapshot.sql
+2021-09-20 13:29:51.168180 (MainThread): Parsing macros\materializations\snapshot\snapshot_merge.sql
+2021-09-20 13:29:51.170175 (MainThread): Parsing macros\materializations\snapshot\strategies.sql
+2021-09-20 13:29:51.187077 (MainThread): Parsing macros\materializations\table\table.sql
+2021-09-20 13:29:51.193162 (MainThread): Parsing macros\materializations\view\create_or_replace_view.sql
+2021-09-20 13:29:51.196174 (MainThread): Parsing macros\materializations\view\view.sql
+2021-09-20 13:29:51.200175 (MainThread): Parsing macros\schema_tests\accepted_values.sql
+2021-09-20 13:29:51.201160 (MainThread): Parsing macros\schema_tests\not_null.sql
+2021-09-20 13:29:51.202179 (MainThread): Parsing macros\schema_tests\relationships.sql
+2021-09-20 13:29:51.203163 (MainThread): Parsing macros\schema_tests\unique.sql
+2021-09-20 13:29:51.338162 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_payments".
+2021-09-20 13:29:51.346163 (MainThread): Acquiring new redshift connection "model.default.rfd_fato_vendas".
+2021-09-20 13:29:51.347167 (MainThread): Acquiring new redshift connection "model.default.rfd_recharges".
+2021-09-20 13:29:51.349157 (MainThread): Acquiring new redshift connection "model.default.rfd_users".
+2021-09-20 13:29:51.351167 (MainThread): Acquiring new redshift connection "model.default.rfd_user_events".
+2021-09-20 13:29:51.426075 (MainThread): Found 5 models, 15 tests, 0 snapshots, 0 analyses, 173 macros, 0 operations, 0 seed files, 0 sources, 0 exposures
+2021-09-20 13:29:51.428086 (MainThread): 
+2021-09-20 13:29:51.428397 (MainThread): Acquiring new redshift connection "master".
+2021-09-20 13:29:51.429974 (ThreadPoolExecutor-0_0): Acquiring new redshift connection "list_lakehouse_prd_rfd".
+2021-09-20 13:29:51.442375 (ThreadPoolExecutor-0_1): Acquiring new redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-09-20 13:29:51.444369 (ThreadPoolExecutor-0_0): Using redshift connection "list_lakehouse_prd_rfd".
+2021-09-20 13:29:51.446288 (ThreadPoolExecutor-0_1): Using redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-09-20 13:29:51.446288 (ThreadPoolExecutor-0_0): On list_lakehouse_prd_rfd: BEGIN
+2021-09-20 13:29:51.446288 (ThreadPoolExecutor-0_1): On list_lakehouse_prd_dbt_test__audit: BEGIN
+2021-09-20 13:29:51.447289 (ThreadPoolExecutor-0_0): Opening a new connection, currently in state init
+2021-09-20 13:29:51.447289 (ThreadPoolExecutor-0_1): Opening a new connection, currently in state init
+2021-09-20 13:29:51.447289 (ThreadPoolExecutor-0_0): Connecting to Redshift using 'database' credentials
+2021-09-20 13:29:51.447289 (ThreadPoolExecutor-0_1): Connecting to Redshift using 'database' credentials
+2021-09-20 13:29:52.894829 (ThreadPoolExecutor-0_0): SQL status: BEGIN in 1.45 seconds
+2021-09-20 13:29:52.894829 (ThreadPoolExecutor-0_1): SQL status: BEGIN in 1.45 seconds
+2021-09-20 13:29:52.894829 (ThreadPoolExecutor-0_1): Using redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-09-20 13:29:52.895933 (ThreadPoolExecutor-0_1): On list_lakehouse_prd_dbt_test__audit: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd_dbt_test__audit"} */
+select
+      'lakehouse_prd' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_test__audit'
+    union all
+    select
+      'lakehouse_prd' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_test__audit'
+  
+2021-09-20 13:29:52.894829 (ThreadPoolExecutor-0_0): Using redshift connection "list_lakehouse_prd_rfd".
+2021-09-20 13:29:52.895933 (ThreadPoolExecutor-0_0): On list_lakehouse_prd_rfd: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd_rfd"} */
+select
+      'lakehouse_prd' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'rfd'
+    union all
+    select
+      'lakehouse_prd' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'rfd'
+  
+2021-09-20 13:29:53.057048 (ThreadPoolExecutor-0_1): SQL status: SELECT in 0.16 seconds
+2021-09-20 13:29:53.058066 (ThreadPoolExecutor-0_1): On list_lakehouse_prd_dbt_test__audit: ROLLBACK
+2021-09-20 13:29:53.060048 (ThreadPoolExecutor-0_0): SQL status: SELECT in 0.16 seconds
+2021-09-20 13:29:53.065507 (ThreadPoolExecutor-0_0): On list_lakehouse_prd_rfd: ROLLBACK
+2021-09-20 13:29:53.198405 (ThreadPoolExecutor-0_1): On list_lakehouse_prd_dbt_test__audit: Close
+2021-09-20 13:29:53.204419 (ThreadPoolExecutor-0_0): On list_lakehouse_prd_rfd: Close
+2021-09-20 13:29:53.209510 (MainThread): Using redshift connection "master".
+2021-09-20 13:29:53.209510 (MainThread): On master: BEGIN
+2021-09-20 13:29:53.209510 (MainThread): Opening a new connection, currently in state init
+2021-09-20 13:29:53.209510 (MainThread): Connecting to Redshift using 'database' credentials
+2021-09-20 13:29:55.143417 (MainThread): SQL status: BEGIN in 1.93 seconds
+2021-09-20 13:29:55.143417 (MainThread): Using redshift connection "master".
+2021-09-20 13:29:55.143417 (MainThread): On master: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+2021-09-20 13:29:55.681382 (MainThread): SQL status: SELECT in 0.54 seconds
+2021-09-20 13:29:55.681382 (MainThread): On master: ROLLBACK
+2021-09-20 13:29:55.849564 (MainThread): On master: Close
+2021-09-20 13:29:55.850617 (MainThread): 10:29:55 | Concurrency: 4 threads (target='dev')
+2021-09-20 13:29:55.850617 (MainThread): 10:29:55 | 
+2021-09-20 13:29:55.858573 (Thread-1): Began running node model.default.rfd_buyer_payments
+2021-09-20 13:29:55.858573 (Thread-1): Acquiring new redshift connection "model.default.rfd_buyer_payments".
+2021-09-20 13:29:55.858573 (Thread-1): Compiling model.default.rfd_buyer_payments
+2021-09-20 13:29:55.859576 (Thread-1): Writing injected SQL for node "model.default.rfd_buyer_payments"
+2021-09-20 13:29:55.860576 (Thread-2): Began running node model.default.rfd_fato_vendas
+2021-09-20 13:29:55.860576 (Thread-2): Acquiring new redshift connection "model.default.rfd_fato_vendas".
+2021-09-20 13:29:55.860576 (Thread-3): Began running node model.default.rfd_recharges
+2021-09-20 13:29:55.860576 (Thread-2): Compiling model.default.rfd_fato_vendas
+2021-09-20 13:29:55.861574 (Thread-3): Acquiring new redshift connection "model.default.rfd_recharges".
+2021-09-20 13:29:55.862571 (Thread-3): Compiling model.default.rfd_recharges
+2021-09-20 13:29:55.861574 (Thread-4): Began running node model.default.rfd_users
+2021-09-20 13:29:55.862571 (Thread-2): Writing injected SQL for node "model.default.rfd_fato_vendas"
+2021-09-20 13:29:55.863576 (Thread-3): Writing injected SQL for node "model.default.rfd_recharges"
+2021-09-20 13:29:55.863576 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.864574 (Thread-4): Acquiring new redshift connection "model.default.rfd_users".
+2021-09-20 13:29:55.864574 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.864574 (Thread-4): Compiling model.default.rfd_users
+2021-09-20 13:29:55.865570 (Thread-1): Finished running node model.default.rfd_buyer_payments
+2021-09-20 13:29:55.865570 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.866574 (Thread-4): Writing injected SQL for node "model.default.rfd_users"
+2021-09-20 13:29:55.866574 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.867570 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.867570 (Thread-1): Began running node model.default.rfd_user_events
+2021-09-20 13:29:55.868574 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.869575 (Thread-2): Finished running node model.default.rfd_fato_vendas
+2021-09-20 13:29:55.869575 (Thread-1): Acquiring new redshift connection "model.default.rfd_user_events".
+2021-09-20 13:29:55.870571 (Thread-3): Finished running node model.default.rfd_recharges
+2021-09-20 13:29:55.870571 (Thread-2): Began running node test.default.accepted_values_rfd_buyer_payments__type___post__pre__ppu.4c4282ccac
+2021-09-20 13:29:55.871572 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.871572 (Thread-1): Compiling model.default.rfd_user_events
+2021-09-20 13:29:55.871572 (Thread-3): Began running node test.default.not_null_rfd_buyer_payments__eventid_.762e57f287
+2021-09-20 13:29:55.872572 (Thread-2): Acquiring new redshift connection "test.default.accepted_values_rfd_buyer_payments__type___post__pre__ppu.4c4282ccac".
+2021-09-20 13:29:55.872572 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.877610 (Thread-1): Writing injected SQL for node "model.default.rfd_user_events"
+2021-09-20 13:29:55.878612 (Thread-3): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__eventid_.762e57f287".
+2021-09-20 13:29:55.878612 (Thread-3): Compiling test.default.not_null_rfd_buyer_payments__eventid_.762e57f287
+2021-09-20 13:29:55.878612 (Thread-4): Finished running node model.default.rfd_users
+2021-09-20 13:29:55.878612 (Thread-2): Compiling test.default.accepted_values_rfd_buyer_payments__type___post__pre__ppu.4c4282ccac
+2021-09-20 13:29:55.884604 (Thread-3): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__eventid_.762e57f287"
+2021-09-20 13:29:55.885606 (Thread-4): Began running node test.default.not_null_rfd_buyer_payments__id_.27d28ede7b
+2021-09-20 13:29:55.891619 (Thread-2): Writing injected SQL for node "test.default.accepted_values_rfd_buyer_payments__type___post__pre__ppu.4c4282ccac"
+2021-09-20 13:29:55.892614 (Thread-4): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__id_.27d28ede7b".
+2021-09-20 13:29:55.892614 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.893604 (Thread-4): Compiling test.default.not_null_rfd_buyer_payments__id_.27d28ede7b
+2021-09-20 13:29:55.893604 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.893604 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.901603 (Thread-4): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__id_.27d28ede7b"
+2021-09-20 13:29:55.901603 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.902606 (Thread-1): Finished running node model.default.rfd_user_events
+2021-09-20 13:29:55.903604 (Thread-3): Finished running node test.default.not_null_rfd_buyer_payments__eventid_.762e57f287
+2021-09-20 13:29:55.903862 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.903862 (Thread-1): Began running node test.default.not_null_rfd_buyer_payments__paymenttype_.cfac049ac2
+2021-09-20 13:29:55.904871 (Thread-3): Began running node test.default.not_null_rfd_buyer_payments__placeid_.8bba93429b
+2021-09-20 13:29:55.904871 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.905870 (Thread-1): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__paymenttype_.cfac049ac2".
+2021-09-20 13:29:55.905870 (Thread-3): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__placeid_.8bba93429b".
+2021-09-20 13:29:55.906872 (Thread-2): Finished running node test.default.accepted_values_rfd_buyer_payments__type___post__pre__ppu.4c4282ccac
+2021-09-20 13:29:55.906872 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.906872 (Thread-1): Compiling test.default.not_null_rfd_buyer_payments__paymenttype_.cfac049ac2
+2021-09-20 13:29:55.907873 (Thread-3): Compiling test.default.not_null_rfd_buyer_payments__placeid_.8bba93429b
+2021-09-20 13:29:55.907873 (Thread-2): Began running node test.default.not_null_rfd_buyer_payments__srcid_.ca410a982d
+2021-09-20 13:29:55.908872 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.913872 (Thread-1): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__paymenttype_.cfac049ac2"
+2021-09-20 13:29:55.917879 (Thread-3): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__placeid_.8bba93429b"
+2021-09-20 13:29:55.917879 (Thread-2): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__srcid_.ca410a982d".
+2021-09-20 13:29:55.918881 (Thread-4): Finished running node test.default.not_null_rfd_buyer_payments__id_.27d28ede7b
+2021-09-20 13:29:55.918881 (Thread-2): Compiling test.default.not_null_rfd_buyer_payments__srcid_.ca410a982d
+2021-09-20 13:29:55.919871 (Thread-4): Began running node test.default.not_null_rfd_buyer_payments__transactionid_.78fdc58ddf
+2021-09-20 13:29:55.925870 (Thread-2): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__srcid_.ca410a982d"
+2021-09-20 13:29:55.925870 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.926871 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.926871 (Thread-4): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__transactionid_.78fdc58ddf".
+2021-09-20 13:29:55.926871 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.927875 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.927875 (Thread-4): Compiling test.default.not_null_rfd_buyer_payments__transactionid_.78fdc58ddf
+2021-09-20 13:29:55.928911 (Thread-3): Finished running node test.default.not_null_rfd_buyer_payments__placeid_.8bba93429b
+2021-09-20 13:29:55.933977 (Thread-3): Began running node test.default.not_null_rfd_buyer_payments__transactiontype_.6cfc936c6a
+2021-09-20 13:29:55.933977 (Thread-4): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__transactionid_.78fdc58ddf"
+2021-09-20 13:29:55.933977 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.928911 (Thread-1): Finished running node test.default.not_null_rfd_buyer_payments__paymenttype_.cfac049ac2
+2021-09-20 13:29:55.934878 (Thread-3): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__transactiontype_.6cfc936c6a".
+2021-09-20 13:29:55.934878 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.934878 (Thread-1): Began running node test.default.not_null_rfd_buyer_payments__userid_.a9aa730994
+2021-09-20 13:29:55.935882 (Thread-3): Compiling test.default.not_null_rfd_buyer_payments__transactiontype_.6cfc936c6a
+2021-09-20 13:29:55.935882 (Thread-2): Finished running node test.default.not_null_rfd_buyer_payments__srcid_.ca410a982d
+2021-09-20 13:29:55.936925 (Thread-1): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__userid_.a9aa730994".
+2021-09-20 13:29:55.939880 (Thread-3): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__transactiontype_.6cfc936c6a"
+2021-09-20 13:29:55.940877 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.940877 (Thread-2): Began running node test.default.not_null_rfd_buyer_payments__value_.f22f25c26f
+2021-09-20 13:29:55.940877 (Thread-1): Compiling test.default.not_null_rfd_buyer_payments__userid_.a9aa730994
+2021-09-20 13:29:55.941880 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.941880 (Thread-2): Acquiring new redshift connection "test.default.not_null_rfd_buyer_payments__value_.f22f25c26f".
+2021-09-20 13:29:55.944879 (Thread-1): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__userid_.a9aa730994"
+2021-09-20 13:29:55.945882 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.945882 (Thread-4): Finished running node test.default.not_null_rfd_buyer_payments__transactionid_.78fdc58ddf
+2021-09-20 13:29:55.945882 (Thread-2): Compiling test.default.not_null_rfd_buyer_payments__value_.f22f25c26f
+2021-09-20 13:29:55.945882 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.946877 (Thread-4): Began running node test.default.not_null_rfd_user_events__checkintime_.f26571a77b
+2021-09-20 13:29:55.949879 (Thread-2): Writing injected SQL for node "test.default.not_null_rfd_buyer_payments__value_.f22f25c26f"
+2021-09-20 13:29:55.949879 (Thread-3): Finished running node test.default.not_null_rfd_buyer_payments__transactiontype_.6cfc936c6a
+2021-09-20 13:29:55.950880 (Thread-4): Acquiring new redshift connection "test.default.not_null_rfd_user_events__checkintime_.f26571a77b".
+2021-09-20 13:29:55.950880 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.950880 (Thread-3): Began running node test.default.not_null_rfd_user_events__eventdate_.3f7d9d394f
+2021-09-20 13:29:55.951872 (Thread-4): Compiling test.default.not_null_rfd_user_events__checkintime_.f26571a77b
+2021-09-20 13:29:55.951872 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.952871 (Thread-3): Acquiring new redshift connection "test.default.not_null_rfd_user_events__eventdate_.3f7d9d394f".
+2021-09-20 13:29:55.955871 (Thread-4): Writing injected SQL for node "test.default.not_null_rfd_user_events__checkintime_.f26571a77b"
+2021-09-20 13:29:55.956870 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.956870 (Thread-1): Finished running node test.default.not_null_rfd_buyer_payments__userid_.a9aa730994
+2021-09-20 13:29:55.956870 (Thread-3): Compiling test.default.not_null_rfd_user_events__eventdate_.3f7d9d394f
+2021-09-20 13:29:55.957869 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.957869 (Thread-1): Began running node test.default.not_null_rfd_user_events__eventid_.68ff95546f
+2021-09-20 13:29:55.960871 (Thread-3): Writing injected SQL for node "test.default.not_null_rfd_user_events__eventdate_.3f7d9d394f"
+2021-09-20 13:29:55.960871 (Thread-2): Finished running node test.default.not_null_rfd_buyer_payments__value_.f22f25c26f
+2021-09-20 13:29:55.960871 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.961875 (Thread-1): Acquiring new redshift connection "test.default.not_null_rfd_user_events__eventid_.68ff95546f".
+2021-09-20 13:29:55.961875 (Thread-2): Began running node test.default.not_null_rfd_user_events__placeid_.2004cd5fb2
+2021-09-20 13:29:55.961875 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.962887 (Thread-1): Compiling test.default.not_null_rfd_user_events__eventid_.68ff95546f
+2021-09-20 13:29:55.962887 (Thread-2): Acquiring new redshift connection "test.default.not_null_rfd_user_events__placeid_.2004cd5fb2".
+2021-09-20 13:29:55.965962 (Thread-2): Compiling test.default.not_null_rfd_user_events__placeid_.2004cd5fb2
+2021-09-20 13:29:55.962887 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-3): finished collecting timing info
+2021-09-20 13:29:55.962887 (Thread-4): Finished running node test.default.not_null_rfd_user_events__checkintime_.f26571a77b
+2021-09-20 13:29:55.968150 (Thread-2): Writing injected SQL for node "test.default.not_null_rfd_user_events__placeid_.2004cd5fb2"
+2021-09-20 13:29:55.965962 (Thread-1): Writing injected SQL for node "test.default.not_null_rfd_user_events__eventid_.68ff95546f"
+2021-09-20 13:29:55.968150 (Thread-3): Finished running node test.default.not_null_rfd_user_events__eventdate_.3f7d9d394f
+2021-09-20 13:29:55.968150 (Thread-4): Began running node test.default.not_null_rfd_user_events__userid_.ede6aef112
+2021-09-20 13:29:55.968150 (Thread-4): Acquiring new redshift connection "test.default.not_null_rfd_user_events__userid_.ede6aef112".
+2021-09-20 13:29:55.968150 (Thread-4): Compiling test.default.not_null_rfd_user_events__userid_.ede6aef112
+2021-09-20 13:29:55.968150 (Thread-4): Writing injected SQL for node "test.default.not_null_rfd_user_events__userid_.ede6aef112"
+2021-09-20 13:29:55.968150 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-1): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-1): Finished running node test.default.not_null_rfd_user_events__eventid_.68ff95546f
+2021-09-20 13:29:55.968150 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-2): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-4): finished collecting timing info
+2021-09-20 13:29:55.968150 (Thread-2): Finished running node test.default.not_null_rfd_user_events__placeid_.2004cd5fb2
+2021-09-20 13:29:55.968150 (Thread-4): Finished running node test.default.not_null_rfd_user_events__userid_.ede6aef112
+2021-09-20 13:29:55.968150 (MainThread): Connection 'master' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): Connection 'list_lakehouse_prd_rfd' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): Connection 'list_lakehouse_prd_dbt_test__audit' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): Connection 'test.default.not_null_rfd_user_events__eventid_.68ff95546f' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): Connection 'test.default.not_null_rfd_user_events__placeid_.2004cd5fb2' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): Connection 'test.default.not_null_rfd_user_events__eventdate_.3f7d9d394f' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): Connection 'test.default.not_null_rfd_user_events__userid_.ede6aef112' was properly closed.
+2021-09-20 13:29:55.968150 (MainThread): 10:29:55 | Done.
+2021-09-20 13:29:55.983771 (MainThread): Flushing usage events
