@@ -25,4 +25,4 @@ SELECT id
     , userid
     , validplaces
     , innovaroid
-FROM spectrum.trd_recharges
+FROM {{source('spectrum', 'trd_recharges')}}

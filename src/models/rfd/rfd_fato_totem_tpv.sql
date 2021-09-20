@@ -11,12 +11,12 @@ WITH result AS (
     where e.name ilike '%totem%'
       and o2."isTest"='false'
       and "paymentMethod" in ('ZigPosCredit', 'ZigPosDebit')
-    group by p.id, e2.id, "paymentMethod"
+    group by e2.id, p.name, "paymentMethod"
     UNION ALL
     SELECT e2.id
-         , p2.name
-         , p.method::text
-         , SUM(p.value)::FLOAT as "value"
+         , p2."name"
+         , p.paymentMethod::text
+         , SUM(p.totalValue)::FLOAT as "value"
     FROM spectrum.trd_post_payments pp
     INNER JOIN (
         select REGEXP_SUBSTR(split_part(payments,',',1), '[A-z0-9]+') as "paymentMethod"
@@ -29,7 +29,7 @@ WITH result AS (
     inner join spectrum.trd_organizations o     on e."organizationId" = o.id
     where e.name ilike '%totem%'
       and "isTest"='false'
-    group by p2.id, e2.id, p.method
+    group by e2.id, p2."name", p.paymentMethod
 )
 select "eventId",
     sum(case when r."paymentMethod" = 'ZigPosCredit' then value else 0 end) as "totemCredit",

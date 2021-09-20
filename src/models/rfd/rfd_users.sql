@@ -22,4 +22,4 @@ SELECT id
     , "state"
     , greeting
     , blockedreason
-FROM spectrum.trd_users
+FROM {{source('spectrum', 'trd_users')}}
