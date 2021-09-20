@@ -1,4 +1,3 @@
--- Fato Vendas
 with bp as (
 select 	
 	bp."transactionId"

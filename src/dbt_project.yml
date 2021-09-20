@@ -21,3 +21,8 @@ models:
       enabled: true
       materialized: table
       schema: rfd
+    finance:
+      enabled: true
+      materialized: table
+      schema: finance
+      
