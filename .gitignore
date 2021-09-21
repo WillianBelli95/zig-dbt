@@ -2,3 +2,4 @@ node_modules
 cron.yaml
 project
 .env
+src/profile_local/
