@@ -8,7 +8,7 @@ const AT_EVERY_10MIN = "*/10 * * * *"
 
 export default [
   new Cron(metadata, {
-    schedule: AT_EVERY_10MIN,
+    schedule: AT_EVERY_2ND_HOUR,
     disablePreemptibility: true,
     image: `${env.CI_REGISTRY_IMAGE}:v${env.CI_PIPELINE_ID}`,
     cpu: {
