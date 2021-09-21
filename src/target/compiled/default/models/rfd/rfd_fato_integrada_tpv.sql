@@ -38,10 +38,10 @@ select e.id "eventId"
     ,SUM("femalePublic")                                                                                        AS "femalePublic"
     ,SUM("otherPublic")                                                                                         AS "otherPublic"
     ,SUM("barTip"+"entranceTip")::decimal/100                                                                   AS "tip"
-from spectrum.trd_financial_closings fc
-inner join spectrum.trd_places p on fc."placeId" = p.id
-inner join spectrum.trd_events e on fc."eventId" = e.id
-inner join spectrum.trd_organizations o on fc."organizationId" = o.id
+from "lakehouse_prd"."spectrum"."trd_financial_closings" fc
+inner join "lakehouse_prd"."spectrum"."trd_places" p on fc."placeId" = p.id
+inner join "lakehouse_prd"."spectrum"."trd_events" e on fc."eventId" = e.id
+inner join "lakehouse_prd"."spectrum"."trd_organizations" o on fc."organizationId" = o.id
 left join "lakehouse_prd"."rfd"."rfd_fato_totem_tpv" tt on fc."eventId" = tt."eventId"
  where fc."isDeleted"='false'
    and o."isTest"='false'

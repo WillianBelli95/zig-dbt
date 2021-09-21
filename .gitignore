@@ -3,3 +3,4 @@ cron.yaml
 project
 .env
 src/profile_local/
+src/logs/
