@@ -1,4 +1,11 @@
-select e.id "eventId"
+
+
+  create  table
+    "lakehouse_prd"."rfd"."rfd_fato_integrada_tpv__dbt_tmp"
+    
+    
+  as (
+    select e.id "eventId"
     ,fc."placeId"
     ,to_char(e."beginAt" - interval '3 hours','yyyy-mm-dd')::date                                                 as "date"
     ,sum("barIncome" + "entranceIncome" + "barMinimumConsumption")::float/100                                     as "totalTPV"
@@ -38,12 +45,18 @@ select e.id "eventId"
     ,SUM("femalePublic")                                                                                          AS "femalePublic"
     ,SUM("otherPublic")                                                                                           AS "otherPublic"
     ,SUM("barTip"+"entranceTip")::decimal/100                                                                     AS "tip"
-from "lakehouse_prd"."public"."rfd_financial_closings" fc
+from "lakehouse_prd"."rfd"."rfd_financial_closings" fc
 inner join "lakehouse_prd"."spectrum"."trd_places" p on fc."placeId" = p.id
 inner join "lakehouse_prd"."spectrum"."trd_events" e on fc."eventId" = e.id
 inner join "lakehouse_prd"."spectrum"."trd_organizations" o on fc."organizationId" = o.id
-left join "lakehouse_prd"."public"."rfd_fato_totem_tpv" tt on fc."eventId" = tt."eventId"
- where fc."isDeleted"='false'
-   and o."isTest"='false'
- group by 1, 2, 3, fc.fee, tt."totemDebit", tt."totemCredit"
- having sum("barIncome" + "entranceIncome" + "barMinimumConsumption") > 0
+left join "lakehouse_prd"."rfd"."rfd_fato_totem_tpv" tt on fc."eventId" = tt."eventId"
+where fc."isDeleted"='false'
+  and o."isTest"='false'
+group by 1, 2, 3, tt."totemDebit", tt."totemCredit"
+ 	, fc.fee_bar_income
+ 	, fc.fee_app
+ 	, fc.fee_delivery_online
+ 	, fc.fee_zig_machine_credit
+ 	, fc.fee_zig_machine_debit
+having sum("barIncome" + "entranceIncome" + "barMinimumConsumption") > 0
+  );

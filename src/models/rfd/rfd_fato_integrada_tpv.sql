@@ -43,7 +43,12 @@ inner join {{source('spectrum','trd_places')}} p on fc."placeId" = p.id
 inner join {{source('spectrum','trd_events')}} e on fc."eventId" = e.id
 inner join {{source('spectrum','trd_organizations')}} o on fc."organizationId" = o.id
 left join {{ref('rfd_fato_totem_tpv')}} tt on fc."eventId" = tt."eventId"
- where fc."isDeleted"='false'
-   and o."isTest"='false'
- group by 1, 2, 3, fc.fee, tt."totemDebit", tt."totemCredit"
- having sum("barIncome" + "entranceIncome" + "barMinimumConsumption") > 0
+where fc."isDeleted"='false'
+  and o."isTest"='false'
+group by 1, 2, 3, tt."totemDebit", tt."totemCredit"
+ 	, fc.fee_bar_income
+ 	, fc.fee_app
+ 	, fc.fee_delivery_online
+ 	, fc.fee_zig_machine_credit
+ 	, fc.fee_zig_machine_debit
+having sum("barIncome" + "entranceIncome" + "barMinimumConsumption") > 0
