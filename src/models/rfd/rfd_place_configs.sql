@@ -1,0 +1,102 @@
+{{
+	config(
+		materialized="incremental",
+		unique_key="placeid",
+        post_hook="delete from {{this}} where op = 'D'"
+	)
+}}
+
+with cte_table as (
+    select *
+        , row_number() over(partition by placeid order by dms_timestamp desc) as rnk
+    from {{source('spectrum','lnd_zig_place_configs')}}
+
+    {% if is_incremental() %}
+    where 1=1
+        and partition_0::int = date_part(year, getdate())
+		and partition_1::int = date_part(month, getdate())
+        {% if get_start_run_hour() == 0 %}
+            and partition_2::int in (date_part(day, getdate()), date_part(day, getdate() - interval '1 days') )
+        {% else %}
+            and partition_2::int = date_part(day, getdate())
+        {% endif %}
+    {% endif %}
+
+)
+select placeid
+	, rechargeexpiresin
+	, rechargesaction
+	, givesbonusforfirstppu
+	, givesbonusforcardregister
+	, givespromotionforfirstppu
+	, ppuauthorizationvalue
+	, rechargevalidplaces
+	, pagarmesplitrecipient
+	, bonuscomission
+	, zigcomission
+	, transactionwithplacecreditcomission
+	, expirerechargecomission
+	, rechargeremainingscomission
+	, zigmachinecreditcomission
+	, zigmachinedebitcomission
+	, case checkuserage when 'true' then true else false end as checkuserage
+	, smscost
+	, cpfconsultcost
+	, case blocktransactionswithoutcheckin when 'true' then true else false end as blocktransactionswithoutcheckin
+	, reportmails
+	, case blockminoralcoholconsumption when 'true' then true else false end as blockminoralcoholconsumption
+	, case getuserdatainbackground when 'true' then true else false end as getuserdatainbackground
+	, case hascustomizedcard when 'true' then true else false end as hascustomizedcard
+	, case ishouse when 'true' then true else false end as ishouse
+	, barincomecomission
+	, entranceincomecomission
+	, placeaccountid
+	, zigaccountid
+	, zigsupplierid
+	, barminimumconsumptioncomission
+	, entranceminimumconsumptioncomission
+	, generalpassword
+	, overridenplaceaccountid
+	--, REGEXP_SUBSTR(split_part(everest, ',', 1), '[A-z0-9.:-]+') as everest_host
+	--, split_part(everest, ',', 2) as everest_user
+	--, split_part(everest, ',', 3) as everest_password
+	--, split_part(everest, ',', 4) as everest_cnpj
+	--, REGEXP_SUBSTR(split_part(everest, ',', 5), '[A-z0-9.:-]+') as everest_token
+	, fixedfee
+	, fixedfeeday
+	, case zigfeeshouldbechargedindebit when 'true' then true else false end as zigfeeshouldbechargedindebit
+	, debitdays
+	, creditdays
+	, preferredacquirer
+	, minversion
+	--, REGEXP_SUBSTR(split_part(fiscalprinters, ',', 1), '[A-z0-9.:-]+') as fiscalprinters_ip
+	--, split_part(fiscalprinters, ',', 2) as fiscalprinters_name
+	--, REGEXP_SUBSTR(split_part(fiscalprinters, ',', 1), '[A-z0-9.:-]+') as fiscalprinters_type
+	, rappidays
+	, rappicomission
+	, rappicashdiscount
+	, rappipercentagediscount
+	, localserverip
+	, rappitoken
+	, monthlyzigfeecap
+	, monthlyzigfeefloor
+	, totemfee
+	, totemcount
+	, coala
+	, case grabandgocanreceiveatbalcony when 'true' then true else false end as grabandgocanreceiveatbalcony
+	, case grabandgocanreceiveatseat when 'true' then true else false end as grabandgocanreceiveatseat
+	, ppulimitmultiplier
+	, amedays
+	, amecomission
+	, deliveryonlinecomission
+	, ifooddays
+	, ifoodcomission
+	, uberdays
+	, ubercomission
+	, pixcomission
+	, consumptionobligationfiscal
+	, cearafiscalip
+    , dms_timestamp
+    , coalesce(op, 'I') as op
+from cte_table
+where rnk = 1

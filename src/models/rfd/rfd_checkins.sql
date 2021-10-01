@@ -37,6 +37,6 @@ select {{ table_id }} as id
     , checkouttime
     , checkoutby
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

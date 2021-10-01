@@ -33,6 +33,6 @@ select id
 	, case hasfinishedactivity when 'true' then true else false end as hasfinishedactivity
 	, employeeid
 	, dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

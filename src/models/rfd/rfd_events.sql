@@ -43,6 +43,6 @@ select "id"
 	--, "location"
 	, case "isclosing" when 'true' then true else false end as "isclosing"
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

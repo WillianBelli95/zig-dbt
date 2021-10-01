@@ -12,11 +12,11 @@ select
 	, c.placeid as sk_place
 	, c.eventid as sk_event
 	, count(1) as nm_checkins
-from {{source('spectrum','trd_checkins')}} c
+from {{ref('rfd_checkins')}} c
 inner join {{ref('rfd_events')}} e on e.id = c."eventId"
-inner join {{source('spectrum','trd_places')}} p on e."placeId" = p.id
-inner join {{source('spectrum','trd_organizations')}} o on p."organizationId" = o.id
-where o."isTest" = 'false'
+inner join {{ref('rfd_places')}} p on e."placeId" = p.id
+inner join {{ref('rfd_organizations')}} o on p."organizationId" = o.id
+where not o."isTest"
 
 {% if is_incremental() %}
 	and (e.beginat - interval '3 hours')::date > (select max(sk_date) - interval '7 days' from {{this}})

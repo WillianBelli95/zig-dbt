@@ -1,4 +1,3 @@
-
 SELECT
   buyer_pre_payments.id
 , buyer_pre_payments.transactionid
@@ -14,13 +13,10 @@ SELECT
 , (buyer_pre_payments.type = 'FromApp') paidbyapp
 , transactions.isrefunded as isrefunded
 , buyer_pre_payments.value
+, buyer_pre_payments.dms_timestamp
 FROM {{ref('rfd_buyer_pre_payments')}} as buyer_pre_payments
 INNER JOIN {{ref('rfd_transactions')}} as transactions ON buyer_pre_payments.transactionid = transactions.id AND buyer_pre_payments.eventid = transactions.eventid
 LEFT JOIN {{ref('rfd_recharges')}} as recharges ON recharges.id = buyer_pre_payments.rechargeid
-
-{% if is_incremental() %}
-where buyer_pre_payments.dms_timestamp >= (select max(dms_timestamp) from {{this}} where "type" = 'pre')
-{% endif %}
 
 UNION ALL 
 
@@ -39,12 +35,9 @@ SELECT
 , buyer_post_payments.paidbyapp as paidByApp
 , transactions.isrefunded as isRefunded
 , buyer_post_payments.value
+, buyer_post_payments.dms_timestamp
 FROM {{ref('rfd_buyer_post_payments')}} as buyer_post_payments
 INNER JOIN {{ref('rfd_transactions')}} as transactions ON buyer_post_payments.transactionid = transactions.id AND buyer_post_payments.eventid = transactions.eventid
-
-{% if is_incremental() %}
-where buyer_post_payments.dms_timestamp >= (select max(dms_timestamp) from {{this}} where "type" = 'post')
-{% endif %}
 
 UNION ALL
 SELECT
@@ -62,10 +55,6 @@ SELECT
 , True as paidByApp
 , transactions.isrefunded as isrefunded
 , buyer_ppu_payments.value
+, buyer_ppu_payments.dms_timestamp
 FROM {{ref('rfd_buyer_ppu_payments')}} as buyer_ppu_payments
 INNER JOIN {{ref('rfd_transactions')}} as transactions ON buyer_ppu_payments.transactionid = transactions.id AND buyer_ppu_payments.eventid = transactions.eventid
-
-{% if is_incremental() %}
-where buyer_ppu_payments.dms_timestamp >= (select max(dms_timestamp) from {{this}} where "type" = 'ppu')
-{% endif %}
-

@@ -82,4 +82,9 @@ models:
         quote: true
         tests:
           - not_null
-      
+      - name: dms_timestamp
+        description: dms_timestamp da tabela buyer_pre_payments ou buyer_post_payments ou buyer_ppu_payments
+        quote: true
+        tests:
+          - not_null
+          
