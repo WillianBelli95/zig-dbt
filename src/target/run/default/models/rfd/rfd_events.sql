@@ -1,43 +1,14 @@
 
-      
+      delete
+    from "lakehouse_prd"."rfd"."rfd_events"
+    where (id) in (
+        select (id)
+        from "rfd_events__dbt_tmp011653822160"
+    );
 
-  create  table
-    "lakehouse_prd"."rfd"."rfd_events__dbt_tmp"
-    
-    
-  as (
-    
-
-with cte_table as (
-    select *
-        , row_number() over(partition by id order by dms_timestamp desc) as rnk
-    from "lakehouse_prd"."spectrum"."lnd_zig_events"
-
-    
-
-)
-select "id"
-	, "createdat"
-	, "updatedat"
-	, "createdby"
-	, case "isdeleted" when 'true' then true else false end as "isdeleted"
-	, "name"
-	, "placeid"
-	--, "imageid"
-	, "status"
-	, "beginat"
-	, "endat"
-	, "transactionscount"
-	, "financialclosing" as "financialclosingid"
-	--, "config"
-	, "offlinekey"
-	, "description"
-	--, "cover"
-	--, "location"
-	, case "isclosing" when 'true' then true else false end as "isclosing"
-    , dms_timestamp
-    , op
-from cte_table
-where rnk = 1
-  );
+    insert into "lakehouse_prd"."rfd"."rfd_events" ("id", "createdat", "updatedat", "createdby", "isdeleted", "name", "placeid", "status", "beginat", "endat", "transactionscount", "financialclosingid", "offlinekey", "description", "isclosing", "dms_timestamp", "op")
+    (
+       select "id", "createdat", "updatedat", "createdby", "isdeleted", "name", "placeid", "status", "beginat", "endat", "transactionscount", "financialclosingid", "offlinekey", "description", "isclosing", "dms_timestamp", "op"
+       from "rfd_events__dbt_tmp011653822160"
+    );
   

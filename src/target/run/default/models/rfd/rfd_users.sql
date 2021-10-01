@@ -1,51 +1,14 @@
 
-      
+      delete
+    from "lakehouse_prd"."rfd"."rfd_users"
+    where (id) in (
+        select (id)
+        from "rfd_users__dbt_tmp011654804451"
+    );
 
-  create  table
-    "lakehouse_prd"."rfd"."rfd_users__dbt_tmp"
-    
-    
-  as (
-    
-
-with cte_table as (
-    select *
-        , row_number() over(partition by id order by dms_timestamp desc) as rnk
-    from "lakehouse_prd"."spectrum"."lnd_zig_users"
-
-    
-
-)
-select id
-    , createdby
-    , createdat
-    , updatedat
-    , case isdeleted when 'true' then true else false end as isdeleted
-    , case isforeign when 'true' then true else false end as isforeign
-    , cpf
-    , email
-    , resetpasstoken
-    --, cpfdata
-    , phone
-    , birthdate
-    , gender
-    , case isblocked when 'true' then true else false end as isblocked
-    , case isblockedfromapp when 'true' then true else false end as isblockedfromapp
-    , case hassetupcomplete when 'true' then true else false end as hassetupcomplete
-    , setupcompletedat
-    --, auth
-    , "name"
-    --, "password"
-    , avatar
-    , case hasreceivedfirstcardbonus when 'true' then true else false end as hasreceivedfirstcardbonus
-    , ppulimit
-    , case iswaitingforcpfdata when 'true' then true else false end as iswaitingforcpfdata
-    --, "state"
-    , greeting
-    , blockedreason
-    , dms_timestamp
-    , op
-from cte_table
-where rnk = 1
-  );
+    insert into "lakehouse_prd"."rfd"."rfd_users" ("id", "createdby", "createdat", "updatedat", "isdeleted", "isforeign", "cpf", "email", "resetpasstoken", "phone", "birthdate", "gender", "isblocked", "isblockedfromapp", "hassetupcomplete", "setupcompletedat", "name", "avatar", "hasreceivedfirstcardbonus", "ppulimit", "iswaitingforcpfdata", "greeting", "blockedreason", "dms_timestamp", "op")
+    (
+       select "id", "createdby", "createdat", "updatedat", "isdeleted", "isforeign", "cpf", "email", "resetpasstoken", "phone", "birthdate", "gender", "isblocked", "isblockedfromapp", "hassetupcomplete", "setupcompletedat", "name", "avatar", "hasreceivedfirstcardbonus", "ppulimit", "iswaitingforcpfdata", "greeting", "blockedreason", "dms_timestamp", "op"
+       from "rfd_users__dbt_tmp011654804451"
+    );
   
