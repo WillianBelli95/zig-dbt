@@ -1,55 +1,54 @@
 SELECT
-  trd_buyer_pre_payments.id
-, trd_buyer_pre_payments.transactionid
-, trd_buyer_pre_payments.userid
+  buyer_pre_payments.id
+, buyer_pre_payments.transactionid
+, buyer_pre_payments.userid
 , 'pre' as "type"
-, trd_buyer_pre_payments.rechargeid as srcId
-, trd_buyer_pre_payments.transactiontype
-, (CASE WHEN ((trd_recharges.bonustype = 'MinimumConsumption') AND (trd_recharges.relativeto = 'Entrance')) THEN 'MinimumConsumption' WHEN (trd_buyer_pre_payments.type = 'MinimumConsumption') THEN 'BarConsumption' ELSE trd_buyer_pre_payments.type END) paymentType
-, trd_buyer_pre_payments.eventid
-, trd_buyer_pre_payments.placeid
-, case trd_buyer_pre_payments.isrelativetotip when 'true' then True else False end as isrelativetotip
+, buyer_pre_payments.rechargeid as srcId
+, buyer_pre_payments.transactiontype
+, (CASE WHEN ((recharges.bonustype = 'MinimumConsumption') AND (recharges.relativeto = 'Entrance')) THEN 'MinimumConsumption' WHEN (buyer_pre_payments.type = 'MinimumConsumption') THEN 'BarConsumption' ELSE buyer_pre_payments.type END) paymentType
+, buyer_pre_payments.eventid
+, buyer_pre_payments.placeid
+, buyer_pre_payments.isrelativetotip as isrelativetotip
 , True as paid
-, (trd_buyer_pre_payments.type = 'FromApp') paidbyapp
-, case trd_transactions.isrefunded when 'true' then True else False end as isrefunded
-, trd_buyer_pre_payments.value
-FROM
-  ((spectrum.trd_buyer_pre_payments
-INNER JOIN spectrum.trd_transactions ON ((spectrum.trd_buyer_pre_payments.transactionid = spectrum.trd_transactions.id) AND (spectrum.trd_buyer_pre_payments.eventid = spectrum.trd_transactions.eventid)))
-LEFT JOIN spectrum.trd_recharges ON (spectrum.trd_recharges.id = spectrum.trd_buyer_pre_payments.rechargeid))
-UNION ALL SELECT
-  trd_buyer_post_payments.id
-, trd_buyer_post_payments.transactionid transactionId
-, trd_buyer_post_payments.userid userId
+, (buyer_pre_payments.type = 'FromApp') paidbyapp
+, buyer_pre_payments.isrefunded as isrefunded
+, buyer_pre_payments.value
+FROM {{ref('rfd_buyer_pre_payments')}} as buyer_pre_payments
+INNER JOIN {{ref('rfd_transactions')}} as transactions ON buyer_pre_payments.transactionid = transactions.id AND buyer_pre_payments.eventid = transactions.eventid
+LEFT JOIN {{ref('rfd_recharges')}} as recharges ON recharges.id = buyer_pre_payments.rechargeid
+UNION ALL 
+SELECT
+  buyer_post_payments.id
+, buyer_post_payments.transactionid transactionId
+, buyer_post_payments.userid userId
 , 'post' as "type"
-, trd_buyer_post_payments.postpaymentid srcId
-, trd_buyer_post_payments.transactiontype transactionType
+, buyer_post_payments.postpaymentid srcId
+, buyer_post_payments.transactiontype transactionType
 , 'post' as "paymentType"
-, trd_buyer_post_payments.eventid eventId
-, trd_buyer_post_payments.placeid placeId
-, case trd_buyer_post_payments.isrelativetotip when 'true' then True else False end as isRelativeToTip
-, case trd_buyer_post_payments.paid when 'true' then True else False end as paid
-, case trd_buyer_post_payments.paidbyapp when 'true' then True else False end as paidByApp
-, case trd_transactions.isrefunded when 'true' then True else False end as isRefunded
-, trd_buyer_post_payments.value
-FROM
-  (spectrum.trd_buyer_post_payments
-INNER JOIN spectrum.trd_transactions ON ((spectrum.trd_buyer_post_payments.transactionid = spectrum.trd_transactions.id) AND (spectrum.trd_buyer_post_payments.eventid = spectrum.trd_transactions.eventid)))
-UNION ALL SELECT
-  trd_buyer_ppu_payments.id
-, trd_buyer_ppu_payments.transactionid
-, trd_buyer_ppu_payments.userid
+, buyer_post_payments.eventid eventId
+, buyer_post_payments.placeid placeId
+, buyer_post_payments.isrelativetotip as isRelativeToTip
+, buyer_post_payments.paid as paid
+, buyer_post_payments.paidbyapp as paidByApp
+, transactions.isrefunded as isRefunded
+, buyer_post_payments.value
+FROM {{ref('rfd_buyer_post_payments')}} as buyer_post_payments
+INNER JOIN {{ref('rfd_transactions')}} as transactions ON buyer_post_payments.transactionid = transactions.id AND buyer_post_payments.eventid = transactions.eventid
+UNION ALL
+SELECT
+  buyer_ppu_payments.id
+, buyer_ppu_payments.transactionid
+, buyer_ppu_payments.userid
 , 'ppu' as "type"
-, trd_buyer_ppu_payments.creditauthorizationid srcId
-, trd_buyer_ppu_payments.transactiontype
+, buyer_ppu_payments.creditauthorizationid srcId
+, buyer_ppu_payments.transactiontype
 , 'ppu' as "paymentType"
-, trd_buyer_ppu_payments.eventid
-, trd_buyer_ppu_payments.placeid
-, case trd_buyer_ppu_payments.isrelativetotip when 'true' then True else False end as isrelativetotip
+, buyer_ppu_payments.eventid
+, buyer_ppu_payments.placeid
+, buyer_ppu_payments.isrelativetotip as isrelativetotip
 , True as paid
 , True as paidByApp
-, case trd_transactions.isrefunded when 'true' then True else False end as isrefunded
-, trd_buyer_ppu_payments.value
-FROM
-  (spectrum.trd_buyer_ppu_payments
-INNER JOIN spectrum.trd_transactions ON ((spectrum.trd_buyer_ppu_payments.transactionid = spectrum.trd_transactions.id) AND (spectrum.trd_buyer_ppu_payments.eventid = spectrum.trd_transactions.eventid)))
+, transactions.isrefunded as isrefunded
+, buyer_ppu_payments.value
+FROM {{ref('rfd_buyer_ppu_payments')}} as buyer_ppu_payments
+INNER JOIN {{ref('rfd_transactions')}} as transactions ON buyer_ppu_payments.transactionid = transactions.id AND buyer_ppu_payments.eventid = transactions.eventid

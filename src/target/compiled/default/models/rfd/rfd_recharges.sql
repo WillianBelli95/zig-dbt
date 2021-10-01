@@ -1,3 +1,13 @@
+
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_recharges"
+
+    
+
+)
 SELECT id
     , offlineid
     , createdat
@@ -25,4 +35,7 @@ SELECT id
     , userid
     , validplaces
     , innovaroid
-FROM "lakehouse_prd"."spectrum"."trd_recharges"
+    , dms_timestamp
+    , op
+from cte_table
+where rnk = 1

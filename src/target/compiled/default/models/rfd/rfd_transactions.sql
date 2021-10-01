@@ -1,3 +1,13 @@
+
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_transactions"
+
+    
+
+)
 select id
 	, offlineId
 	, createdBy
@@ -22,4 +32,7 @@ select id
 	, lastTransferId
 	, case fromGrabAndGo when 'true' then true else false end as fromGrabAndGo
 	, "source"
-from "lakehouse_prd"."spectrum"."trd_transactions"
+	, dms_timestamp
+    , op
+from cte_table
+where rnk = 1

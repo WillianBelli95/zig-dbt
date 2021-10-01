@@ -1,11 +1,22 @@
 
+      
 
   create  table
     "lakehouse_prd"."rfd"."rfd_transactions__dbt_tmp"
     
     
   as (
-    select id
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_transactions"
+
+    
+
+)
+select id
 	, offlineId
 	, createdBy
 	, createdAt
@@ -29,5 +40,9 @@
 	, lastTransferId
 	, case fromGrabAndGo when 'true' then true else false end as fromGrabAndGo
 	, "source"
-from "lakehouse_prd"."spectrum"."trd_transactions"
+	, dms_timestamp
+    , op
+from cte_table
+where rnk = 1
   );
+  
