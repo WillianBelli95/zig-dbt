@@ -1,11 +1,22 @@
 
+      
 
   create  table
     "lakehouse_prd"."rfd"."rfd_device_event_activities__dbt_tmp"
     
     
   as (
-    select id
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_device_event_activities"
+
+    
+
+)
+select id
 	, case isdeleted when 'true' then true else false end as isdeleted
 	, createdat
 	, createdby
@@ -14,5 +25,9 @@
 	, lastactivity
 	, case hasfinishedactivity when 'true' then true else false end as hasfinishedactivity
 	, employeeid
-from "lakehouse_prd"."spectrum"."trd_device_event_activities"
+	, dms_timestamp
+    , op
+from cte_table
+where rnk = 1
   );
+  

@@ -1,11 +1,22 @@
 
+      
 
   create  table
     "lakehouse_prd"."rfd"."rfd_transaction_products__dbt_tmp"
     
     
   as (
-    select transactionid 
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_transaction_products"
+
+    
+
+)
+select transactionid 
 	, productid 
 	, "count" 
 	, "value"
@@ -25,5 +36,9 @@
 	, case isrefunded when 'true' then true else false end as isrefunded
 --	, proportionalvalue 
 	, case iscombo when 'true' then true else false end as iscombo
-from "lakehouse_prd"."spectrum"."trd_transaction_products"
+    , dms_timestamp
+    , op
+from cte_table
+where rnk = 1
   );
+  

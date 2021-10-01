@@ -1,11 +1,22 @@
 
+      
 
   create  table
     "lakehouse_prd"."rfd"."rfd_financial_closings__dbt_tmp"
     
     
   as (
-    select id
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_financial_closings"
+
+    
+
+)
+select id
 	, createdat
 	, createdby
 	, case isdeleted when 'true' then true when 'false' then false else null end as isdeleted
@@ -141,5 +152,9 @@
 	, paidconsumptionobligation 
 	, givenandusedbonus 
 	, everestuploadtime 
-from "lakehouse_prd"."spectrum"."trd_financial_closings"
+	, dms_timestamp
+    , op
+from cte_table
+where rnk = 1
   );
+  

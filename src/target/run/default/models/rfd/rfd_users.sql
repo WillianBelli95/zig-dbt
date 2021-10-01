@@ -1,33 +1,51 @@
 
+      
 
   create  table
     "lakehouse_prd"."rfd"."rfd_users__dbt_tmp"
     
     
   as (
-    SELECT id
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_users"
+
+    
+
+)
+select id
     , createdby
     , createdat
     , updatedat
-    , case isdeleted when 'true' then True else False end as isdeleted
-    , case isforeign when 'true' then True else False end as isforeign
+    , case isdeleted when 'true' then true else false end as isdeleted
+    , case isforeign when 'true' then true else false end as isforeign
     , cpf
     , email
     , resetpasstoken
-    , cpfdata
+    --, cpfdata
     , phone
     , birthdate
     , gender
-    , case isblocked when 'true' then True else False end as isblocked
-    , case isblockedfromapp when 'true' then True else False end as isblockedfromapp
-    , case hassetupcomplete when 'true' then True else False end as hassetupcomplete
+    , case isblocked when 'true' then true else false end as isblocked
+    , case isblockedfromapp when 'true' then true else false end as isblockedfromapp
+    , case hassetupcomplete when 'true' then true else false end as hassetupcomplete
     , setupcompletedat
+    --, auth
     , "name"
-    , case hasreceivedfirstcardbonus when 'true' then True else False end as hasreceivedfirstcardbonus
+    --, "password"
+    , avatar
+    , case hasreceivedfirstcardbonus when 'true' then true else false end as hasreceivedfirstcardbonus
     , ppulimit
-    , case iswaitingforcpfdata when 'true' then True else False end as iswaitingforcpfdata
-    , "state"
+    , case iswaitingforcpfdata when 'true' then true else false end as iswaitingforcpfdata
+    --, "state"
     , greeting
     , blockedreason
-FROM "lakehouse_prd"."spectrum"."trd_users"
+    , dms_timestamp
+    , op
+from cte_table
+where rnk = 1
   );
+  
