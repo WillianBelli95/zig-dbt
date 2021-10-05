@@ -31,7 +31,7 @@ select id
 	, placeid
 	, "date"
 	, financialclosingvalueid
-	, value
+	, "value"
 	, obs
 	, category
 	, dms_timestamp

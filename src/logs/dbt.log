@@ -74568,3 +74568,672 @@ where rnk = 1
 2021-10-01 17:30:45.928829 (MainThread): 
 Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
 2021-10-01 17:30:45.930147 (MainThread): Flushing usage events
+2021-10-05 14:15:34.811274 (MainThread): Running with dbt=0.20.1
+2021-10-05 14:15:35.279676 (MainThread): running dbt with arguments Namespace(record_timing_info=None, debug=False, log_format='default', write_json=True, use_colors=None, strict=False, warn_error=False, partial_parse=None, single_threaded=False, test_new_parser=False, use_experimental_parser=False, project_dir=None, profiles_dir='C:\\Users\\diogo\\ZigPay\\_git\\zig-dbt\\src\\profile_local', profile=None, target=None, vars='{}', log_cache_events=False, use_cache=True, fail_fast=False, threads=None, version_check=True, models=['rfd.rfd_financial_closing_values'], exclude=None, selector_name=None, state=None, defer=None, full_refresh=False, cls=<class 'dbt.task.run.RunTask'>, which='run', rpc_method='run')
+2021-10-05 14:15:35.281683 (MainThread): Tracking: do not track
+2021-10-05 14:15:35.403187 (MainThread): Partial parsing not enabled
+2021-10-05 14:15:35.991634 (MainThread): Parsing macros\generate_schema_name.sql
+2021-10-05 14:15:35.993634 (MainThread): Parsing macros\get_all_columns_except.sql
+2021-10-05 14:15:35.998640 (MainThread): Parsing macros\get_exec_hour.sql
+2021-10-05 14:15:36.000639 (MainThread): Parsing macros\get_start_run_hour.sql
+2021-10-05 14:15:36.001638 (MainThread): Parsing macros\adapters.sql
+2021-10-05 14:15:36.021632 (MainThread): Parsing macros\catalog.sql
+2021-10-05 14:15:36.030717 (MainThread): Parsing macros\relations.sql
+2021-10-05 14:15:36.031761 (MainThread): Parsing macros\materializations\snapshot_merge.sql
+2021-10-05 14:15:36.032756 (MainThread): Parsing macros\adapters.sql
+2021-10-05 14:15:36.052747 (MainThread): Parsing macros\catalog.sql
+2021-10-05 14:15:36.054745 (MainThread): Parsing macros\relations.sql
+2021-10-05 14:15:36.055745 (MainThread): Parsing macros\materializations\snapshot_merge.sql
+2021-10-05 14:15:36.056746 (MainThread): Parsing macros\core.sql
+2021-10-05 14:15:36.059745 (MainThread): Parsing macros\adapters\common.sql
+2021-10-05 14:15:36.101752 (MainThread): Parsing macros\etc\datetime.sql
+2021-10-05 14:15:36.109752 (MainThread): Parsing macros\etc\get_custom_alias.sql
+2021-10-05 14:15:36.110753 (MainThread): Parsing macros\etc\get_custom_database.sql
+2021-10-05 14:15:36.111752 (MainThread): Parsing macros\etc\get_custom_schema.sql
+2021-10-05 14:15:36.112752 (MainThread): Parsing macros\etc\is_incremental.sql
+2021-10-05 14:15:36.114750 (MainThread): Parsing macros\etc\query.sql
+2021-10-05 14:15:36.115751 (MainThread): Parsing macros\materializations\helpers.sql
+2021-10-05 14:15:36.122837 (MainThread): Parsing macros\materializations\test.sql
+2021-10-05 14:15:36.127752 (MainThread): Parsing macros\materializations\common\merge.sql
+2021-10-05 14:15:36.140844 (MainThread): Parsing macros\materializations\incremental\helpers.sql
+2021-10-05 14:15:36.142839 (MainThread): Parsing macros\materializations\incremental\incremental.sql
+2021-10-05 14:15:36.149840 (MainThread): Parsing macros\materializations\seed\seed.sql
+2021-10-05 14:15:36.169837 (MainThread): Parsing macros\materializations\snapshot\snapshot.sql
+2021-10-05 14:15:36.199748 (MainThread): Parsing macros\materializations\snapshot\snapshot_merge.sql
+2021-10-05 14:15:36.201824 (MainThread): Parsing macros\materializations\snapshot\strategies.sql
+2021-10-05 14:15:36.218824 (MainThread): Parsing macros\materializations\table\table.sql
+2021-10-05 14:15:36.224824 (MainThread): Parsing macros\materializations\view\create_or_replace_view.sql
+2021-10-05 14:15:36.229843 (MainThread): Parsing macros\materializations\view\view.sql
+2021-10-05 14:15:36.235781 (MainThread): Parsing macros\schema_tests\accepted_values.sql
+2021-10-05 14:15:36.237745 (MainThread): Parsing macros\schema_tests\not_null.sql
+2021-10-05 14:15:36.238839 (MainThread): Parsing macros\schema_tests\relationships.sql
+2021-10-05 14:15:36.239835 (MainThread): Parsing macros\schema_tests\unique.sql
+2021-10-05 14:15:36.448590 (MainThread): Acquiring new redshift connection "model.default.dev_users".
+2021-10-05 14:15:36.466761 (MainThread): Acquiring new redshift connection "model.default.dev_vendor_closings".
+2021-10-05 14:15:36.473753 (MainThread): Acquiring new redshift connection "model.default.dim_clientes".
+2021-10-05 14:15:36.477760 (MainThread): Acquiring new redshift connection "model.default.fato_checkins".
+2021-10-05 14:15:36.482759 (MainThread): Acquiring new redshift connection "model.default.fato_integrada_tpv".
+2021-10-05 14:15:36.487753 (MainThread): Acquiring new redshift connection "model.default.fato_totem_tpv".
+2021-10-05 14:15:36.492783 (MainThread): Acquiring new redshift connection "model.default.fato_tpv".
+2021-10-05 14:15:36.497752 (MainThread): Acquiring new redshift connection "model.default.fato_usuarios_unicos".
+2021-10-05 14:15:36.501752 (MainThread): Acquiring new redshift connection "model.default.rfd_fato_n_integrada_tpv".
+2021-10-05 14:15:36.504750 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_payments".
+2021-10-05 14:15:36.507752 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_post_payments".
+2021-10-05 14:15:36.513834 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_ppu_payments".
+2021-10-05 14:15:36.520855 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_pre_payments".
+2021-10-05 14:15:36.526756 (MainThread): Acquiring new redshift connection "model.default.rfd_checkins".
+2021-10-05 14:15:36.531754 (MainThread): Acquiring new redshift connection "model.default.rfd_device_event_activities".
+2021-10-05 14:15:36.536752 (MainThread): Acquiring new redshift connection "model.default.rfd_employees".
+2021-10-05 14:15:36.541752 (MainThread): Acquiring new redshift connection "model.default.rfd_events".
+2021-10-05 14:15:36.546750 (MainThread): Acquiring new redshift connection "model.default.rfd_financial_adjusts".
+2021-10-05 14:15:36.552855 (MainThread): Acquiring new redshift connection "model.default.rfd_financial_closings".
+2021-10-05 14:15:36.560806 (MainThread): Acquiring new redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:15:36.566757 (MainThread): Acquiring new redshift connection "model.default.rfd_organizations".
+2021-10-05 14:15:36.570841 (MainThread): Acquiring new redshift connection "model.default.rfd_places".
+2021-10-05 14:15:36.577758 (MainThread): Acquiring new redshift connection "model.default.rfd_place_configs".
+2021-10-05 14:15:36.584843 (MainThread): Acquiring new redshift connection "model.default.rfd_post_payments".
+2021-10-05 14:15:36.590836 (MainThread): Acquiring new redshift connection "model.default.rfd_recharges".
+2021-10-05 14:15:36.597753 (MainThread): Acquiring new redshift connection "model.default.rfd_transactions".
+2021-10-05 14:15:36.604839 (MainThread): Acquiring new redshift connection "model.default.rfd_transaction_products".
+2021-10-05 14:15:36.612835 (MainThread): Acquiring new redshift connection "model.default.rfd_users".
+2021-10-05 14:15:36.619753 (MainThread): Acquiring new redshift connection "model.default.rfd_user_events".
+2021-10-05 14:15:36.623752 (MainThread): Acquiring new redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_fato_checkins_.13e0c16b08' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_date_.80079d2ad4' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_org_.1a20c798a8' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_place_.c315b2595e' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_event_.d610522faf' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__nm_checkins_.0f9dba409e' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_fato_tpv_.4eba765e78' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.913762 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_date_.9faccbc71f' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_event_.a1a47cc048' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_org_.3c0c344814' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_place_.6cc73286e0' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__fl_ishouse_.31589e22f3' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__nm_tpv_.8d01d7997a' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_usuarios_unicos__sk_fato_clientes_unicos_.c981d3e10f' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.unique_fato_usuarios_unicos__sk_fato_clientes_unicos_.6f09e5a58f' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_usuarios_unicos__sk_date_.eb12d03c78' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:15:36.914753 (MainThread): [WARNING]: Test 'test.default.not_null_fato_usuarios_unicos__nm_clientes_unicos_.2185d5441c' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:15:36.939755 (MainThread): [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.default.finance
+
+2021-10-05 14:15:36.975065 (MainThread): Found 21 models, 16 tests, 0 snapshots, 0 analyses, 176 macros, 0 operations, 0 seed files, 19 sources, 0 exposures
+2021-10-05 14:15:36.979089 (MainThread): 
+2021-10-05 14:15:36.980064 (MainThread): Acquiring new redshift connection "master".
+2021-10-05 14:15:36.983071 (ThreadPoolExecutor-0_0): Acquiring new redshift connection "list_lakehouse_prd".
+2021-10-05 14:15:36.997074 (ThreadPoolExecutor-0_0): Using redshift connection "list_lakehouse_prd".
+2021-10-05 14:15:36.997074 (ThreadPoolExecutor-0_0): On list_lakehouse_prd: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd"} */
+
+    select distinct nspname from pg_namespace
+  
+2021-10-05 14:15:36.997074 (ThreadPoolExecutor-0_0): Opening a new connection, currently in state init
+2021-10-05 14:15:36.997074 (ThreadPoolExecutor-0_0): Connecting to Redshift using 'database' credentials
+2021-10-05 14:15:39.469929 (ThreadPoolExecutor-0_0): SQL status: SELECT in 2.47 seconds
+2021-10-05 14:15:39.474953 (ThreadPoolExecutor-0_0): On list_lakehouse_prd: Close
+2021-10-05 14:15:39.477927 (ThreadPoolExecutor-1_0): Acquiring new redshift connection "list_lakehouse_prd_rfd".
+2021-10-05 14:15:39.481955 (ThreadPoolExecutor-1_0): Using redshift connection "list_lakehouse_prd_rfd".
+2021-10-05 14:15:39.481955 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: BEGIN
+2021-10-05 14:15:39.481955 (ThreadPoolExecutor-1_0): Opening a new connection, currently in state init
+2021-10-05 14:15:39.481955 (ThreadPoolExecutor-1_0): Connecting to Redshift using 'database' credentials
+2021-10-05 14:15:39.482957 (ThreadPoolExecutor-1_1): Acquiring new redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-10-05 14:15:39.483931 (ThreadPoolExecutor-1_1): Using redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-10-05 14:15:39.484928 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: BEGIN
+2021-10-05 14:15:39.484928 (ThreadPoolExecutor-1_1): Opening a new connection, currently in state init
+2021-10-05 14:15:39.484928 (ThreadPoolExecutor-1_1): Connecting to Redshift using 'database' credentials
+2021-10-05 14:15:40.700300 (ThreadPoolExecutor-1_0): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:15:40.700300 (ThreadPoolExecutor-1_1): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:15:40.701317 (ThreadPoolExecutor-1_0): Using redshift connection "list_lakehouse_prd_rfd".
+2021-10-05 14:15:40.701317 (ThreadPoolExecutor-1_1): Using redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-10-05 14:15:40.701317 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd_rfd"} */
+select
+      'lakehouse_prd' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'rfd'
+    union all
+    select
+      'lakehouse_prd' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'rfd'
+  
+2021-10-05 14:15:40.701317 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd_dbt_test__audit"} */
+select
+      'lakehouse_prd' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_test__audit'
+    union all
+    select
+      'lakehouse_prd' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_test__audit'
+  
+2021-10-05 14:15:40.852517 (ThreadPoolExecutor-1_1): SQL status: SELECT in 0.15 seconds
+2021-10-05 14:15:40.853520 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: ROLLBACK
+2021-10-05 14:15:40.861517 (ThreadPoolExecutor-1_0): SQL status: SELECT in 0.16 seconds
+2021-10-05 14:15:40.862520 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: ROLLBACK
+2021-10-05 14:15:40.988286 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: Close
+2021-10-05 14:15:40.996291 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: Close
+2021-10-05 14:15:41.001785 (MainThread): Using redshift connection "master".
+2021-10-05 14:15:41.001785 (MainThread): On master: BEGIN
+2021-10-05 14:15:41.001785 (MainThread): Opening a new connection, currently in state init
+2021-10-05 14:15:41.001785 (MainThread): Connecting to Redshift using 'database' credentials
+2021-10-05 14:15:42.224250 (MainThread): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:15:42.224250 (MainThread): Using redshift connection "master".
+2021-10-05 14:15:42.224250 (MainThread): On master: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+2021-10-05 14:15:42.389281 (MainThread): SQL status: SELECT in 0.17 seconds
+2021-10-05 14:15:42.389281 (MainThread): On master: ROLLBACK
+2021-10-05 14:15:42.522318 (MainThread): Using redshift connection "master".
+2021-10-05 14:15:42.522318 (MainThread): On master: BEGIN
+2021-10-05 14:15:42.789356 (MainThread): SQL status: BEGIN in 0.27 seconds
+2021-10-05 14:15:42.790358 (MainThread): On master: COMMIT
+2021-10-05 14:15:42.790358 (MainThread): Using redshift connection "master".
+2021-10-05 14:15:42.790358 (MainThread): On master: COMMIT
+2021-10-05 14:15:42.923656 (MainThread): SQL status: COMMIT in 0.13 seconds
+2021-10-05 14:15:42.924650 (MainThread): On master: Close
+2021-10-05 14:15:42.924650 (MainThread): 11:15:42 | Concurrency: 4 threads (target='dev')
+2021-10-05 14:15:42.924650 (MainThread): 11:15:42 | 
+2021-10-05 14:15:42.930985 (Thread-1): Began running node model.default.rfd_financial_closing_values
+2021-10-05 14:15:42.930985 (Thread-1): 11:15:42 | 1 of 1 START incremental model rfd.rfd_financial_closing_values...... [RUN]
+2021-10-05 14:15:42.931995 (Thread-1): Acquiring new redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:15:42.932973 (Thread-1): Compiling model.default.rfd_financial_closing_values
+2021-10-05 14:15:42.940029 (Thread-1): Writing injected SQL for node "model.default.rfd_financial_closing_values"
+2021-10-05 14:15:42.941097 (Thread-1): finished collecting timing info
+2021-10-05 14:15:42.994227 (Thread-1): Writing runtime SQL for node "model.default.rfd_financial_closing_values"
+2021-10-05 14:15:42.997227 (Thread-1): Using redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:15:42.997227 (Thread-1): On model.default.rfd_financial_closing_values: BEGIN
+2021-10-05 14:15:42.998228 (Thread-1): Opening a new connection, currently in state init
+2021-10-05 14:15:42.998228 (Thread-1): Connecting to Redshift using 'database' credentials
+2021-10-05 14:15:44.212427 (Thread-1): SQL status: BEGIN in 1.21 seconds
+2021-10-05 14:15:44.212427 (Thread-1): Using redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:15:44.212427 (Thread-1): On model.default.rfd_financial_closing_values: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "node_id": "model.default.rfd_financial_closing_values"} */
+
+      
+
+  create  table
+    "lakehouse_prd"."rfd"."rfd_financial_closing_values"
+    
+    
+  as (
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_financial_closing_values"
+
+    
+
+)
+select id
+    , createdat
+    , createdby
+    , case isdeleted when 'true' then true else false end as isdeleted
+    , financialclosingid
+    , placeid
+    , eventid
+    , "value"
+    , relativeto
+    , paydate
+    , financialclosingdate
+    , originalpaydate
+    , withdrew
+    , doneafterevent
+    , obs
+    , billid
+	, dms_timestamp
+    , coalesce(op, 'I') as op
+from cte_table
+where rnk = 1
+  );
+  
+2021-10-05 14:16:20.535097 (Thread-1): SQL status: SELECT in 36.32 seconds
+2021-10-05 14:16:20.546823 (Thread-1): 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+2021-10-05 14:16:20.546823 (Thread-1): Using redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:16:20.546823 (Thread-1): On model.default.rfd_financial_closing_values: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "node_id": "model.default.rfd_financial_closing_values"} */
+
+        delete from "lakehouse_prd"."rfd"."rfd_financial_closing_values" where op = 'D'
+      
+2021-10-05 14:16:20.790276 (Thread-1): SQL status: DELETE 0 in 0.24 seconds
+2021-10-05 14:16:20.790276 (Thread-1): On model.default.rfd_financial_closing_values: COMMIT
+2021-10-05 14:16:20.791280 (Thread-1): Using redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:16:20.791280 (Thread-1): On model.default.rfd_financial_closing_values: COMMIT
+2021-10-05 14:16:21.129009 (Thread-1): SQL status: COMMIT in 0.34 seconds
+2021-10-05 14:16:21.130013 (Thread-1): finished collecting timing info
+2021-10-05 14:16:21.130013 (Thread-1): On model.default.rfd_financial_closing_values: Close
+2021-10-05 14:16:21.131006 (Thread-1): 11:16:21 | 1 of 1 OK created incremental model rfd.rfd_financial_closing_values. [SELECT in 38.20s]
+2021-10-05 14:16:21.131006 (Thread-1): Finished running node model.default.rfd_financial_closing_values
+2021-10-05 14:16:21.134011 (MainThread): Acquiring new redshift connection "master".
+2021-10-05 14:16:21.134011 (MainThread): Using redshift connection "master".
+2021-10-05 14:16:21.134011 (MainThread): On master: BEGIN
+2021-10-05 14:16:21.134011 (MainThread): Opening a new connection, currently in state closed
+2021-10-05 14:16:21.134011 (MainThread): Connecting to Redshift using 'database' credentials
+2021-10-05 14:16:22.353923 (MainThread): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:16:22.354874 (MainThread): On master: COMMIT
+2021-10-05 14:16:22.354874 (MainThread): Using redshift connection "master".
+2021-10-05 14:16:22.354874 (MainThread): On master: COMMIT
+2021-10-05 14:16:22.488261 (MainThread): SQL status: COMMIT in 0.13 seconds
+2021-10-05 14:16:22.488261 (MainThread): On master: Close
+2021-10-05 14:16:22.489265 (MainThread): 11:16:22 | 
+2021-10-05 14:16:22.489265 (MainThread): 11:16:22 | Finished running 1 incremental model in 45.51s.
+2021-10-05 14:16:22.489265 (MainThread): Connection 'master' was properly closed.
+2021-10-05 14:16:22.489265 (MainThread): Connection 'list_lakehouse_prd' was properly closed.
+2021-10-05 14:16:22.489265 (MainThread): Connection 'list_lakehouse_prd_rfd' was properly closed.
+2021-10-05 14:16:22.489265 (MainThread): Connection 'list_lakehouse_prd_dbt_test__audit' was properly closed.
+2021-10-05 14:16:22.489265 (MainThread): Connection 'model.default.rfd_financial_closing_values' was properly closed.
+2021-10-05 14:16:22.499270 (MainThread): 
+2021-10-05 14:16:22.499270 (MainThread): Completed successfully
+2021-10-05 14:16:22.500263 (MainThread): 
+Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+2021-10-05 14:16:22.500263 (MainThread): Flushing usage events
+2021-10-05 14:17:04.403908 (MainThread): Running with dbt=0.20.1
+2021-10-05 14:17:04.731236 (MainThread): running dbt with arguments Namespace(record_timing_info=None, debug=False, log_format='default', write_json=True, use_colors=None, strict=False, warn_error=False, partial_parse=None, single_threaded=False, test_new_parser=False, use_experimental_parser=False, project_dir=None, profiles_dir='C:\\Users\\diogo\\ZigPay\\_git\\zig-dbt\\src\\profile_local', profile=None, target=None, vars='{}', log_cache_events=False, use_cache=True, fail_fast=False, threads=None, version_check=True, models=['rfd.rfd_withdraw_requests'], exclude=None, selector_name=None, state=None, defer=None, full_refresh=False, cls=<class 'dbt.task.run.RunTask'>, which='run', rpc_method='run')
+2021-10-05 14:17:04.731236 (MainThread): Tracking: do not track
+2021-10-05 14:17:04.833297 (MainThread): Partial parsing not enabled
+2021-10-05 14:17:04.880227 (MainThread): Parsing macros\generate_schema_name.sql
+2021-10-05 14:17:04.882223 (MainThread): Parsing macros\get_all_columns_except.sql
+2021-10-05 14:17:04.886223 (MainThread): Parsing macros\get_exec_hour.sql
+2021-10-05 14:17:04.887306 (MainThread): Parsing macros\get_start_run_hour.sql
+2021-10-05 14:17:04.889396 (MainThread): Parsing macros\adapters.sql
+2021-10-05 14:17:04.920321 (MainThread): Parsing macros\catalog.sql
+2021-10-05 14:17:04.933314 (MainThread): Parsing macros\relations.sql
+2021-10-05 14:17:04.934388 (MainThread): Parsing macros\materializations\snapshot_merge.sql
+2021-10-05 14:17:04.934388 (MainThread): Parsing macros\adapters.sql
+2021-10-05 14:17:04.957386 (MainThread): Parsing macros\catalog.sql
+2021-10-05 14:17:04.960353 (MainThread): Parsing macros\relations.sql
+2021-10-05 14:17:04.961316 (MainThread): Parsing macros\materializations\snapshot_merge.sql
+2021-10-05 14:17:04.964316 (MainThread): Parsing macros\core.sql
+2021-10-05 14:17:04.970577 (MainThread): Parsing macros\adapters\common.sql
+2021-10-05 14:17:05.027583 (MainThread): Parsing macros\etc\datetime.sql
+2021-10-05 14:17:05.038580 (MainThread): Parsing macros\etc\get_custom_alias.sql
+2021-10-05 14:17:05.038580 (MainThread): Parsing macros\etc\get_custom_database.sql
+2021-10-05 14:17:05.040658 (MainThread): Parsing macros\etc\get_custom_schema.sql
+2021-10-05 14:17:05.042657 (MainThread): Parsing macros\etc\is_incremental.sql
+2021-10-05 14:17:05.044658 (MainThread): Parsing macros\etc\query.sql
+2021-10-05 14:17:05.045581 (MainThread): Parsing macros\materializations\helpers.sql
+2021-10-05 14:17:05.055575 (MainThread): Parsing macros\materializations\test.sql
+2021-10-05 14:17:05.063577 (MainThread): Parsing macros\materializations\common\merge.sql
+2021-10-05 14:17:05.080715 (MainThread): Parsing macros\materializations\incremental\helpers.sql
+2021-10-05 14:17:05.081809 (MainThread): Parsing macros\materializations\incremental\incremental.sql
+2021-10-05 14:17:05.090721 (MainThread): Parsing macros\materializations\seed\seed.sql
+2021-10-05 14:17:05.114721 (MainThread): Parsing macros\materializations\snapshot\snapshot.sql
+2021-10-05 14:17:05.147715 (MainThread): Parsing macros\materializations\snapshot\snapshot_merge.sql
+2021-10-05 14:17:05.149823 (MainThread): Parsing macros\materializations\snapshot\strategies.sql
+2021-10-05 14:17:05.170713 (MainThread): Parsing macros\materializations\table\table.sql
+2021-10-05 14:17:05.177714 (MainThread): Parsing macros\materializations\view\create_or_replace_view.sql
+2021-10-05 14:17:05.184716 (MainThread): Parsing macros\materializations\view\view.sql
+2021-10-05 14:17:05.191720 (MainThread): Parsing macros\schema_tests\accepted_values.sql
+2021-10-05 14:17:05.193713 (MainThread): Parsing macros\schema_tests\not_null.sql
+2021-10-05 14:17:05.194714 (MainThread): Parsing macros\schema_tests\relationships.sql
+2021-10-05 14:17:05.197715 (MainThread): Parsing macros\schema_tests\unique.sql
+2021-10-05 14:17:05.403780 (MainThread): Acquiring new redshift connection "model.default.dev_users".
+2021-10-05 14:17:05.422763 (MainThread): Acquiring new redshift connection "model.default.dev_vendor_closings".
+2021-10-05 14:17:05.432681 (MainThread): Acquiring new redshift connection "model.default.dim_clientes".
+2021-10-05 14:17:05.437681 (MainThread): Acquiring new redshift connection "model.default.fato_checkins".
+2021-10-05 14:17:05.443700 (MainThread): Acquiring new redshift connection "model.default.fato_integrada_tpv".
+2021-10-05 14:17:05.450691 (MainThread): Acquiring new redshift connection "model.default.fato_totem_tpv".
+2021-10-05 14:17:05.457692 (MainThread): Acquiring new redshift connection "model.default.fato_tpv".
+2021-10-05 14:17:05.463686 (MainThread): Acquiring new redshift connection "model.default.fato_usuarios_unicos".
+2021-10-05 14:17:05.469725 (MainThread): Acquiring new redshift connection "model.default.rfd_fato_n_integrada_tpv".
+2021-10-05 14:17:05.472774 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_payments".
+2021-10-05 14:17:05.480726 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_post_payments".
+2021-10-05 14:17:05.488782 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_ppu_payments".
+2021-10-05 14:17:05.502770 (MainThread): Acquiring new redshift connection "model.default.rfd_buyer_pre_payments".
+2021-10-05 14:17:05.511685 (MainThread): Acquiring new redshift connection "model.default.rfd_checkins".
+2021-10-05 14:17:05.521685 (MainThread): Acquiring new redshift connection "model.default.rfd_device_event_activities".
+2021-10-05 14:17:05.531768 (MainThread): Acquiring new redshift connection "model.default.rfd_employees".
+2021-10-05 14:17:05.540701 (MainThread): Acquiring new redshift connection "model.default.rfd_events".
+2021-10-05 14:17:05.553688 (MainThread): Acquiring new redshift connection "model.default.rfd_financial_adjusts".
+2021-10-05 14:17:05.561686 (MainThread): Acquiring new redshift connection "model.default.rfd_financial_closings".
+2021-10-05 14:17:05.572689 (MainThread): Acquiring new redshift connection "model.default.rfd_financial_closing_values".
+2021-10-05 14:17:05.581710 (MainThread): Acquiring new redshift connection "model.default.rfd_organizations".
+2021-10-05 14:17:05.586698 (MainThread): Acquiring new redshift connection "model.default.rfd_places".
+2021-10-05 14:17:05.594781 (MainThread): Acquiring new redshift connection "model.default.rfd_place_configs".
+2021-10-05 14:17:05.602682 (MainThread): Acquiring new redshift connection "model.default.rfd_post_payments".
+2021-10-05 14:17:05.612686 (MainThread): Acquiring new redshift connection "model.default.rfd_recharges".
+2021-10-05 14:17:05.621686 (MainThread): Acquiring new redshift connection "model.default.rfd_transactions".
+2021-10-05 14:17:05.629682 (MainThread): Acquiring new redshift connection "model.default.rfd_transaction_products".
+2021-10-05 14:17:05.638682 (MainThread): Acquiring new redshift connection "model.default.rfd_users".
+2021-10-05 14:17:05.646682 (MainThread): Acquiring new redshift connection "model.default.rfd_user_events".
+2021-10-05 14:17:05.651682 (MainThread): Acquiring new redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:17:05.885328 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_fato_checkins_.13e0c16b08' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:17:05.885328 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_date_.80079d2ad4' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:17:05.885328 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_org_.1a20c798a8' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:17:05.885328 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_place_.c315b2595e' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:17:05.885328 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__sk_event_.d610522faf' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:17:05.885328 (MainThread): [WARNING]: Test 'test.default.not_null_fato_checkins__nm_checkins_.0f9dba409e' (models\dwh\schemas\fato_checkins.yml) depends on a node named 'fato_checkins' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_fato_tpv_.4eba765e78' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_date_.9faccbc71f' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_event_.a1a47cc048' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_org_.3c0c344814' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__sk_place_.6cc73286e0' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__fl_ishouse_.31589e22f3' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_tpv__nm_tpv_.8d01d7997a' (models\dwh\schemas\fato_tpv.yml) depends on a node named 'fato_tpv' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_usuarios_unicos__sk_fato_clientes_unicos_.c981d3e10f' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.unique_fato_usuarios_unicos__sk_fato_clientes_unicos_.6f09e5a58f' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_usuarios_unicos__sk_date_.eb12d03c78' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:17:05.886240 (MainThread): [WARNING]: Test 'test.default.not_null_fato_usuarios_unicos__nm_clientes_unicos_.2185d5441c' (models\dwh\schemas\fato_usuarios_unicos.yml) depends on a node named 'fato_usuarios_unicos' which is disabled
+2021-10-05 14:17:05.904241 (MainThread): [WARNING]: Configuration paths exist in your dbt_project.yml file which do not apply to any resources.
+There are 1 unused configuration paths:
+- models.default.finance
+
+2021-10-05 14:17:05.932248 (MainThread): Found 21 models, 16 tests, 0 snapshots, 0 analyses, 176 macros, 0 operations, 0 seed files, 19 sources, 0 exposures
+2021-10-05 14:17:05.935238 (MainThread): 
+2021-10-05 14:17:05.936282 (MainThread): Acquiring new redshift connection "master".
+2021-10-05 14:17:05.936951 (ThreadPoolExecutor-0_0): Acquiring new redshift connection "list_lakehouse_prd".
+2021-10-05 14:17:05.946957 (ThreadPoolExecutor-0_0): Using redshift connection "list_lakehouse_prd".
+2021-10-05 14:17:05.946957 (ThreadPoolExecutor-0_0): On list_lakehouse_prd: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd"} */
+
+    select distinct nspname from pg_namespace
+  
+2021-10-05 14:17:05.946957 (ThreadPoolExecutor-0_0): Opening a new connection, currently in state init
+2021-10-05 14:17:05.947968 (ThreadPoolExecutor-0_0): Connecting to Redshift using 'database' credentials
+2021-10-05 14:17:07.236143 (ThreadPoolExecutor-0_0): SQL status: SELECT in 1.29 seconds
+2021-10-05 14:17:07.241144 (ThreadPoolExecutor-0_0): On list_lakehouse_prd: Close
+2021-10-05 14:17:07.247150 (ThreadPoolExecutor-1_0): Acquiring new redshift connection "list_lakehouse_prd_rfd".
+2021-10-05 14:17:07.257109 (ThreadPoolExecutor-1_0): Using redshift connection "list_lakehouse_prd_rfd".
+2021-10-05 14:17:07.257109 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: BEGIN
+2021-10-05 14:17:07.257109 (ThreadPoolExecutor-1_0): Opening a new connection, currently in state init
+2021-10-05 14:17:07.257109 (ThreadPoolExecutor-1_0): Connecting to Redshift using 'database' credentials
+2021-10-05 14:17:07.258118 (ThreadPoolExecutor-1_1): Acquiring new redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-10-05 14:17:07.260117 (ThreadPoolExecutor-1_1): Using redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-10-05 14:17:07.260117 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: BEGIN
+2021-10-05 14:17:07.260117 (ThreadPoolExecutor-1_1): Opening a new connection, currently in state init
+2021-10-05 14:17:07.260117 (ThreadPoolExecutor-1_1): Connecting to Redshift using 'database' credentials
+2021-10-05 14:17:08.474001 (ThreadPoolExecutor-1_0): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:17:08.474001 (ThreadPoolExecutor-1_0): Using redshift connection "list_lakehouse_prd_rfd".
+2021-10-05 14:17:08.474001 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd_rfd"} */
+select
+      'lakehouse_prd' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'rfd'
+    union all
+    select
+      'lakehouse_prd' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'rfd'
+  
+2021-10-05 14:17:08.477452 (ThreadPoolExecutor-1_1): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:17:08.477452 (ThreadPoolExecutor-1_1): Using redshift connection "list_lakehouse_prd_dbt_test__audit".
+2021-10-05 14:17:08.477452 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "list_lakehouse_prd_dbt_test__audit"} */
+select
+      'lakehouse_prd' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'dbt_test__audit'
+    union all
+    select
+      'lakehouse_prd' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'dbt_test__audit'
+  
+2021-10-05 14:17:08.628238 (ThreadPoolExecutor-1_1): SQL status: SELECT in 0.15 seconds
+2021-10-05 14:17:08.628840 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: ROLLBACK
+2021-10-05 14:17:08.640140 (ThreadPoolExecutor-1_0): SQL status: SELECT in 0.17 seconds
+2021-10-05 14:17:08.642141 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: ROLLBACK
+2021-10-05 14:17:08.763140 (ThreadPoolExecutor-1_1): On list_lakehouse_prd_dbt_test__audit: Close
+2021-10-05 14:17:08.775137 (ThreadPoolExecutor-1_0): On list_lakehouse_prd_rfd: Close
+2021-10-05 14:17:08.780798 (MainThread): Using redshift connection "master".
+2021-10-05 14:17:08.780798 (MainThread): On master: BEGIN
+2021-10-05 14:17:08.780798 (MainThread): Opening a new connection, currently in state init
+2021-10-05 14:17:08.780798 (MainThread): Connecting to Redshift using 'database' credentials
+2021-10-05 14:17:09.998053 (MainThread): SQL status: BEGIN in 1.22 seconds
+2021-10-05 14:17:09.998053 (MainThread): Using redshift connection "master".
+2021-10-05 14:17:09.998053 (MainThread): On master: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "connection_name": "master"} */
+with relation as (
+        select
+            pg_rewrite.ev_class as class,
+            pg_rewrite.oid as id
+        from pg_rewrite
+    ),
+    class as (
+        select
+            oid as id,
+            relname as name,
+            relnamespace as schema,
+            relkind as kind
+        from pg_class
+    ),
+    dependency as (
+        select
+            pg_depend.objid as id,
+            pg_depend.refobjid as ref
+        from pg_depend
+    ),
+    schema as (
+        select
+            pg_namespace.oid as id,
+            pg_namespace.nspname as name
+        from pg_namespace
+        where nspname != 'information_schema' and nspname not like 'pg\_%'
+    ),
+    referenced as (
+        select
+            relation.id AS id,
+            referenced_class.name ,
+            referenced_class.schema ,
+            referenced_class.kind
+        from relation
+        join class as referenced_class on relation.class=referenced_class.id
+        where referenced_class.kind in ('r', 'v')
+    ),
+    relationships as (
+        select
+            referenced.name as referenced_name,
+            referenced.schema as referenced_schema_id,
+            dependent_class.name as dependent_name,
+            dependent_class.schema as dependent_schema_id,
+            referenced.kind as kind
+        from referenced
+        join dependency on referenced.id=dependency.id
+        join class as dependent_class on dependency.ref=dependent_class.id
+        where
+            (referenced.name != dependent_class.name or
+             referenced.schema != dependent_class.schema)
+    )
+
+    select
+        referenced_schema.name as referenced_schema,
+        relationships.referenced_name as referenced_name,
+        dependent_schema.name as dependent_schema,
+        relationships.dependent_name as dependent_name
+    from relationships
+    join schema as dependent_schema on relationships.dependent_schema_id=dependent_schema.id
+    join schema as referenced_schema on relationships.referenced_schema_id=referenced_schema.id
+    group by referenced_schema, referenced_name, dependent_schema, dependent_name
+    order by referenced_schema, referenced_name, dependent_schema, dependent_name;
+2021-10-05 14:17:10.168866 (MainThread): SQL status: SELECT in 0.17 seconds
+2021-10-05 14:17:10.169859 (MainThread): On master: ROLLBACK
+2021-10-05 14:17:10.304827 (MainThread): Using redshift connection "master".
+2021-10-05 14:17:10.304827 (MainThread): On master: BEGIN
+2021-10-05 14:17:10.574287 (MainThread): SQL status: BEGIN in 0.27 seconds
+2021-10-05 14:17:10.574287 (MainThread): On master: COMMIT
+2021-10-05 14:17:10.574287 (MainThread): Using redshift connection "master".
+2021-10-05 14:17:10.574287 (MainThread): On master: COMMIT
+2021-10-05 14:17:10.708209 (MainThread): SQL status: COMMIT in 0.13 seconds
+2021-10-05 14:17:10.708209 (MainThread): On master: Close
+2021-10-05 14:17:10.708209 (MainThread): 11:17:10 | Concurrency: 4 threads (target='dev')
+2021-10-05 14:17:10.709110 (MainThread): 11:17:10 | 
+2021-10-05 14:17:10.712116 (Thread-1): Began running node model.default.rfd_withdraw_requests
+2021-10-05 14:17:10.712116 (Thread-1): 11:17:10 | 1 of 1 START incremental model rfd.rfd_withdraw_requests............. [RUN]
+2021-10-05 14:17:10.713116 (Thread-1): Acquiring new redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:17:10.713116 (Thread-1): Compiling model.default.rfd_withdraw_requests
+2021-10-05 14:17:10.717146 (Thread-1): Writing injected SQL for node "model.default.rfd_withdraw_requests"
+2021-10-05 14:17:10.718117 (Thread-1): finished collecting timing info
+2021-10-05 14:17:10.768116 (Thread-1): Writing runtime SQL for node "model.default.rfd_withdraw_requests"
+2021-10-05 14:17:10.769116 (Thread-1): Using redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:17:10.769116 (Thread-1): On model.default.rfd_withdraw_requests: BEGIN
+2021-10-05 14:17:10.769116 (Thread-1): Opening a new connection, currently in state init
+2021-10-05 14:17:10.769116 (Thread-1): Connecting to Redshift using 'database' credentials
+2021-10-05 14:17:11.981548 (Thread-1): SQL status: BEGIN in 1.21 seconds
+2021-10-05 14:17:11.981548 (Thread-1): Using redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:17:11.981548 (Thread-1): On model.default.rfd_withdraw_requests: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "node_id": "model.default.rfd_withdraw_requests"} */
+
+      
+
+  create  table
+    "lakehouse_prd"."rfd"."rfd_withdraw_requests"
+    
+    
+  as (
+    
+
+with cte_table as (
+    select *
+        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+    from "lakehouse_prd"."spectrum"."lnd_zig_withdraw_requests"
+
+    
+
+)
+select id
+    , createdat
+    , createdby
+    , case isdeleted when 'true' then true else false end as isdeleted
+    , "type"
+    , "value"
+    , requestdate
+    , paymentdate
+    , "status"
+    , anticipationfee
+    , paymentmethod
+    , organizationid
+    , placeid
+    , obs
+    , updatedat
+    , clientobservation
+    , json_extract_path_text(bankaccount, 'bank', true) as bank_number
+    , json_extract_path_text(bankaccount, 'agency', true) as bank_agency
+    , json_extract_path_text(bankaccount, 'account', true) as bank_account
+    , json_extract_path_text(bankaccount, 'cpfOrCnpj', true) as bank_document
+    , proratafee
+	, dms_timestamp
+    , coalesce(op, 'I') as op
+from cte_table
+where rnk = 1
+  );
+  
+2021-10-05 14:17:41.935789 (Thread-1): SQL status: SELECT in 29.95 seconds
+2021-10-05 14:17:41.945798 (Thread-1): 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.
+2021-10-05 14:17:41.945798 (Thread-1): Using redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:17:41.945798 (Thread-1): On model.default.rfd_withdraw_requests: /* {"app": "dbt", "dbt_version": "0.20.1", "profile_name": "zig", "target_name": "dev", "node_id": "model.default.rfd_withdraw_requests"} */
+
+        delete from "lakehouse_prd"."rfd"."rfd_withdraw_requests" where op = 'D'
+      
+2021-10-05 14:17:42.183725 (Thread-1): SQL status: DELETE 0 in 0.24 seconds
+2021-10-05 14:17:42.184734 (Thread-1): On model.default.rfd_withdraw_requests: COMMIT
+2021-10-05 14:17:42.184734 (Thread-1): Using redshift connection "model.default.rfd_withdraw_requests".
+2021-10-05 14:17:42.184734 (Thread-1): On model.default.rfd_withdraw_requests: COMMIT
+2021-10-05 14:17:42.500955 (Thread-1): SQL status: COMMIT in 0.32 seconds
+2021-10-05 14:17:42.501954 (Thread-1): finished collecting timing info
+2021-10-05 14:17:42.501954 (Thread-1): On model.default.rfd_withdraw_requests: Close
+2021-10-05 14:17:42.502695 (Thread-1): 11:17:42 | 1 of 1 OK created incremental model rfd.rfd_withdraw_requests........ [SELECT in 31.79s]
+2021-10-05 14:17:42.502695 (Thread-1): Finished running node model.default.rfd_withdraw_requests
+2021-10-05 14:17:42.503702 (MainThread): Acquiring new redshift connection "master".
+2021-10-05 14:17:42.503702 (MainThread): Using redshift connection "master".
+2021-10-05 14:17:42.503702 (MainThread): On master: BEGIN
+2021-10-05 14:17:42.503702 (MainThread): Opening a new connection, currently in state closed
+2021-10-05 14:17:42.503702 (MainThread): Connecting to Redshift using 'database' credentials
+2021-10-05 14:17:43.842164 (MainThread): SQL status: BEGIN in 1.34 seconds
+2021-10-05 14:17:43.842164 (MainThread): On master: COMMIT
+2021-10-05 14:17:43.842164 (MainThread): Using redshift connection "master".
+2021-10-05 14:17:43.842164 (MainThread): On master: COMMIT
+2021-10-05 14:17:43.977335 (MainThread): SQL status: COMMIT in 0.14 seconds
+2021-10-05 14:17:43.977335 (MainThread): On master: Close
+2021-10-05 14:17:43.978296 (MainThread): 11:17:43 | 
+2021-10-05 14:17:43.978296 (MainThread): 11:17:43 | Finished running 1 incremental model in 38.04s.
+2021-10-05 14:17:43.978296 (MainThread): Connection 'master' was properly closed.
+2021-10-05 14:17:43.978296 (MainThread): Connection 'list_lakehouse_prd' was properly closed.
+2021-10-05 14:17:43.979292 (MainThread): Connection 'list_lakehouse_prd_rfd' was properly closed.
+2021-10-05 14:17:43.979292 (MainThread): Connection 'list_lakehouse_prd_dbt_test__audit' was properly closed.
+2021-10-05 14:17:43.979292 (MainThread): Connection 'model.default.rfd_withdraw_requests' was properly closed.
+2021-10-05 14:17:43.992290 (MainThread): 
+2021-10-05 14:17:43.993292 (MainThread): Completed successfully
+2021-10-05 14:17:43.994290 (MainThread): 
+Done. PASS=1 WARN=0 ERROR=0 SKIP=0 TOTAL=1
+2021-10-05 14:17:43.994290 (MainThread): Flushing usage events

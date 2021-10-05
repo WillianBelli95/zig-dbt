@@ -4,8 +4,8 @@ select "placeId"
        ,sum(case when ("category" = 'posTax' and "obs" ilike '%cr_dito%') then value else 0 end)::float/100     as creditPosFeeZig
        ,sum(case when ("category" = 'pos' and "obs" ilike '%d_bito%') then value else 0 end)::float/100         as debitPosZig
        ,sum(case when ("category" = 'posTax' and "obs" ilike '%d_bito%') then value else 0 end)::float/100      as debitPosFeeZig
-from {{source('spectrum','trd_financial_adjusts')}} fa
+from {{ref('rfd_financial_adjusts')}} fa
 where   1=1
-    and "isDeleted"='false'
+    and not "isDeleted"
     and "category" in ('posTax','pos')
 group by 1,2
