@@ -6,6 +6,13 @@ with cte_table as (
     from "lakehouse_prd"."spectrum"."lnd_zig_transaction_products"
 
     
+    where 1=1
+        and partition_0::int = date_part(year, getdate())
+		and partition_1::int = date_part(month, getdate())
+        
+            and partition_2::int = date_part(day, getdate())
+        
+    
 
 )
 select transactionid 
@@ -29,6 +36,6 @@ select transactionid
 --	, proportionalvalue 
 	, case iscombo when 'true' then true else false end as iscombo
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

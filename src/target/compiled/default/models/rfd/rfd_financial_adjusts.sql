@@ -6,6 +6,13 @@ with cte_table as (
     from "lakehouse_prd"."spectrum"."lnd_zig_financial_adjusts"
 
     
+    where 1=1
+        and partition_0::int = date_part(year, getdate())
+		and partition_1::int = date_part(month, getdate())
+        
+            and partition_2::int = date_part(day, getdate())
+        
+    
 
 )
 select id
@@ -16,7 +23,7 @@ select id
 	, placeid
 	, "date"
 	, financialclosingvalueid
-	, value
+	, "value"
 	, obs
 	, category
 	, dms_timestamp

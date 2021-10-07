@@ -43,6 +43,6 @@ SELECT id
     , validplaces
     , innovaroid
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

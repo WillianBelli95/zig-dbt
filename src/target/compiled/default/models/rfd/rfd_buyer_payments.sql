@@ -13,11 +13,10 @@ SELECT
 , (buyer_pre_payments.type = 'FromApp') paidbyapp
 , transactions.isrefunded as isrefunded
 , buyer_pre_payments.value
+, buyer_pre_payments.dms_timestamp
 FROM "lakehouse_prd"."rfd"."rfd_buyer_pre_payments" as buyer_pre_payments
 INNER JOIN "lakehouse_prd"."rfd"."rfd_transactions" as transactions ON buyer_pre_payments.transactionid = transactions.id AND buyer_pre_payments.eventid = transactions.eventid
 LEFT JOIN "lakehouse_prd"."rfd"."rfd_recharges" as recharges ON recharges.id = buyer_pre_payments.rechargeid
-
-
 
 UNION ALL 
 
@@ -36,10 +35,9 @@ SELECT
 , buyer_post_payments.paidbyapp as paidByApp
 , transactions.isrefunded as isRefunded
 , buyer_post_payments.value
+, buyer_post_payments.dms_timestamp
 FROM "lakehouse_prd"."rfd"."rfd_buyer_post_payments" as buyer_post_payments
 INNER JOIN "lakehouse_prd"."rfd"."rfd_transactions" as transactions ON buyer_post_payments.transactionid = transactions.id AND buyer_post_payments.eventid = transactions.eventid
-
-
 
 UNION ALL
 SELECT
@@ -57,6 +55,6 @@ SELECT
 , True as paidByApp
 , transactions.isrefunded as isrefunded
 , buyer_ppu_payments.value
+, buyer_ppu_payments.dms_timestamp
 FROM "lakehouse_prd"."rfd"."rfd_buyer_ppu_payments" as buyer_ppu_payments
 INNER JOIN "lakehouse_prd"."rfd"."rfd_transactions" as transactions ON buyer_ppu_payments.transactionid = transactions.id AND buyer_ppu_payments.eventid = transactions.eventid
-

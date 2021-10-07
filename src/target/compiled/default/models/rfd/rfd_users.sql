@@ -43,6 +43,6 @@ select id
     , greeting
     , blockedreason
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

@@ -26,6 +26,6 @@ select transactionid
     , id
     , case isrelativetotip when 'true' then true else false end as isrelativetotip
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

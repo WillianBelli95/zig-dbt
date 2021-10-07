@@ -6,6 +6,13 @@ with cte_table as (
     from "lakehouse_prd"."spectrum"."lnd_zig_places"
 
     
+    where 1=1
+        and partition_0::int = date_part(year, getdate())
+		and partition_1::int = date_part(month, getdate())
+        
+            and partition_2::int = date_part(day, getdate())
+        
+    
 
 )
 select id

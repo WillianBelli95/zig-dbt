@@ -21,32 +21,32 @@ select id
 	, case isdeleted when 'true' then true when 'false' then false else null end as isdeleted
 	, "date"
 	, "type"
-	, cast('0' || REGEXP_SUBSTR(split_part(fee, ',', 1), '[0-9.]+') as float) as fee_app
-	, cast('0' || split_part(fee, ',', 2) as float) as fee_inhouse
-	, cast('0' || split_part(fee, ',', 3) as float) as fee_expired_recharge
-	, cast('0' || split_part(fee, ',', 4) as float) as fee_card
-	, cast('0' || split_part(fee, ',', 5) as float) as fee_recharge_remainings
-	, cast('0' || split_part(fee, ',', 6) as float) as fee_zig_machine_credit
-	, cast('0' || split_part(fee, ',', 7) as float) as fee_zig_machine_debit
-	, cast('0' || split_part(fee, ',', 8) as float) as fee_debit_acquirer
-	, cast('0' || split_part(fee, ',', 9) as float) as fee_credit_acquirer
-	, cast('0' || split_part(fee, ',', 10) as float) as fee_bonus
-	, cast('0' || split_part(fee, ',', 11) as float) as fee_sms_cost
-	, cast('0' || split_part(fee, ',', 12) as float) as fee_cpf_consult_cost
+	, cast(REGEXP_SUBSTR(split_part(fee, ',', 1), '[0-9.]+') || '0' as float) as fee_app
+	, cast(split_part(fee, ',', 2) || '0' as float) as fee_inhouse
+	, cast(split_part(fee, ',', 3) || '0' as float) as fee_expired_recharge
+	, cast(split_part(fee, ',', 4) || '0' as float) as fee_card
+	, cast(split_part(fee, ',', 5) || '0' as float) as fee_recharge_remainings
+	, cast(split_part(fee, ',', 6) || '0' as float) as fee_zig_machine_credit
+	, cast(split_part(fee, ',', 7) || '0' as float) as fee_zig_machine_debit
+	, cast(split_part(fee, ',', 8) || '0' as float) as fee_debit_acquirer
+	, cast(split_part(fee, ',', 9) || '0' as float) as fee_credit_acquirer
+	, cast(split_part(fee, ',', 10) || '0' as float) as fee_bonus
+	, cast(split_part(fee, ',', 11) || '0' as float) as fee_sms_cost
+	, cast(split_part(fee, ',', 12) || '0' as float) as fee_cpf_consult_cost
 	, case split_part(fee, ',', 13) when 'true' then true else 'false' end as has_customized_card
-	, cast('0' || split_part(fee, ',', 14) as float) as fee_bar_income
-	, cast('0' || split_part(fee, ',', 15) as float) as fee_entrance_income
-	, cast('0' || split_part(fee, ',', 16) as float) as fee_bar_minimum_consumption
-	, cast('0' || split_part(fee, ',', 17) as float) as fee_entrance_minimum_consumption
-	, cast('0' || split_part(fee, ',', 18) as float) as debit_days
-	, cast('0' || split_part(fee, ',', 19) as float) as credit_days
+	, cast(split_part(fee, ',', 14) || '0' as float) as fee_bar_income
+	, cast(split_part(fee, ',', 15) || '0' as float) as fee_entrance_income
+	, cast(split_part(fee, ',', 16) || '0' as float) as fee_bar_minimum_consumption
+	, cast(split_part(fee, ',', 17) || '0' as float) as fee_entrance_minimum_consumption
+	, cast(split_part(fee, ',', 18) || '0' as float) as debit_days
+	, cast(split_part(fee, ',', 19) || '0' as float) as credit_days
 	, case split_part(fee, ',', 20) when 'true' then true else 'false' end as zig_should_be_charged_in_debit
-	, cast('0' || split_part(fee, ',', 21) as float) as fee_rappi
-	, cast('0' || split_part(fee, ',', 22) as float) as fee_ame
-	, cast('0' || split_part(fee, ',', 23) as float) as fee_delivery_online
-	, cast('0' || split_part(fee, ',', 24) as float) as fee_ifood
-	, cast('0' || split_part(fee, ',', 25) as float) as fee_uber
-	, cast('0' || REGEXP_SUBSTR(split_part(fee, ',', 26), '[0-9.]+') as float) as fee_pix
+	, cast(split_part(fee, ',', 21) || '0' as float) as fee_rappi
+	, cast(split_part(fee, ',', 22) || '0' as float) as fee_ame
+	, cast(split_part(fee, ',', 23) || '0' as float) as fee_delivery_online
+	, cast(split_part(fee, ',', 24) || '0' as float) as fee_ifood
+	, cast(split_part(fee, ',', 25) || '0' as float) as fee_uber
+	, cast(REGEXP_SUBSTR(split_part(fee, ',', 26), '[0-9.]+') || '0' as float) as fee_pix
 	, REGEXP_SUBSTR(split_part(paydates, ',', 1), '[0-9.:-]+')::datetime as pay_date_debit
 	, split_part(paydates, ',', 1)::datetime as pay_date_credit
 	, split_part(paydates, ',', 1)::datetime as pay_date_expired_recharge
@@ -152,6 +152,6 @@ select id
 	, givenandusedbonus 
 	, everestuploadtime 
 	, dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

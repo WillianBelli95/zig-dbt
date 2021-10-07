@@ -29,6 +29,6 @@ select md5(userid || placeid || eventid || firstinteraction::text) as id
     , checkouttime
     , checkoutby
     , dms_timestamp
-    , op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1
