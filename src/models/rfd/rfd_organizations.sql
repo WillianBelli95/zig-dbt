@@ -34,6 +34,6 @@ select id
 	, username
 	--, reportmails
     , dms_timestamp
-    --, coalesce(op, 'I') as op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1

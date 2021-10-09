@@ -2,7 +2,7 @@
       
 
   create  table
-    "lakehouse_prd"."rfd"."rfd_organizations"
+    "lakehouse_prd"."rfd"."rfd_organizations__dbt_tmp"
     
     
   as (
@@ -28,7 +28,7 @@ select id
 	, username
 	--, reportmails
     , dms_timestamp
-    --, coalesce(op, 'I') as op
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1
   );
