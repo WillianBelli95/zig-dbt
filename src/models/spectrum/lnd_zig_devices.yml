@@ -10,5 +10,5 @@ sources:
     tables:
       - name: lnd_zig_devices
         description: >
-          Tabela com todos os registros dos eventos dos PDVs.
+          TODO: Gerar descrição.
           

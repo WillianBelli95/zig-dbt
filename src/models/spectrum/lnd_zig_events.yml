@@ -10,5 +10,5 @@ sources:
     tables:
       - name: lnd_zig_events
         description: >
-          Tabela que registra todos os eventos abertos no sistema da Zig. Lembrando que evento é um dia de operação com data e hora de início e fim
+          TODO: Gerar descrição.
           

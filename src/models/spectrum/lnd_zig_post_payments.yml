@@ -10,5 +10,5 @@ sources:
     tables:
       - name: lnd_zig_post_payments
         description: >
-          Tabela que registra todos os pagamentos pré pagos no sistema da Zigpay.
+          TODO: Gerar descrição.
           

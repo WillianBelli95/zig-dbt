@@ -10,5 +10,5 @@ sources:
     tables:
       - name: lnd_zig_buyer_ppu_payments
         description: >
-          Tabela que registra todos os pay per uso no sistema da Zigpay.
+          TODO: Gerar descrição.
           
