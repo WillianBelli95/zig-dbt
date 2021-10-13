@@ -39,3 +39,7 @@ models:
       enabled: false
       materialized: table
       schema: dev
+
+on-run-end:
+  - "{{ grant_select_on_schemas(['finance', 'rfd'], 'finance') }}"
+  
