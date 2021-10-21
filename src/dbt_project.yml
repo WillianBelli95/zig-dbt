@@ -36,10 +36,11 @@ models:
       materialized: table
       schema: dwh
     dev:
-      enabled: false
+      enabled: true
       materialized: table
       schema: dev
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd'], 'finance') }}"
+  - "grant all on schema finance_sandbox to group finance"
   

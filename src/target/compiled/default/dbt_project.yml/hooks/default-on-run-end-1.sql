@@ -1,1 +1,1 @@
-grant select on all tables in schema finance to group finance
+grant all on schema finance_sandbox to group finance

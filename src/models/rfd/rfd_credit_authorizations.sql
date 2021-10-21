@@ -9,7 +9,7 @@
 with cte_table as (
     select *
         , row_number() over(partition by id order by dms_timestamp desc) as rnk
-    from spectrum.lnd_zig_vendor_closings
+    from {{source('spectrum','lnd_zig_credit_authorizations')}}
 
     {% if is_incremental() %}
     where 1=1
@@ -24,21 +24,23 @@ with cte_table as (
 
 )
 select id
-    , case isdeleted when 'true' then true else false end as isdeleted
     , createdat
-    , createdby
+    , updatedat
+    , case isdeleted when 'true' then true else false end as isdeleted
+    , case captured when 'true' then true else false end as captured
+    , captureddate
+    , cardid
+    , "date"
+    , fail
+    , offlineid
+    , placeid
+    , acquirertransactionid
+    , "value"
+    , usedvalue
+    , userid
+    , zigid
     , eventid
-    , vendorid
-    , totalsoldvalue
-    , fixedfee
-    , generalpercentagefee
-    , paydate
-    , generalfeevalue
-    , otherproductsfeevalue
-    , vendorvaluetoreceive
-    , barids
-    , totaltipvalue
-    , dms_timestamp
-    , op
+	, dms_timestamp
+    , coalesce(op, 'I') as op
 from cte_table
 where rnk = 1
