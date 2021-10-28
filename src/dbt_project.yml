@@ -20,6 +20,9 @@ seeds:
     rfd:
       enabled: false
       schema: rfd
+    seed:
+      enabled: false
+      schema: seed
 
 models:
   default:
