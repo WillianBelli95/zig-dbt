@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: fato_tpv
+    description: >
+      Valor total transacionado através do sistema Zig, sem considerar bônus.
+      https://www.notion.so/zigpay/TPV-cd1aa45dd27d4742b1598f3178126238
+    docs:
+      show: true
+    meta:
+      owner: dados
+      model_maturity: in prd
+    columns:
+      - name: sk_fato_tpv
+        description: surrogate key dessa tabela
+        quote: true
+        tests:
+          - not_null
+      - name: sk_date
+        description: Data que iniciou o evento (trd_events.beginAt)
+        quote: true
+        tests:
+          - not_null
+      - name: sk_event
+        description: chave da tabela trd_events
+        quote: true
+        tests:
+          - not_null
+      - name: sk_org
+        description: chave da tabela trd_organizations
+        quote: true
+        tests:
+          - not_null
+      - name: sk_place
+        description: chave da tabela trd_places
+        quote: true
+        tests:
+          - not_null
+      - name: fl_ishouse
+        description: flag que indica se o place é uma casa ou não
+        quote: true
+        tests:
+          - not_null
+      - name: nm_tpv
+        description: somatória entre barIncome + entranceIncome + barMinimumConsumption da rfd_financial_closings
+        quote: true
+        tests:
+          - not_null
