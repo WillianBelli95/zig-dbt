@@ -35,7 +35,7 @@ models:
       materialized: table
       schema: finance
     dwh:
-      enabled: false
+      enabled: true
       materialized: table
       schema: dwh
     dev:

@@ -2,7 +2,7 @@
       
 
   create  table
-    "lakehouse_prd"."rfd"."rfd_employees"
+    "lakehouse_prd"."rfd"."rfd_employees__dbt_tmp"
     
     
   as (
