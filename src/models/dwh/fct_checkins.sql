@@ -17,7 +17,7 @@ with cte_places as (
         , cte_places.beginat
         , rfd_checkins.firstinteraction - interval '3 hours' as checkinat
         , cte_places.ishouse
-        , row_number() over(partition by userid, placeid order by firstinteraction asc) as rnk
+        , row_number() over(partition by rfd_checkins.userid, cte_places.placeid order by firstinteraction asc) as rnk
     from rfd.rfd_checkins
     join cte_places using(eventid)
 )
