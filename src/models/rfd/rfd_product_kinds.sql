@@ -27,6 +27,10 @@ select id
     , masterkind
     , "name"
     , dms_timestamp
-    , 'I' as op
+{% if is_column_present('spectrum','lnd_zig_financial_adjusts', 'op') > 0 %}
+    , coalesce(op, 'I') as op
+{% else %}
+	, 'I' as op
+{% endif %}
 from cte_table
 where rnk = 1

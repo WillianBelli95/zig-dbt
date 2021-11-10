@@ -75,6 +75,10 @@ select "date"
 	, json_extract_path_text(platform, 'sdkVersion', true) as platform_sdk_version
 	, json_extract_path_text(platform, 'browserVersion', true) as platform_browser_version
     , dms_timestamp
+{% if is_column_present('spectrum','lnd_zig_financial_adjusts', 'op') > 0 %}
     , coalesce(op, 'I') as op
+{% else %}
+	, 'I' as op
+{% endif %}
 from cte_table
 where rnk = 1

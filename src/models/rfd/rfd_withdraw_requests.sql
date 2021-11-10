@@ -45,6 +45,10 @@ select id
     , json_extract_path_text(bankaccount, 'cpfOrCnpj', true) as bank_document
     , proratafee
 	, dms_timestamp
+{% if is_column_present('spectrum','lnd_zig_financial_adjusts', 'op') > 0 %}
     , coalesce(op, 'I') as op
+{% else %}
+	, 'I' as op
+{% endif %}
 from cte_table
 where rnk = 1
