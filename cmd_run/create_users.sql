@@ -3,3 +3,11 @@ create user augustho_grone with password 'Zigpay123';
 create user pedro_cordeiro with password 'Zigpay123';
 
 create user lucas_mori with password 'Zigpay123';
+
+create user wellington_vieira with password 'Zigpay123';
+
+create user tales_hauache with password 'Zigpay123';
+
+create user leandro_carmo with password 'Zigpay123';
+
+create user vagner_amaral with password 'Zigpay123';
