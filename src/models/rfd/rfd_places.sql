@@ -47,7 +47,7 @@ select id
     , case isapproved when 'true' then true else false end as isapproved
     , case isactive when 'true' then true else false end as isactive
     , dms_timestamp
-{% if is_column_present('spectrum','lnd_zig_financial_adjusts', 'op') > 0 %}
+{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
 {% else %}
 	, 'I' as op

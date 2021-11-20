@@ -8,3 +8,18 @@ add user pedro_cordeiro
 
 alter group finance
 add user lucas_mori
+
+alter group finance
+add user wellington_vieira
+
+alter group finance
+add user tales_hauache
+
+
+create group developers
+
+alter group developers
+add user leandro_carmo
+
+alter group developers
+add user vagner_amaral
