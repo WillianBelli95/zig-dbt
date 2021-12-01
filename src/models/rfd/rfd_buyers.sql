@@ -6,11 +6,11 @@
 	)
 }}
 
-{% set table_id = "md5(userid || placeid || eventid || firstinteraction::text)" %}
+{% set table_id = "md5(zigid || transactionid || userid || eventid)" %}
 
 with cte_table as (
     select *
-        , table_id as id
+        , {{ table_id }} as id
         , row_number() over(partition by id order by dms_timestamp desc) as rnk
     from {{source('spectrum','lnd_zig_buyers')}}
 
