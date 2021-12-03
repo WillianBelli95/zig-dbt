@@ -23,3 +23,8 @@ add user leandro_carmo
 
 alter group developers
 add user vagner_amaral
+
+create group produtos
+
+alter group produtos
+add user vagner_amaral
