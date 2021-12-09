@@ -47,3 +47,4 @@ on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh'], 'finance') }}"
   - "grant all on schema finance_sandbox to group finance"
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'spectrum'], 'developers') }}"
+  - "{{ grant_select_on_schemas(['rfd', 'dwh'], 'produtos') }}"
