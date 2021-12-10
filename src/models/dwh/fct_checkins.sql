@@ -18,7 +18,7 @@ with cte_places as (
         , rfd_checkins.firstinteraction - interval '3 hours' as checkinat
         , cte_places.ishouse
         , row_number() over(partition by rfd_checkins.userid, cte_places.placeid order by firstinteraction asc) as rnk
-    from rfd.rfd_checkins
+    from {{ref('rfd_checkins')}}
     join cte_places using(eventid)
 )
 select id, userid, organizationid, placeid, eventid, beginat, checkinat, ishouse

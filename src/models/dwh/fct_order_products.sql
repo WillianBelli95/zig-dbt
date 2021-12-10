@@ -23,6 +23,6 @@ select rfd.rfd_transactions."id"
 	, rfd.rfd_transaction_products."discountvalue"::float / 100::float as "discountvalue"
 	, cte_places.ishouse
 from cte_places
-join rfd.rfd_transactions on cte_places.eventid = rfd_transactions.eventid
-join rfd.rfd_transaction_products on rfd.rfd_transactions."id" = rfd.rfd_transaction_products."transactionid"
+join {{ref('rfd_transactions')}} on cte_places.eventid = rfd_transactions.eventid
+join {{ref('rfd_transaction_products')}} on rfd.rfd_transactions."id" = rfd.rfd_transaction_products."transactionid"
 where not rfd_transactions.isrefunded
