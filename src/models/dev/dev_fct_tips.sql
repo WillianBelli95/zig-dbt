@@ -12,8 +12,8 @@ with cte_organizations as (
 		, rfd_places.id as placeid
 		, rfd_events.id as eventid
 		, (rfd_events.beginat - interval '3 hours')::date as beginat
-	from rfd.rfd_places
-	join rfd.rfd_events on rfd_places."id" = rfd_events."placeid"
+	from {{ref('rfd_places')}}
+	join {{ref('rfd_events')}} on rfd_places."id" = rfd_events."placeid"
 	where rfd_places.organizationid = any (select organizationid from cte_organizations)
 		and rfd_places."name" not ilike '%delivery%'
 		--and rfd_events."beginat" >= current_date - interval '2 months'
@@ -22,7 +22,7 @@ with cte_organizations as (
 , cte_tips as (
 	select transactionid
 		, sum(case when isrelativetotip then value else 0 end)::float/100::float as total_tips
-	from rfd.rfd_buyer_payments
+	from {{ref('rfd_buyer_payments')}}
 	where placeid = any(select placeid from cte_events group by 1)
 	group by 1
 )
@@ -44,8 +44,8 @@ with cte_organizations as (
 		, sum(rfd_transaction_products.discountvalue)::float / 100::float as total_discount									--total de desconto
 		, row_number() over(partition by rfd_transactions.id order by rfd_transaction_products.promotionid desc) as rnk		--ordenação por pedido e id da promoção
 	from cte_events
-	join rfd.rfd_transactions on cte_events."eventid" = rfd_transactions."eventid"
-	join rfd.rfd_transaction_products on rfd_transactions."id" = rfd_transaction_products."transactionid" and rfd_transaction_products.eventid = any(select eventid from cte_events group by 1)
+	join {{ref('rfd_transactions')}} on cte_events."eventid" = rfd_transactions."eventid"
+	join {{ref('rfd_transaction_products')}} on rfd_transactions."id" = rfd_transaction_products."transactionid" and rfd_transaction_products.eventid = any(select eventid from cte_events group by 1)
 	left join cte_tips on rfd_transactions."id" = cte_tips."transactionid"
 	where rfd_transactions.eventid = any(select eventid from cte_events group by 1)
 		and not rfd_transactions.isrefunded

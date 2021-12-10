@@ -21,12 +21,12 @@ with cte_places as (
 		, rfd_recharges."type"
 		, (case when isexpired then totalvalue when isrefunded then usedvalue else totalvalue end)::float / 100::float as "value"
 		, cte_places.ishouse
-	from rfd.rfd_recharges
+	from {{ref('rfd_recharges')}}
 	join cte_places using(eventid)
 )
 , cte_transactions as (
 	select id, createdat
-	from rfd.rfd_transactions
+	from {{ref('rfd_transactions')}}
 )
 , cte_buyer_payments as (
 	select rfd.rfd_buyer_payments.id
@@ -36,7 +36,7 @@ with cte_places as (
 		, rfd.rfd_buyer_payments.placeid
 		, rfd.rfd_buyer_payments.paymenttype
 		, rfd.rfd_buyer_payments."value"
-	from rfd.rfd_buyer_payments
+	from {{ref('rfd_buyer_payments')}}
 	where "paidbyapp"
 		and not "isrefunded"
 )
