@@ -1,13 +1,26 @@
 {{
 	config(
-		materialized="incremental"
+		materialized="incremental",
+        unique_key="dms_id"
 	)
 }}
 
+with cte_table as (
+    select *
+        , row_number() over(partition by "dms_id" order by "dms_timestamp" desc) as rnk
+    from {{source('spectrum','lnd_net_informacoes_reembolso')}}
+
+    {% if is_incremental() %}
+    where 1=1
+        and partition_0::int = date_part(year, getdate())
+		and partition_1::int = date_part(month, getdate())
+        {% if get_start_run_hour() == 0 %}
+            and partition_2::int in (date_part(day, getdate()), date_part(day, getdate() - interval '1 days') )
+        {% else %}
+            and partition_2::int = date_part(day, getdate())
+        {% endif %}
+    {% endif %}
+)
 select *
-from {{source('spectrum','lnd_net_informacoes_reembolso')}}
-{% if is_incremental() %}
-    where (partition_0 + '-' + partition_1 + '-' + partition_2)::date > (
-        select max((partition_0 + '-' + partition_1 + '-' + partition_2)::date) from {{ this }}
-        )
-{% endif %}
+from cte_table
+where rnk = 1
