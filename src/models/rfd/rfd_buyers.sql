@@ -7,7 +7,7 @@
 }}
 
 {% set table_id = "md5(zigid || transactionid || userid || eventid)" %}
-
+/*
 with cte_table as (
     select *
         , {{ table_id }} as id
@@ -39,3 +39,4 @@ select id
 {% endif %}
 from cte_table
 where rnk = 1
+*/
