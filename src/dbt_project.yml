@@ -17,9 +17,6 @@ clean-targets:
 
 seeds:
   default:
-    rfd:
-      enabled: false
-      schema: rfd
     seed:
       enabled: false
       schema: seed
@@ -38,10 +35,6 @@ models:
       enabled: true
       materialized: table
       schema: dwh
-    dev:
-      enabled: true
-      materialized: table
-      schema: dev
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh'], 'finance') }}"

@@ -10,9 +10,13 @@
 {% set table_id = "md5(zigid || transactionid || userid || eventid)" %}
 
 with cte_table as (
-    select *
+    select , zigid
+        , userid
+        , eventid
+        , transactionid
         , {{ table_id }} as id
-        , row_number() over(partition by id order by dms_timestamp desc) as rnk
+        , _airbyte_emitted_at
+        , row_number() over(partition by id order by _airbyte_emitted_at desc) as rnk
     from {{source('spectrum','lnd_zig_buyers')}}
 
     {% if is_incremental() %}
@@ -27,12 +31,7 @@ with cte_table as (
     {% endif %}
 
 )
-select id
-    , zigid
-    , transactionid
-    , userid
-    , eventid
-    , dms_timestamp
+select *
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
 {% else %}

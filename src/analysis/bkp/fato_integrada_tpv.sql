@@ -42,10 +42,9 @@ from {{ref('rfd_financial_closings')}} fc
 inner join {{ref('rfd_places')}} p on fc."placeId" = p.id
 inner join {{ref('rfd_events')}} e on fc."eventId" = e.id
 inner join {{ref('rfd_organizations')}} o on fc."organizationId" = o.id
-left join {{ref('rfd_fato_totem_tpv')}} tt on fc."eventId" = tt."eventId"
 where not fc."isDeleted"
   and not o."isTest"
-group by 1, 2, 3, tt."totemDebit", tt."totemCredit"
+group by 1, 2, 3
  	, fc.fee_bar_income
  	, fc.fee_app
  	, fc.fee_delivery_online
