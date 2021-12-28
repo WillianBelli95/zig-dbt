@@ -4,7 +4,7 @@ sources:
   - name: spectrum
 
     tables:
-      - name: lnd_net_transacoes
+      - name: lnd_net_lista_transacoes
         description: >
           TODO: Gerar descrição.
           

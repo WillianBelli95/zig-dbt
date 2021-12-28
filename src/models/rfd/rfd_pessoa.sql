@@ -1,17 +1,26 @@
 {{
 	config(
-        enabled=false,
 		materialized="incremental",
-		unique_key="id",
-        post_hook="delete from {{this}} where op = 'D'"
+		unique_key="documento"
 	)
 }}
 
 with cte_table as (
-    select *
-        , row_number() over(partition by Transacoes_id order by dms_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_transacoes')}}
-
+    select distinct documento
+        , nome
+        , sexo
+        , nascimento
+        , email
+        , telefone
+        , estado
+        , cidade
+        , logradouro
+        , numero
+        , complemento
+        , bairro
+        , row_number() over(partition by documento order by dms_timestamp desc) as rnk
+    from {{source('spectrum','lnd_net_lista_transacoes')}}
+    
     {% if is_incremental() %}
     where 1=1
         and partition_0::int = date_part(year, getdate())
@@ -24,16 +33,7 @@ with cte_table as (
     {% endif %}
 
 )
-select id
-    , createdat
-    , updatedat
-    , createdby
-    , case isdeleted when 'true' then true else false end as isdeleted
-    , "name"
-    , placeid
-    , storageid
-    , internalips
-	, dms_timestamp
+select *
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
 {% else %}

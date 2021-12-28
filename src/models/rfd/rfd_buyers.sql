@@ -1,16 +1,23 @@
 {{
 	config(
-        enabled=false,
+        enabled=true,
 		materialized="incremental",
-		unique_key="id",
-        post_hook="delete from {{this}} where op = 'D'"
+		unique_key="id"
 	)
 }}
 
 {% set table_id = "md5(zigid || transactionid || userid || eventid)" %}
 
-with cte_table as (
-    select , zigid
+with cte_partitions as (
+    select max((partition_0 + '-' + partition_1 + '-' + partition_2)::date) as max_partition
+    from {{source('spectrum','lnd_zig_buyers')}}
+    {% if is_incremental() %}
+    where 1=1
+        and (partition_0 + '-' + partition_1 + '-' + partition_2)::date > (select max(_airbyte_emitted_at) from {{ this }})
+    {% endif %}
+)
+, cte_table as (
+    select zigid
         , userid
         , eventid
         , transactionid
@@ -18,20 +25,15 @@ with cte_table as (
         , _airbyte_emitted_at
         , row_number() over(partition by id order by _airbyte_emitted_at desc) as rnk
     from {{source('spectrum','lnd_zig_buyers')}}
-
-    {% if is_incremental() %}
     where 1=1
-        and partition_0::int = date_part(year, getdate())
-		and partition_1::int = date_part(month, getdate())
-        {% if get_start_run_hour() == 0 %}
-            and partition_2::int in (date_part(day, getdate()), date_part(day, getdate() - interval '2 days') )
-        {% else %}
-            and partition_2::int = date_part(day, getdate())
-        {% endif %}
-    {% endif %}
-
+        and (partition_0 + '-' + partition_1 + '-' + partition_2)::date = any (select max_partition from cte_partitions)
 )
-select *
+select zigid
+    , userid
+    , eventid
+    , transactionid
+    , {{ table_id }} as id
+    , _airbyte_emitted_at
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
 {% else %}
