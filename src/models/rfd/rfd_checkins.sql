@@ -6,7 +6,7 @@
 	)
 }}
 
-{% set table_id = "md5(userid || placeid || eventid || firstinteraction::text)" %}
+{% set table_id = "md5(userid || placeid || eventid || date_trunc('sec', firstinteraction)::text)" %}
 
 with cte_table as (
     select *

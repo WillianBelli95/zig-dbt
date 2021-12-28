@@ -40,7 +40,6 @@ with cte_table as (
         or codigo_autorizacao <> ''
 
     {% if is_incremental() %}
-    where 1=1
         and partition_0::int = date_part(year, getdate())
 		and partition_1::int = date_part(month, getdate())
         {% if get_start_run_hour() == 0 %}
