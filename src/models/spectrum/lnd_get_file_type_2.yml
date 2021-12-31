@@ -2,9 +2,8 @@ version: 2
 
 sources:
   - name: spectrum
-
     tables:
-      - name: lnd_net_lista_transacoes
+      - name: lnd_get_file_type_2
         description: >
           TODO: Gerar descrição.
           

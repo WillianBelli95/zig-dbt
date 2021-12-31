@@ -1,5 +1,6 @@
 {{
 	config(
+        enabled=false,
 		materialized="incremental",
 		unique_key="documento"
 	)
@@ -19,7 +20,7 @@ with cte_table as (
         , complemento
         , bairro
         , row_number() over(partition by documento order by dms_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_lista_transacoes')}}
+    from {{source('spectrum','lnd_net_pessoa')}}
     
     {% if is_incremental() %}
     where 1=1

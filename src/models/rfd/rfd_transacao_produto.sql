@@ -5,25 +5,25 @@
 	)
 }}
 
-{% set table_id = "md5(transacao || id_produto)"  %}
+{% set table_id = "md5(transacao_id || id_produto)"  %}
 
 with cte_table as (
     select distinct {{ table_id }} as id
         , intcodigocliente
-        , transacao
+        , transacao_id as transacao
         , data_realizacao
         , data_cadastro
         , hora
         , operacao
         , terminal
         , cartao
-        , forma_de_pagamento
+        , forma_pagamento as forma_de_pagamento
         , operador
         , numero_mesa
         , id_pdv
         , nome_ponto
         , modalidade_ponto_de_venda
-        , tipo_de_operacao
+        , tipo_operacao as tipo_de_operacao
         , "status"
         , id_produto
         , categoria_produto
@@ -38,7 +38,7 @@ with cte_table as (
         , saldo_atual
         , documento
         , row_number() over(partition by transacao order by dms_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_lista_transacoes')}}
+    from {{source('spectrum','lnd_net_transacao_produto')}}
 
     {% if is_incremental() %}
     where 1=1
