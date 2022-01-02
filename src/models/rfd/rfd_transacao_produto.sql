@@ -5,7 +5,7 @@
 	)
 }}
 
-{% set table_id = "md5(transacao_id || id_produto)"  %}
+{% set table_id = "md5(transacao_id::text || coalesce(id_produto,'')::text)"  %}
 
 with cte_table as (
     select distinct {{ table_id }} as id
@@ -37,7 +37,7 @@ with cte_table as (
         , saldo_anterior
         , saldo_atual
         , documento
-        , row_number() over(partition by transacao order by dms_timestamp desc) as rnk
+        , row_number() over(partition by {{ table_id }} order by dms_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_transacao_produto')}}
 
     {% if is_incremental() %}
