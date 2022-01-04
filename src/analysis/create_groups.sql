@@ -15,6 +15,8 @@ add user wellington_vieira
 alter group finance
 add user tales_hauache
 
+alter group finance
+add user lucas_arantes
 
 create group developers
 

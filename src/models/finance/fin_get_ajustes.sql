@@ -1,7 +1,8 @@
 {{
 	config(
-        enabled=false
+        enabled=true
 	)
 }}
 
-select * from {{source('spectrum','lnd_get_file_type_3')}}
+select *
+from {{source('spectrum','lnd_get_file_type_3')}}

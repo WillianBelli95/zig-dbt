@@ -31,11 +31,7 @@
             {% endfor %}
     {% endset %}
 
-    {{ log(columns_to_return_query, True) }}
-
     {% set exec_results = run_query(columns_to_return_query) %}
-
-    {{ log(exec_results, True) }}
 
     {% if execute %}
         {% set exec_result_list = exec_results.columns[0].values() %}
