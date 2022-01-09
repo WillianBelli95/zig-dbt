@@ -1,9 +1,3 @@
-{{
-    config(
-        materialized='view'
-    )
-}}
-
 with cte_places as (
 	select *
 	from {{ref('cte_organization_place_event')}}
