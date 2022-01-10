@@ -1,6 +1,6 @@
 {{
 	config(
-        enabled=true,
+        enabled=false,
 		materialized="incremental",
 		unique_key="documento"
 	)
