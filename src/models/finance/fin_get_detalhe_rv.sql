@@ -28,7 +28,7 @@ select tipo_registro
     , qtd_parcelas_rv::int as qtd_parcelas_rv
     , case cod_ec_centralizador_pagamento when '000000000000000' then null::int else cod_ec_centralizador_pagamento::int end as cod_ec_centralizador_pagamento
     , case num_operacao_antecipacao when '000000000000000' then null::int else num_operacao_antecipacao::int end as num_operacao_antecipacao
-    , case dt_vencimento_original_rv_antecipado when '00000000' then null::date else (substring(dt_vencimento_original_rv_antecipado, 5, 4)+'-'+substring(dt_vencimento_original_rv_antecipado, 3, 2)+'-'+substring(dt_vencimento_original_rv_antecipado, 1, 2)::int)::date as dt_rv end as dt_vencimento_original_rv_antecipado
+    , case dt_vencimento_original_rv_antecipado when '00000000' then null::date else (substring(dt_vencimento_original_rv_antecipado, 5, 4)+'-'+substring(dt_vencimento_original_rv_antecipado, 3, 2)+'-'+substring(dt_vencimento_original_rv_antecipado, 1, 2)::int)::date end as dt_vencimento_original_rv_antecipado
     , custo_operacao::float/100::float as custo_operacao
     , valor_liquido_rv_antecipado::float/100::float as valor_liquido_rv_antecipado
     , numero_controle_operacao_cobranca
