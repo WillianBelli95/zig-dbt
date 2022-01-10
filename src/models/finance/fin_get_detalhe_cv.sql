@@ -34,6 +34,7 @@ select tipo_registro
     , CHARGE_ID
 {% else %}
     , '' as CHARGE_ID
+{% endif %}
     , num_cobranca_recorrente
     , brancos_01
     , TID
