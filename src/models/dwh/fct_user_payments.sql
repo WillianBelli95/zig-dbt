@@ -13,7 +13,7 @@ select bpa.userid
 		when transactiontype = 'Tip' or isrelativetotip then true
 		else false end as isrelativetotip
 	, bpa.paidbyapp
-	, sum(bpa.value)::float/100::float as "value"
+	, sum(bpa.value)/100::float as "value"
 from cte_places
 join {{ref('rfd_buyer_payments')}} bpa on bpa.eventid = cte_places.eventid
 left join {{ref('rfd_recharges')}} rec on bpa.srcid = rec.id
