@@ -8,7 +8,7 @@ select bpa.userid
 	, cte_places.organizationid
 	, cte_places.beginat
 	, transactiontype
-	, case bpa.paidbyapp when true then 'PPU' else coalesce(rec.paymentmethod, ppa.payments_method) end as paymentmethod
+	, case bpa.paidbyapp when true then 'PPU' else coalesce(rec.paymentmethod, ppa.payments_method, 'PPU') end as paymentmethod
 	, case
 		when transactiontype = 'Tip' or isrelativetotip then true
 		else false end as isrelativetotip
