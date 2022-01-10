@@ -30,7 +30,10 @@ select tipo_registro
     , valor_comissao_venda
     , id_tipo_proximo_conteudo_1
     , ORDER_ID
+{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'CHARGE_ID') > 0 %}
     , CHARGE_ID
+{% else %}
+    , '' as CHARGE_ID
     , num_cobranca_recorrente
     , brancos_01
     , TID
