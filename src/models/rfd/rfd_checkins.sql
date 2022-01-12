@@ -6,7 +6,7 @@
 	)
 }}
 
-{% set table_id = "md5(userid || placeid || eventid || date_trunc('sec', firstinteraction)::text)" %}
+{% set table_id = "md5(userid || placeid || eventid)" %}
 
 with cte_table as (
     select *
@@ -26,7 +26,7 @@ with cte_table as (
     {% endif %}
 
 )
-select {{ table_id }} as id
+select id
     , userid
     , placeid
     , eventid
