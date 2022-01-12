@@ -12,7 +12,8 @@ select bpa.userid
 	, case
 		when transactiontype = 'Tip' or isrelativetotip then true
 		else false end as isrelativetotip
-	, sum(bpa.value::float/100::float) as "value"
+	, sum(case bpa.paid when true then bpa.value::float/100::float else 0 end) as "paid_value"
+	, sum(case bpa.paid when false then bpa.value::float/100::float else 0 end) as "not_paid_value"
 from cte_places
 join {{ref('rfd_buyer_payments')}} bpa on bpa.eventid = cte_places.eventid
 left join {{ref('rfd_recharges')}} rec on bpa.srcid = rec.id
