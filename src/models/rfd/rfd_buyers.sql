@@ -23,7 +23,7 @@ with cte_partitions as (
         , transactionid
         , {{ table_id }} as id
         , _airbyte_emitted_at
-        , row_number() over(partition by id order by _airbyte_emitted_at desc) as rnk
+        , row_number() over(partition by {{ table_id }} order by _airbyte_emitted_at desc) as rnk
     from {{source('spectrum','lnd_zig_buyers')}}
     where 1=1
         and (partition_0 + '-' + partition_1 + '-' + partition_2)::date >= (select max_partition from cte_partitions)
@@ -32,7 +32,7 @@ select zigid
     , userid
     , eventid
     , transactionid
-    , {{ table_id }} as id
+    , id
     , _airbyte_emitted_at
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
