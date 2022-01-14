@@ -8,7 +8,10 @@ select bpa.userid
 	, cte_places.organizationid
 	, cte_places.beginat
 	, transactiontype
-	, case bpa.paidbyapp when true then 'PPU' else coalesce(rec.paymentmethod, ppa.payments_method, 'PPU') end as paymentmethod
+	, case
+		when bpa.paidbyapp = true then 'App'
+		when cau.id is not null then 'App'
+		else coalesce(rec.paymentmethod, ppa.payments_method, 'Outros') end as paymentmethod
 	, case
 		when transactiontype = 'Tip' or isrelativetotip then true
 		else false end as isrelativetotip
@@ -21,3 +24,4 @@ left join {{ref('rfd_post_payments')}} ppa on bpa.srcid = ppa.id
 left join {{ref('rfd_credit_authorizations')}} cau on bpa.srcid = cau.id
 where not bpa.isrefunded
 group by 1, 2, 3, 4, 5, 6, 7, 8
+
