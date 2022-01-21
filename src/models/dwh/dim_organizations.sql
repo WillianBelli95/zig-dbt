@@ -1,0 +1,12 @@
+{{
+    config(
+        enabled=false,
+        materialized='table'
+    )
+}}
+
+select organizations.id as organizationid
+    , organizations."name"
+    , row_number() over(order by organizations.id asc) as sk_pbi_organizations
+from {{ref('rfd_organizations')}} as organizations
+where not organizations.isdeleted

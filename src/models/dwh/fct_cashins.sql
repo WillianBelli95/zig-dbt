@@ -6,7 +6,7 @@
 
 with cte_places as (
 	select *
-	from {{ref('cte_organization_place_event')}}
+	from {{ref('cte_client_struct')}}
 )
 , cte_recharges as (
 	select rfd_recharges.id

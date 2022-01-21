@@ -5,8 +5,8 @@
 }}
 
 select tipo_registro
-    , (substring(dt_criacao_arquivo, 5, 4)+'-'+substring(dt_criacao_arquivo, 3, 2)+'-'+substring(dt_criacao_arquivo, 1, 2)::int+' '+substring(hora_criacao_arquivo,1,2)+':'+substring(hora_criacao_arquivo,3,2)+':'+substring(hora_criacao_arquivo,5,2))::datetime as dt_criacao_arquivo
-    , (substring(dt_ref_movimento, 5, 4)+'-'+substring(dt_ref_movimento, 3, 2)+'-'+substring(dt_ref_movimento, 1, 2)::int)::date as dt_ref_movimento
+    , (substring(dt_criacao_arquivo, 5, 4)+'-'+substring(dt_criacao_arquivo, 3, 2)+'-'+substring(dt_criacao_arquivo, 1, 2)+' '+substring(hora_criacao_arquivo,1,2)+':'+substring(hora_criacao_arquivo,3,2)+':'+substring(hora_criacao_arquivo,5,2))::datetime as dt_criacao_arquivo
+    , (substring(dt_ref_movimento, 5, 4)+'-'+substring(dt_ref_movimento, 3, 2)+'-'+substring(dt_ref_movimento, 1, 2))::date as dt_ref_movimento
     , arquivo_versao
     , cod_estabelecimento
     , cnpj_adquirente

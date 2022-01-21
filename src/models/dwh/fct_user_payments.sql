@@ -1,27 +1,30 @@
-with cte_places as (
-	select *
-	from {{ref('cte_organization_place_event')}}
-)
-select bpa.userid
-	, cte_places.eventid
-	, cte_places.placeid
-	, cte_places.organizationid
-	, cte_places.beginat
-	, transactiontype
-	, case
-		when bpa.paidbyapp = true then 'App'
-		when cau.id is not null then 'App'
-		else coalesce(rec.paymentmethod, ppa.payments_method, 'Outros') end as paymentmethod
-	, case
-		when transactiontype = 'Tip' or isrelativetotip then true
-		else false end as isrelativetotip
-	, sum(case bpa.paid when true then bpa.value::float/100::float else 0 end) as "paid_value"
-	, sum(case bpa.paid when false then bpa.value::float/100::float else 0 end) as "not_paid_value"
-from cte_places
-join {{ref('rfd_buyer_payments')}} bpa on bpa.eventid = cte_places.eventid
-left join {{ref('rfd_recharges')}} rec on bpa.srcid = rec.id
-left join {{ref('rfd_post_payments')}} ppa on bpa.srcid = ppa.id
-left join {{ref('rfd_credit_authorizations')}} cau on bpa.srcid = cau.id
-where not bpa.isrefunded
-group by 1, 2, 3, 4, 5, 6, 7, 8
+{{
+    config(
+        enabled=false,
+        materialized='table'
+    )
+}}
 
+select users.sk_pbi_users, users.userid
+	, client_struct.sk_pbi_organizations, client_struct.organizationid
+	, client_struct.sk_pbi_places, client_struct.placeid
+	, client_struct.sk_pbi_events, client_struct.eventid
+	, client_struct.beginat
+	, buyer_payments.transactiontype
+	, case
+		when buyer_payments.paidbyapp = true then 'App'
+		when credit_authorizations.id is not null then 'App'
+		else coalesce(recharges.paymentmethod, post_payments.payments_method, 'Outros') end as paymentmethod
+	, case
+		when buyer_payments.transactiontype = 'Tip' or buyer_payments.isrelativetotip then true
+		else false end as isrelativetotip
+	, sum(case buyer_payments.paid when true then buyer_payments.value::float/100::float else 0 end) as "paid_value"
+	, sum(case buyer_payments.paid when false then buyer_payments.value::float/100::float else 0 end) as "not_paid_value"
+from {{ref('cte_client_struct')}} client_struct
+join {{ref('rfd_buyer_payments')}} buyer_payments on buyer_payments.eventid = client_struct.eventid
+join {{ref('dim_users')}} users on users.userid = buyer_payments.userid
+left join {{ref('rfd_recharges')}} recharges on buyer_payments.srcid = recharges.id
+left join {{ref('rfd_post_payments')}} post_payments on buyer_payments.srcid = post_payments.id
+left join {{ref('rfd_credit_authorizations')}} credit_authorizations on buyer_payments.srcid = credit_authorizations.id
+where not buyer_payments.isrefunded
+group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12

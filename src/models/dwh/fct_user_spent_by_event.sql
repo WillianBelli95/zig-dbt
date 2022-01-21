@@ -6,7 +6,7 @@
 
 with cte_places as (
 	select *
-	from {{ref('cte_organization_place_event')}}
+	from {{ref('cte_client_struct')}}
 )
 , cte_payments as (
 	select cte_places.eventid
