@@ -1,6 +1,6 @@
 {{
     config(
-        enabled=false,
+        enabled=true,
         materialized='table'
     )
 }}
@@ -25,7 +25,7 @@ select transactions."id"
 from {{ref('cte_client_struct')}} as client_struct
 join {{ref('rfd_transactions')}} as transactions on client_struct.eventid = transactions.eventid
 join {{ref('rfd_transaction_products')}} as transaction_products on transactions."id" = transaction_products."transactionid"
-join {{ref('dim_products')}} as products on products.id = transaction_products.productid
+join {{ref('dim_products')}} as products on products.productid = transaction_products.productid
 left join {{ref('dim_employees')}} as employees on transactions.sellerid = employees.employeeid
 left join {{ref('dim_bars')}} as bars on bars.barid = transaction_products.barid
 left join {{ref('dim_categories')}} as categories on categories.categoryid = products.categoryid
