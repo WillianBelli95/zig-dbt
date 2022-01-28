@@ -18,6 +18,9 @@ add user tales_hauache
 alter group finance
 add user lucas_arantes
 
+alter group finance
+add user gustavo_oliveira
+
 create group developers
 
 alter group developers

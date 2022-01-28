@@ -15,3 +15,5 @@ create user vagner_amaral with password 'Zigpay123';
 create user luis_fontes with password 'Zigpay123';
 
 create user lucas_arantes with password 'Zigpay123';
+
+create user gustavo_oliveira with password 'Zigpay123';

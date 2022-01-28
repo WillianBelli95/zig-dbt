@@ -1,6 +1,6 @@
 {{
     config(
-        materialized='ephemeral'
+        materialized='table'
     )
 }}
 
@@ -17,3 +17,4 @@ select organizations.sk_pbi_organizations
 from {{ref('dim_organizations')}} as organizations
 join {{ref('dim_places')}} as places on organizations.organizationid = places.organizationid
 join {{ref('dim_events')}} as events on places.placeid = events.placeid
+--where organizations.organizationid = 'dc5f96ba-7483-46f0-83ae-7c93df559300'
