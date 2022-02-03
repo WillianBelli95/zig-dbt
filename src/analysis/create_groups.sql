@@ -21,6 +21,10 @@ add user lucas_arantes
 alter group finance
 add user gustavo_oliveira
 
+alter group finance
+add user gabriel_rocha
+
+
 create group developers
 
 alter group developers
