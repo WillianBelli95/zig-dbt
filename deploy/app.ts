@@ -9,7 +9,7 @@ const AT_EVERY_HOUR = "30 * * * *";
 
 export default [
   new Cron(metadata, {
-    schedule: AT_EVERY_HOUR,
+    schedule: AT_VALIDATE,
     disablePreemptibility: true,
     image: `${env.CI_REGISTRY_IMAGE}:v${env.CI_PIPELINE_ID}`,
     cpu: {
