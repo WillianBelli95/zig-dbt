@@ -20,7 +20,6 @@ export default [
       request: "100Mi",
       limit: isPrd ? "700Mi" : "300Mi",
     },
-    secretEnvs: ["env-aws"],
-    backofficeLimit: 0,
+    secretEnvs: ["env-aws"]
   }),
 ];
