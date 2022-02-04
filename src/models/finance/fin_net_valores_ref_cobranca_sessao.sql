@@ -1,7 +1,8 @@
 {{
 	config(
 		materialized="incremental",
-        unique_key="dms_id"
+        unique_key="dms_id",
+        enabled=false
 	)
 }}
 
@@ -21,6 +22,16 @@ with cte_table as (
         {% endif %}
     {% endif %}
 )
-select *
+select codevento::bigint as codevento
+    , codsessao::bigint as codsessao
+    , datareferencia::datetime as datareferencia
+    , situacaofechamento
+    , datafechamento::datetime as datafechamento
+    , qtdcartoesutilizados::bigint as qtdcartoesutilizados
+    , qtdpessoas::bigint as qtdpessoas
+    , qtdterminais::bigint as qtdterminais
+    , qtdnotasfiscais::bigint as qtdnotasfiscais
+    , dms_id
+    , dms_timestamp
 from cte_table
 where rnk = 1
