@@ -17,8 +17,5 @@
   "license": "ISC",
   "devDependencies": {
     "@cubos/kube-templates": "^1.0.591547"
-  },
-  "dependencies": {
-    "typescript": "^4.5.5"
   }
 }
