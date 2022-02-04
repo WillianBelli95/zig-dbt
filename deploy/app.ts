@@ -1,11 +1,11 @@
 import { Cron, env } from "@cubos/kube-templates";
 import { isPrd, metadata } from "./_config";
 
-const AT_EVERY_12TH_HOUR = "0 */12 * * *"
-const AT_EVERY_2ND_HOUR = "0 */2 * * *"
-const AT_EVERY_6TH_HOUR = "0 */6 * * *"
-const AT_VALIDATE = "40 23 * * *"
-const AT_EVERY_HOUR = "30 * * * *"
+const AT_EVERY_12TH_HOUR = "0 */12 * * *";
+const AT_EVERY_2ND_HOUR = "0 */2 * * *";
+const AT_EVERY_6TH_HOUR = "0 */6 * * *";
+const AT_VALIDATE = "40 23 * * *";
+const AT_EVERY_HOUR = "30 * * * *";
 
 export default [
   new Cron(metadata, {
@@ -20,6 +20,7 @@ export default [
       request: "100Mi",
       limit: isPrd ? "700Mi" : "300Mi",
     },
-    secretEnvs: ["env-aws"]
+    secretEnvs: ["env-aws"],
+    backoffLimit: 0,
   }),
 ];
