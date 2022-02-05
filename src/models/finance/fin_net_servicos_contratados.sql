@@ -1,7 +1,8 @@
 {{
 	config(
 		materialized="incremental",
-        unique_key="dms_id"
+        unique_key="dms_id",
+        enabled=false
 	)
 }}
 
