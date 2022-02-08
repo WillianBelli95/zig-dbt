@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
         unique_key="dms_id",
-        enabled=false
+        enabled=true
 	)
 }}
 
@@ -23,14 +23,17 @@ with cte_table as (
     {% endif %}
 )
 select codevento::bigint as codevento
-    , codsessao::bigint as codsessao
+    , case codsessao
+        when 'nan' then null
+        when '' then null
+        else codsessao::float::bigint end as codsessao
     , datareferencia::datetime as datareferencia
     , situacaofechamento
     , datafechamento::datetime as datafechamento
-    , qtdcartoesutilizados::bigint as qtdcartoesutilizados
-    , qtdpessoas::bigint as qtdpessoas
-    , qtdterminais::bigint as qtdterminais
-    , qtdnotasfiscais::bigint as qtdnotasfiscais
+    , qtdcartoesutilizados::float::bigint as qtdcartoesutilizados
+    , qtdpessoas::float::bigint as qtdpessoas
+    , qtdterminais::float::bigint as qtdterminais
+    , qtdnotasfiscais::float::bigint as qtdnotasfiscais
     , dms_id
     , dms_timestamp
 from cte_table

@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
         unique_key="dms_id",
-        enabled=false
+        enabled=true
 	)
 }}
 
@@ -22,6 +22,16 @@ with cte_table as (
         {% endif %}
     {% endif %}
 )
-select *
+select dms_id
+    , case codcontrato when '' then null else codcontrato::bigint end as codcontrato
+    , case codevento when '' then null else codevento::bigint end as codevento
+    , case codservico when '' then null else codservico::bigint end as codservico
+    , servico
+    , condicaopagamento
+    , formapagamento
+    , cobranca
+    , case prazolimiteantecipado when 'NaT' then null else prazolimiteantecipado::date end as prazolimiteantecipado
+    , case qtddiaspostecipado when '' then null else qtddiaspostecipado::float::bigint end as qtddiaspostecipado
+    , dms_timestamp
 from cte_table
 where rnk = 1
