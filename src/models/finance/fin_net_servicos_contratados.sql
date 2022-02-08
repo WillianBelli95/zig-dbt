@@ -30,7 +30,10 @@ select dms_id
     , condicaopagamento
     , formapagamento
     , cobranca
-    , case prazolimiteantecipado when 'NaT' then null else prazolimiteantecipado::date end as prazolimiteantecipado
+    , case prazolimiteantecipado
+        when 'NaT' then null
+        when '' then null
+        else prazolimiteantecipado::date end as prazolimiteantecipado
     , case qtddiaspostecipado when '' then null else qtddiaspostecipado::float::bigint end as qtddiaspostecipado
     , dms_timestamp
 from cte_table
