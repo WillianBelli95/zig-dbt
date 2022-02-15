@@ -29,32 +29,35 @@ select id
 	, case isdeleted when 'true' then true when 'false' then false else null end as isdeleted
 	, "date"
 	, "type"
-	, cast(REGEXP_SUBSTR(split_part(fee, ',', 1), '[0-9.]+') || '0' as float) as fee_app
-	, cast(split_part(fee, ',', 2) || '0' as float) as fee_inhouse
-	, cast(split_part(fee, ',', 3) || '0' as float) as fee_expired_recharge
-	, cast(split_part(fee, ',', 4) || '0' as float) as fee_card
-	, cast(split_part(fee, ',', 5) || '0' as float) as fee_recharge_remainings
-	, cast(split_part(fee, ',', 6) || '0' as float) as fee_zig_machine_credit
-	, cast(split_part(fee, ',', 7) || '0' as float) as fee_zig_machine_debit
-	, cast(split_part(fee, ',', 8) || '0' as float) as fee_debit_acquirer
-	, cast(split_part(fee, ',', 9) || '0' as float) as fee_credit_acquirer
-	, cast(split_part(fee, ',', 10) || '0' as float) as fee_bonus
-	, cast(split_part(fee, ',', 11) || '0' as float) as fee_sms_cost
-	, cast(split_part(fee, ',', 12) || '0' as float) as fee_cpf_consult_cost
-	, case split_part(fee, ',', 13) when 'true' then true else 'false' end as has_customized_card
-	, cast(split_part(fee, ',', 14) || '0' as float) as fee_bar_income
-	, cast(split_part(fee, ',', 15) || '0' as float) as fee_entrance_income
-	, cast(split_part(fee, ',', 16) || '0' as float) as fee_bar_minimum_consumption
-	, cast(split_part(fee, ',', 17) || '0' as float) as fee_entrance_minimum_consumption
-	, cast(split_part(fee, ',', 18) || '0' as float) as debit_days
-	, cast(split_part(fee, ',', 19) || '0' as float) as credit_days
-	, case split_part(fee, ',', 20) when 'true' then true else 'false' end as zig_should_be_charged_in_debit
-	, cast(split_part(fee, ',', 21) || '0' as float) as fee_rappi
-	, cast(split_part(fee, ',', 22) || '0' as float) as fee_ame
-	, cast(split_part(fee, ',', 23) || '0' as float) as fee_delivery_online
-	, cast(split_part(fee, ',', 24) || '0' as float) as fee_ifood
-	, cast(split_part(fee, ',', 25) || '0' as float) as fee_uber
-	, cast(REGEXP_SUBSTR(split_part(fee, ',', 26), '[0-9.]+') || '0' as float) as fee_pix
+	, case replace(replace(split_part(fee, ',',  1), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  1), '(', ''), ')', '')::float end as fee_app
+	, case replace(replace(split_part(fee, ',',  2), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  2), '(', ''), ')', '')::float end as fee_inhouse
+	, case replace(replace(split_part(fee, ',',  3), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  3), '(', ''), ')', '')::float end as fee_expired_recharge
+	, case replace(replace(split_part(fee, ',',  4), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  4), '(', ''), ')', '')::float end as fee_card
+	, case replace(replace(split_part(fee, ',',  5), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  5), '(', ''), ')', '')::float end as fee_recharge_remainings
+	, case replace(replace(split_part(fee, ',',  6), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  6), '(', ''), ')', '')::float end as fee_zig_machine_credit
+	, case replace(replace(split_part(fee, ',',  7), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  7), '(', ''), ')', '')::float end as fee_zig_machine_debit
+	, case replace(replace(split_part(fee, ',',  8), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  8), '(', ''), ')', '')::float end as fee_debit_acquirer
+	, case replace(replace(split_part(fee, ',',  9), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',',  9), '(', ''), ')', '')::float end as fee_credit_acquirer
+	, case replace(replace(split_part(fee, ',', 10), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 10), '(', ''), ')', '')::float end as fee_bonus
+	, case replace(replace(split_part(fee, ',', 11), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 11), '(', ''), ')', '')::float end as fee_sms_cost
+	, case replace(replace(split_part(fee, ',', 12), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 12), '(', ''), ')', '')::float end as fee_cpf_consult_cost
+	, case replace(replace(split_part(fee, ',', 13), '(', ''), ')', '') when 't' then true else false end as has_customized_card
+	, case replace(replace(split_part(fee, ',', 14), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 14), '(', ''), ')', '')::float end as fee_bar_income
+	, case replace(replace(split_part(fee, ',', 15), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 15), '(', ''), ')', '')::float end as fee_entrance_income
+	, case replace(replace(split_part(fee, ',', 16), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 16), '(', ''), ')', '')::float end as fee_bar_minimum_consumption
+	, case replace(replace(split_part(fee, ',', 17), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 17), '(', ''), ')', '')::float end as fee_entrance_minimum_consumption
+	, case replace(replace(split_part(fee, ',', 18), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 18), '(', ''), ')', '')::float end as debit_days
+	, case replace(replace(split_part(fee, ',', 19), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 19), '(', ''), ')', '')::float end as credit_days
+	, case replace(replace(split_part(fee, ',', 20), '(', ''), ')', '') when 't' then true else false end as zig_should_be_charged_in_debit
+	, case replace(replace(split_part(fee, ',', 21), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 21), '(', ''), ')', '')::float end as fee_rappi
+	, case replace(replace(split_part(fee, ',', 22), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 22), '(', ''), ')', '')::float end as fee_ame
+	, case replace(replace(split_part(fee, ',', 23), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 23), '(', ''), ')', '')::float end as fee_delivery_online
+	, case replace(replace(split_part(fee, ',', 24), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 24), '(', ''), ')', '')::float end as fee_ifood
+	, case replace(replace(split_part(fee, ',', 25), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 25), '(', ''), ')', '')::float end as fee_uber
+	, case replace(replace(split_part(fee, ',', 26), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 26), '(', ''), ')', '')::float end as fee_pix
+	, case replace(replace(split_part(fee, ',', 27), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 27), '(', ''), ')', '')::float end as fee_reserve_online
+	, case replace(replace(split_part(fee, ',', 28), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 28), '(', ''), ')', '')::float end as fee_client_integrated_machine_credit
+	, case replace(replace(split_part(fee, ',', 29), '(', ''), ')', '') when '' then 0::float else replace(replace(split_part(fee, ',', 29), '(', ''), ')', '')::float end as fee_client_integrated_machine_debit
 	, REGEXP_SUBSTR(split_part(paydates, ',', 1), '[0-9.:-]+')::datetime as pay_date_debit
 	, split_part(paydates, ',', 1)::datetime as pay_date_credit
 	, split_part(paydates, ',', 1)::datetime as pay_date_expired_recharge
