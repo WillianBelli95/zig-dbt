@@ -1,6 +1,6 @@
 {{
 	config(
-        enabled=false,
+        enabled=true,
 		materialized="incremental",
 		unique_key="id"
 	)
@@ -10,35 +10,21 @@
 
 with cte_table as (
     select distinct {{ table_id }} as id
-        , intcodigocliente
-        , transacao_id as transacao
-        , data_realizacao
-        , data_cadastro
-        , hora
-        , operacao
-        , terminal
-        , cartao
-        , forma_pagamento as forma_de_pagamento
-        , operador
-        , numero_mesa
-        , id_pdv
-        , nome_ponto
-        , modalidade_ponto_de_venda
-        , tipo_operacao as tipo_de_operacao
-        , "status"
+        , transacao_id::int transacao_id
         , id_produto
+        , codigoevento::float::int as codigoevento
+        , case codsessao
+            when 'None' then null
+            when 'nan' then null
+            when 'NaT' then null
+            else codsessao::float::int end as "codigosessao"
         , categoria_produto
         , produto
-        , qtd
-        , valor_unitario
-        , valor_total
-        , bonus
-        , taxa_ativacao
-        , gorjeta
-        , saldo_anterior
-        , saldo_atual
-        , documento
-        , row_number() over(partition by {{ table_id }} order by dms_timestamp desc) as rnk
+        , qtd::int as qtd
+        , valor_unitario::float as valor_unitario
+        , valor_total::float as valor_total
+        , py_timestamp
+        , row_number() over(partition by {{ table_id }} order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_transacao_produto')}}
 
     {% if is_incremental() %}

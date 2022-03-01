@@ -24,6 +24,15 @@ add user gustavo_oliveira
 alter group finance
 add user gabriel_rocha
 
+alter group finance
+add user julia_medeiros
+
+alter group finance
+add user johnathan_oliveira
+
+alter group finance
+add user jonathan_oliveira
+
 
 create group developers
 
