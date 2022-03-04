@@ -1,22 +1,13 @@
 {{
 	config(
-        enabled=false,
-		materialized="incremental",
-		unique_key="id"
+        enabled=true,
+		materialized="table"
 	)
 }}
 
 {% set table_id = "md5(zigid || transactionid || userid || eventid)" %}
 
-with cte_partitions as (
-    {% if is_incremental() %}
-    select max(_airbyte_emitted_at) as max_partition from {{ this }}
-    {% else %}
-    select max((partition_0 + '-' + partition_1 + '-' + partition_2)::date) as max_partition
-    from {{source('spectrum','lnd_zig_buyers')}}
-    {% endif %}
-)
-, cte_table as (
+with cte_table as (
     select zigid
         , userid
         , eventid
@@ -26,7 +17,6 @@ with cte_partitions as (
         , row_number() over(partition by {{ table_id }} order by _airbyte_emitted_at desc) as rnk
     from {{source('spectrum','lnd_zig_buyers')}}
     where 1=1
-        and (partition_0 + '-' + partition_1 + '-' + partition_2)::date >= (select max_partition from cte_partitions)
 )
 select zigid
     , userid
