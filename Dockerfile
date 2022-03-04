@@ -7,7 +7,8 @@ RUN apt-get update -y && \
   rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 RUN pip install -U pip
-RUN pip install dbt==0.17.2
+RUN pip install dbt-core
+RUN pip install dbt-redshift
 
 ENV DBT_DIR /dbt
 
