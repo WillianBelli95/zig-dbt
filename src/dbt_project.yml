@@ -6,8 +6,8 @@ require-dbt-version: ">=1.0.0"
 
 profile: "zig"
 
-source-paths: ["models"]
-data-paths: ["data"]
+model-paths: ["models"]
+seed-paths: ["seeds"]
 test-paths: ["tests"]
 analysis-paths: ["analysis"]
 macro-paths: ["macros"]
@@ -19,9 +19,9 @@ clean-targets:
 
 seeds:
   default:
-    seed:
-      enabled: false
-      schema: seed
+    rfd:
+      enabled: true
+      schema: rfd
 
 models:
   default:
