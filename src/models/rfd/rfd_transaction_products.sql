@@ -43,6 +43,7 @@ select transactionid
 	, case isrefunded when 'true' then true else false end as isrefunded
 --	, proportionalvalue 
 	, case iscombo when 'true' then true else false end as iscombo
+	, "source"
     , dms_timestamp
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
