@@ -1,17 +1,20 @@
 with cte_full_category as (
 	select distinct upper(trim(codigo)) as codigo
+		, null as terminal
 		, upper(trim(equipamento)) as equipamento
 		, upper(trim(categoria)) as categoria
 		, null as adqui
 	from {{ref('log_xls_inventario_equipamentos')}}
 	union distinct
 	select distinct upper(trim(sn))
+		, upper(trim(terminal))
 		, upper(trim(modelo))
 		, upper(trim(tipo))
 		, upper(trim(adquirencia))
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
 	select distinct upper(trim(terminal))
+		, upper(trim(terminal))
 		, upper(trim(modelo))
 		, upper(trim(tipo))
 		, upper(trim(adquirencia))
@@ -26,6 +29,7 @@ with cte_full_category as (
 		and codigo is not null
 )
 select codigo
+	, terminal
     , case equipamento
         when '' then 'SEM INFO'
         when null then 'SEM INFO'
