@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_xls_inventario_equipamentos
+        description: >
+          TODO: Gerar descrição.
+          

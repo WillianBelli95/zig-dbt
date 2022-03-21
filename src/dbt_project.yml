@@ -25,6 +25,10 @@ seeds:
 
 models:
   default:
+    logistic:
+      enabled: true
+      materialized: table
+      schema: logistic
     rfd:
       enabled: true
       materialized: table
@@ -39,7 +43,7 @@ models:
       schema: dwh
 
 on-run-end:
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh'], 'finance') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic'], 'finance') }}"
   - "grant all on schema finance_sandbox to group finance"
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'spectrum'], 'developers') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'spectrum'], 'developers') }}"
   - "{{ grant_select_on_schemas(['rfd', 'dwh'], 'produtos') }}"

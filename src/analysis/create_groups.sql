@@ -33,6 +33,9 @@ add user johnathan_oliveira
 alter group finance
 add user jonathan_oliveira
 
+alter group finance
+add user henrique_lemos
+
 
 create group developers
 
@@ -41,6 +44,9 @@ add user leandro_carmo
 
 alter group developers
 add user vagner_amaral
+
+alter group developers
+add user pedro_resende
 
 create group produtos
 

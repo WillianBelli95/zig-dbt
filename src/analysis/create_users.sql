@@ -27,3 +27,7 @@ create user julia_medeiros with password 'Zigpay123';
 create user johnathan_oliveira with password 'Zigpay123';
 
 create user jonathan_oliveira with password 'Zigpay123';
+
+create user pedro_resende with password 'Zigpay123';
+
+create user henrique_lemos with password 'Zigpay123';
