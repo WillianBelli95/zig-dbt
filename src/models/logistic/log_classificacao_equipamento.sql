@@ -4,6 +4,7 @@ with cte_full_category as (
 		, upper(trim(equipamento)) as equipamento
 		, upper(trim(categoria)) as categoria
 		, null as adqui
+		, case "desconsiderar?" when 'SIM' then true else false end as desconsiderar
 	from {{ref('log_xls_inventario_equipamentos')}}
 	union distinct
 	select distinct upper(trim(sn))
@@ -11,6 +12,7 @@ with cte_full_category as (
 		, upper(trim(modelo))
 		, upper(trim(tipo))
 		, upper(trim(adquirencia))
+		, false
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
 	select distinct upper(trim(terminal))
@@ -18,6 +20,7 @@ with cte_full_category as (
 		, upper(trim(modelo))
 		, upper(trim(tipo))
 		, upper(trim(adquirencia))
+		, false
 	from {{ref('log_xls_posicao_terminais')}}
 )
 , cte_category_rnk as (
@@ -42,5 +45,6 @@ select codigo
 		when '' then 'SEM INFO'
         when null then 'SEM INFO'
         else coalesce(adqui, 'SEM INFO') end as adquirencia
+	, desconsiderar
 from cte_category_rnk
 where rnk = 1
