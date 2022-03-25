@@ -12,7 +12,9 @@ with cte_full_category as (
 		, upper(trim(modelo))
 		, upper(trim(tipo))
 		, upper(trim(adquirencia))
-		, false
+		, case data_devolucao
+			when '' then true
+			else false end as desconsiderar
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
 	select distinct upper(trim(terminal))
@@ -20,7 +22,9 @@ with cte_full_category as (
 		, upper(trim(modelo))
 		, upper(trim(tipo))
 		, upper(trim(adquirencia))
-		, false
+		, case data_devolucao
+			when '' then true
+			else false end as desconsiderar
 	from {{ref('log_xls_posicao_terminais')}}
 )
 , cte_category_rnk as (
