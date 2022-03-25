@@ -1,27 +1,27 @@
 with cte_full_category as (
-	select distinct upper(trim(codigo)) as codigo
+	select distinct translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as codigo
 		, null as terminal
-		, upper(trim(equipamento)) as equipamento
-		, upper(trim(categoria)) as categoria
+		, translate(upper(trim(equipamento)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as equipamento
+		, translate(upper(trim(categoria)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as categoria
 		, null as adqui
 		, case upper(trim("desconsiderar?")) when 'SIM' then true else false end as desconsiderar
 	from {{ref('log_xls_inventario_equipamentos')}}
 	union distinct
-	select distinct upper(trim(sn))
-		, upper(trim(terminal))
-		, upper(trim(modelo))
-		, upper(trim(tipo))
-		, upper(trim(adquirencia))
+	select distinct translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(modelo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(tipo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(adquirencia)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, case data_devolucao
 			when '' then true
 			else false end as desconsiderar
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
-	select distinct upper(trim(terminal))
-		, upper(trim(terminal))
-		, upper(trim(modelo))
-		, upper(trim(tipo))
-		, upper(trim(adquirencia))
+	select distinct translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(modelo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(tipo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		, translate(upper(trim(adquirencia)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, case data_devolucao
 			when '' then true
 			else false end as desconsiderar
