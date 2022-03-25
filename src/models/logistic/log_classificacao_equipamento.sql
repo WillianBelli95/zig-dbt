@@ -4,7 +4,7 @@ with cte_full_category as (
 		, upper(trim(equipamento)) as equipamento
 		, upper(trim(categoria)) as categoria
 		, null as adqui
-		, case "desconsiderar?" when 'SIM' then true else false end as desconsiderar
+		, case upper(trim("desconsiderar?")) when 'SIM' then true else false end as desconsiderar
 	from {{ref('log_xls_inventario_equipamentos')}}
 	union distinct
 	select distinct upper(trim(sn))

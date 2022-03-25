@@ -13,7 +13,7 @@ select upper(trim(codigo)) as codigo
 	, "source"
 	, coalesce(qtd, 1) as qtd
 	, data_da_ultima_movimentacao
-from logistic.log_xls_movimentacao_estoque_novo
+from {{ref('log_xls_movimentacao_estoque_novo')}}
 union all
 select upper(trim(codigo))
 	, null
@@ -29,7 +29,7 @@ select upper(trim(codigo))
 	, "source"
 	, coalesce(qtd, 1)
 	, data_ref
-from logistic.log_xls_movimentacao_estoque
+from {{ref('log_xls_movimentacao_estoque')}}
 union all
 select upper(trim(sn))
 	, null
@@ -40,4 +40,4 @@ select upper(trim(sn))
 	, "source"
 	, 1
 	, data_ref
-from logistic.log_xls_movimentacao_terminais
+from {{ref('log_xls_movimentacao_terminais')}}
