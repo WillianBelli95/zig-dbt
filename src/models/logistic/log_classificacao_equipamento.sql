@@ -13,8 +13,8 @@ with cte_full_category as (
 		, translate(upper(trim(tipo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, translate(upper(trim(adquirencia)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, case data_devolucao
-			when '' then true
-			else false end as desconsiderar
+			when '' then false
+			else true end as desconsiderar
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
 	select distinct translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -23,8 +23,8 @@ with cte_full_category as (
 		, translate(upper(trim(tipo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, translate(upper(trim(adquirencia)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, case data_devolucao
-			when '' then true
-			else false end as desconsiderar
+			when '' then false
+			else true end as desconsiderar
 	from {{ref('log_xls_posicao_terminais')}}
 )
 , cte_category_rnk as (
