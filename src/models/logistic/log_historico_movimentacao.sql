@@ -42,5 +42,5 @@ select translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕ�
 	, translate(upper(trim("source")), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 	, 1
 	, data_ref
-	, 'terminais' as "file_type"
+	, 'estoque_antigo' as "file_type"
 from {{ref('log_xls_movimentacao_terminais')}}
