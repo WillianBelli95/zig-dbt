@@ -22,6 +22,14 @@ select id
         when '' then null
         else json_extract_path_text(acquirertransaction, 'brand')
     end as brand
+    , case json_extract_path_text(acquirertransaction, 'type')
+        when '' then null
+        else json_extract_path_text(acquirertransaction, 'type')
+    end as "type"
+    , case json_extract_path_text(acquirertransaction, 'method')
+        when '' then null
+        else json_extract_path_text(acquirertransaction, 'method')
+    end as "method"
     , case json_extract_path_text(acquirertransaction, 'amount')
         when '' then null
         else json_extract_path_text(acquirertransaction, 'amount')::float / 100::float
