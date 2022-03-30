@@ -13,6 +13,7 @@ select translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛ�
 	, translate(upper(trim("source")), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as "source"
 	, coalesce(qtd, 1) as qtd
 	, data_da_ultima_movimentacao
+	, 'estoque_novo' as "file_type"
 from {{ref('log_xls_movimentacao_estoque_novo')}}
 union all
 select translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -29,6 +30,7 @@ select translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛ�
 	, translate(upper(trim("source")), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 	, coalesce(qtd, 1)
 	, data_ref
+	, 'estoque_antigo' as "file_type"
 from {{ref('log_xls_movimentacao_estoque')}}
 union all
 select translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -40,4 +42,5 @@ select translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕ�
 	, translate(upper(trim("source")), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 	, 1
 	, data_ref
+	, 'terminais' as "file_type"
 from {{ref('log_xls_movimentacao_terminais')}}
