@@ -24,6 +24,7 @@ select translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛ�
 		case split_part(upper(trim(destino)), ' ', 1)
 			when 'ESTOQUE' then 'ESTOQUE'
 			when 'INTERNO' then 'INTERNO'
+			when 'EVENTO' then 'EVENTO'
 			else 'CASA' end
 	)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 	, translate(upper(trim(tipo_movimento)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
