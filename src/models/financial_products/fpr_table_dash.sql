@@ -27,8 +27,8 @@ select
         else ''
     end as zig_net,
     sum(ca.valor)::float8 as value
-from finance.fin_net_conferencia_adquirencia ca
-inner join finance.fin_net_contratos cn on cn.codevento = ca.codigoevento
+from {{ref('fin_net_conferencia_adquirencia')}} ca
+inner join {{ref('fin_net_contratos')}} cn on cn.codevento = ca.codigoevento
 where to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date  >  (current_date - extract(day from current_date)) - extract(day from (current_date - extract(day from current_date)))
     and to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date < current_date
     and ca.valor is not null
@@ -68,11 +68,11 @@ select
         else ''
     end as zig_net,
     sum(a.amount)::float8 as value
-from rfd.rfd_acquirer_transactions a
-inner join rfd.rfd_events e on a.eventid = e.id
-inner join rfd.rfd_places p on a.placeid = p.id
-inner join rfd.rfd_users u on u.id = a.userid 
-inner join rfd.rfd_organizations ro on p.organizationid = ro.id
+from {{ref('rfd_acquirer_transactions')}} a
+inner join {{ref('rfd_events')}} e on a.eventid = e.id
+inner join {{ref('rfd_places')}} p on a.placeid = p.id
+inner join {{ref('rfd_users')}} u on u.id = a.userid 
+inner join {{ref('rfd_organizations')}} ro on p.organizationid = ro.id
 where to_char(a.date - interval '3 hours','YYYY-MM-DD')::date  > (current_date - extract(day from current_date)) - extract(day from (current_date - extract(day from current_date)))
     and to_char(a.date - interval '3 hours','YYYY-MM-DD')::date < current_date
     and a.amount is not null
