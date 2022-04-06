@@ -52,6 +52,7 @@ select codigo
 		when '' then 'SEM INFO'
         when null then 'SEM INFO'
         else coalesce(adqui, 'SEM INFO') end as adquirencia
+	, valor_unitario
 	, desconsiderar
 from cte_category_rnk
 where rnk = 1
