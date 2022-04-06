@@ -58,3 +58,20 @@ select translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕ�
 	, data_ref
 	, 'estoque_antigo' as "file_type"
 from {{ref('log_xls_movimentacao_terminais')}}
+union all
+select translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as codigo
+	, null as tipo_equipamento
+	, null as local_origem
+	, case
+		when "localizacao" ilike 'casa %' then translate(upper(trim(substring("localizacao", 5))), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		when "localizacao" ilike 'evento %' then translate(upper(trim(substring("localizacao", 7))), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+		else translate(upper(trim("localizacao")), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as local_destino
+	, case
+		when tipo_do_local is null then split_part(upper(trim("localizacao")), ' ', 1)
+		else translate(upper(trim(tipo_do_local)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as tipo_local
+	, null as tipo_movimentacao
+	, 'backup' as "source"
+	, quantidade
+	, data_do_registro
+	, 'estoque_backup' as "file_type"
+from {{ref('log_xls_movimentacao_estoque_backup')}}

@@ -45,9 +45,15 @@ models:
       enabled: true
       materialized: table
       schema: legal
+    operation:
+      enabled: true
+      materialized: table
+      schema: operation
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic'], 'finance') }}"
   - "grant all on schema finance_sandbox to group finance"
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'legal', 'spectrum'], 'developers') }}"
   - "{{ grant_select_on_schemas(['rfd', 'dwh'], 'produtos') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh'], 'financial_products') }}"
+  - "grant all on schema financial_products_sandbox to group financial_products"

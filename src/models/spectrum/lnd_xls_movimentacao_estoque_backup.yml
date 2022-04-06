@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_xls_movimentacao_estoque_backup
+        description: >
+          TODO: Gerar descrição.
+          

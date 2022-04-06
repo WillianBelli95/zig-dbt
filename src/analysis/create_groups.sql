@@ -31,6 +31,11 @@ alter group finance
 add user johnathan_oliveira
 
 alter group finance
+add user igor_paim
+alter group finance
+drop user igor_paim
+
+alter group finance
 add user jonathan_oliveira
 
 alter group finance
@@ -52,3 +57,12 @@ create group produtos
 
 alter group produtos
 add user vagner_amaral
+
+alter group produtos
+add user thiago_goes
+
+
+create group financial_products
+
+alter group financial_products
+add user igor_paim

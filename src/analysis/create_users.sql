@@ -26,8 +26,15 @@ create user julia_medeiros with password 'Zigpay123';
 
 create user johnathan_oliveira with password 'Zigpay123';
 
+create user igor_paim with password 'Zigpay123';
+
 create user jonathan_oliveira with password 'Zigpay123';
+drop user johnathan_oliveira
 
 create user pedro_resende with password 'Zigpay123';
 
 create user henrique_lemos with password 'Zigpay123';
+
+create user thiago_goes with password 'Zigpay123';
+
+create user metabase createuser password '4GHEYjnp<W.8j<pj';
