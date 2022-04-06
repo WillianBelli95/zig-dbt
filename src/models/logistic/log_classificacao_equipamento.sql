@@ -5,6 +5,7 @@ with cte_full_category as (
 		, translate(upper(trim(categoria)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as categoria
 		, null as adqui
 		, case upper(trim("desconsiderar?")) when 'SIM' then true else false end as desconsiderar
+		, case valor_unitário when '' then 0 else valor_unitário::float end as valor_unitario
 	from {{ref('log_xls_inventario_equipamentos')}}
 	union distinct
 	select distinct translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -15,6 +16,7 @@ with cte_full_category as (
 		, case data_devolucao
 			when '' then false
 			else true end as desconsiderar
+		, 0.0 as valor_unitario
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
 	select distinct translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -25,6 +27,7 @@ with cte_full_category as (
 		, case data_devolucao
 			when '' then false
 			else true end as desconsiderar
+		, 0.0 as valor_unitario
 	from {{ref('log_xls_posicao_terminais')}}
 )
 , cte_category_rnk as (
