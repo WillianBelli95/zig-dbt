@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_xls_pipe_cs
+        description: >
+          TODO: Gerar descrição.
+          

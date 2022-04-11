@@ -53,6 +53,14 @@ models:
       enabled: true
       materialized: table
       schema: financial_products
+    sales:
+      enabled: true
+      materialized: table
+      schema: sales
+    cs:
+      enabled: true
+      materialized: table
+      schema: cs
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic'], 'finance') }}"
