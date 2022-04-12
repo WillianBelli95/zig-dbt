@@ -1,9 +1,13 @@
 {{
 	config(
-		materialized="table"
+		materialized="incremental"
 	)
 }}
 
+with cte_table as (
+	select max(py_timestamp) as py_timestamp
+	from {{source('spectrum','lnd_xls_plano_operacional')}}
+)
 select cod_pdv
 	, setor
 	, "area"
@@ -32,4 +36,5 @@ select cod_pdv
 		when 'NaT' then null
 		else total::float::int end as total
 	, tipo_equipamento
-from {{source('spectrum','lnd_xls_plano_operacional')}}
+from {{source('spectrum','lnd_xls_plano_operacional')}} as main_table
+join cte_table on cte_table.py_timestamp = main_table.py_timestamp
