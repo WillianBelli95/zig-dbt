@@ -1,12 +1,14 @@
 {{
 	config(
-		materialized="incremental"
+		materialized="table"
 	)
 }}
 
 with cte_table as (
-	select max(py_timestamp) as py_timestamp
+	select origem
+		, max(py_timestamp) as py_timestamp
 	from {{source('spectrum','lnd_xls_plano_operacional')}}
+	group by 1
 )
 select cod_pdv
 	, setor
@@ -37,4 +39,6 @@ select cod_pdv
 		else total::float::int end as total
 	, tipo_equipamento
 from {{source('spectrum','lnd_xls_plano_operacional')}} as main_table
-join cte_table on cte_table.py_timestamp = main_table.py_timestamp
+join cte_table
+	on cte_table.py_timestamp = main_table.py_timestamp
+	and cte_table.origem = main_table.origem
