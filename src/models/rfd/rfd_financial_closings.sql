@@ -161,7 +161,27 @@ select id
 	, case hasfiscalmodule when 'true' then true else false end as hasfiscalmodule
 	, paidconsumptionobligation 
 	, givenandusedbonus 
-	, everestuploadtime 
+	, everestuploadtime
+	, entranceIncomeReserveOnline
+	, grossProductSold
+	, discountProductSold
+	, grossEntranceSold
+	, discountEntranceSold
+	, grossZigCardSold
+	, discountZigCardSold
+	, grossCouvertSold
+	, discountCouvertSold
+	, manualInvoiceProductsValue
+	, manualInvoiceTipsValue
+	, eventEntranceConsumptionUsed
+	, paidNotSyncTransactions
+	, rechargeBalance
+	, remainingConsumptionObligation
+	, openSaleCredit
+	, openSaleDebit
+	, openSalePix
+	, generalClientIntegratedMachineCredit
+	, generalClientIntegratedMachineDebit
 	, dms_timestamp
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op

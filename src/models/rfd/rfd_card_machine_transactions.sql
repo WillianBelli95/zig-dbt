@@ -26,12 +26,12 @@ select id
     , createdat
     , updatedat
     , "date"
-    , isdeleted
+    , case isdeleted when 'true' then true else false end isdeleted
     , eventid
     , replace(split_part(acquirer, ',', 1), '(', '') as "acquirer_name"
     , replace(split_part(acquirer, ',', 2), ')', '') as "acquirer_internalid"
     , method
-    , isrefunded
+    , case isrefunded when 'true' then true else false end isrefunded
     , refundedvalue
     , userid
     , "value"
@@ -41,7 +41,7 @@ select id
     , cardbrand
     , lastdigits
     , deviceid
-    , isclientec
+    , case isclientec when 'true' then true else false end as isclientec
     , dms_timestamp
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
     , coalesce(op, 'I') as op
