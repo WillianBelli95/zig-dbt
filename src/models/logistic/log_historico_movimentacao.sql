@@ -70,7 +70,7 @@ select translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛ�
 		when tipo_do_local is null then split_part(upper(trim("localizacao")), ' ', 1)
 		else translate(upper(trim(tipo_do_local)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as tipo_local
 	, null as tipo_movimentacao
-	, 'backup' as "source"
+	, 'FILIAL_' + filial as "source"
 	, quantidade
 	, data_do_registro
 	, 'estoque_backup' as "file_type"
