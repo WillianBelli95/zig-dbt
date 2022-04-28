@@ -6,7 +6,15 @@
 	)
 }}
 
-with cte_table as (
+with cte_file as (
+    select max(py_timestamp) as py_timestamp
+    from {{source('spectrum','lnd_net_pessoa')}}
+    where 1=1
+        and partition_0::int = date_part(year, getdate())
+		and partition_1::int = date_part(month, getdate())
+        and partition_2::int = date_part(day, getdate())
+)
+, cte_table as (
     select pessoa_id::float::int as pessoa_id
         , case vchdocumento
             when 'None' then null
@@ -147,11 +155,10 @@ with cte_table as (
         , row_number() over(partition by pessoa_id order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_pessoa')}}
     where 1=1
-    {% if is_incremental() %}
         and partition_0::int = date_part(year, getdate())
 		and partition_1::int = date_part(month, getdate())
-        and partition_2::int in (date_part(day, getdate()), date_part(day, getdate() - interval '1 days') )
-    {% endif %}
+        and partition_2::int = date_part(day, getdate())
+        and py_timestamp = (select py_timestamp from cte_file)
 )
 select *
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}

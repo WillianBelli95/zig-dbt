@@ -1,7 +1,7 @@
 {{
 	config(
 		materialized="table",
-        enabled=false
+        enabled=true
 	)
 }}
 
@@ -23,7 +23,7 @@ select original_table.polo
     , original_table.tipo
     , original_table.nome
     , original_table.status
-    , original_table.comercial_reponsavel
+    , original_table.comercial_responsavel
     , original_table.categoria
     , original_table.endereco
     , original_table.cidade
