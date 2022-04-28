@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
         unique_key="dms_id",
-        enabled=true
+        enabled=false
 	)
 }}
 
