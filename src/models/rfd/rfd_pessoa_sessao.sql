@@ -27,15 +27,7 @@ with cte_table as (
     {% if is_incremental() %}
         and partition_0::int = date_part(year, getdate())
 		and partition_1::int = date_part(month, getdate())
-        and partition_2::int in (
-            date_part(day, getdate())
-            , date_part(day, getdate() - interval '1 days')
-            , date_part(day, getdate() - interval '2 days')
-            , date_part(day, getdate() - interval '3 days')
-            , date_part(day, getdate() - interval '4 days')
-            , date_part(day, getdate() - interval '5 days')
-            , date_part(day, getdate() - interval '6 days')
-        )
+        and partition_2::int = date_part(day, getdate())
     {% endif %}
 
 )
