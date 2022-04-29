@@ -1,3 +1,5 @@
+-- table used in production enviroment
+
 {{
     config(
         enabled=true,
