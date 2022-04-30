@@ -22,6 +22,15 @@ with cte_table as (
         {% endif %}
     {% endif %}
 )
-select *
+select {{ normalize_null_values('CodEvento', 'int') }}
+    , {{ normalize_null_values('CodSessao', 'int') }}
+    , {{ normalize_null_values('CodContrato', 'int')}}
+    , {{ normalize_null_values('DataReferencia', 'date') }}
+    , {{ normalize_null_values('CodFormaPagamento', 'int') }}
+    , FormaPagamento
+    , Adquirente
+    , {{ normalize_null_values('Valor', 'float') }}
+    , Origem
+    , TipoEquipamento
 from cte_table
 where rnk = 1
