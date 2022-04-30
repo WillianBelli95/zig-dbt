@@ -23,7 +23,7 @@ with cte_table as (
     {% endif %}
 )
 select dms_id
-    , case codcliente when '' then null else codcliente::bigint end as codcliente
+    , {{ normalize_null_values('codcliente', 'int') }}
     , cliente
     , documentocliente
     , representantelegal
@@ -38,12 +38,12 @@ select dms_id
     , representanteoperacional
     , emailrepresentanteoperacional
     , telefonerepresentanteoperacional
-    , case codcontrato when '' then null else codcontrato::bigint end as codcontrato
-    , case codsituacaocontrato when '' then null else codsituacaocontrato::bigint end as codsituacaocontrato
+    , {{ normalize_null_values('codcontrato', 'bigint') }}
+    , {{ normalize_null_values('codsituacaocontrato', 'bigint')}}
     , situacaocontrato
-    , case iniciocontrato when '' then null else iniciocontrato::date end as iniciocontrato
-    , case terminocontrato when '' then null else terminocontrato::date end as terminocontrato
-    , case codevento when '' then null else codevento::bigint end as codevento
+    , {{ normalize_null_values('iniciocontrato', 'date') }}
+    , {{ normalize_null_values('terminocontrato', 'date') }}
+    , {{ normalize_null_values('codevento', 'bigint') }}
     , evento
     , tipoevento
     , ufevento
@@ -58,18 +58,18 @@ select dms_id
     , reembolsopaypal
     , reembolsoformulario
     , finder
-    , case observacoes when '' then null else observacoes end as observacoes
-    , case informacoesoperacionais when '' then null else informacoesoperacionais end as informacoesoperacionais
-    , case informacoesfinanceiro when '' then null else informacoesfinanceiro end as informacoesfinanceiro
-    , case banco when '' then null else banco end as banco
-    , case codbanco when '' then null else codbanco::float::int end as codbanco
-    , case tipoconta when '' then null else tipoconta end as tipoconta
-    , case agencia when '' then null else agencia end as agencia
-    , case conta when '' then null else conta end as conta
-    , case digito when '' then null else digito end as digito
-    , case documentoconta when '' then null else documentoconta end as documentoconta
-    , case razaosocialconta when '' then null else razaosocialconta end as razaosocialconta
-    , case chavepix when '' then null else chavepix end as chavepix
+    , {{ normalize_null_values('observacoes', '') }}
+    , {{ normalize_null_values('informacoesoperacionais', '') }}
+    , {{ normalize_null_values('informacoesfinanceiro', '') }}
+    , {{ normalize_null_values('banco', '') }}
+    , {{ normalize_null_values('codbanco', '') }}
+    , {{ normalize_null_values('tipoconta', '') }}
+    , {{ normalize_null_values('agencia', '') }}
+    , {{ normalize_null_values('conta', '') }}
+    , {{ normalize_null_values('digito', '') }}
+    , {{ normalize_null_values('documentoconta', '') }}
+    , {{ normalize_null_values('razaosocialconta', '') }}
+    , {{ normalize_null_values('chavepix', '') }}
     , dms_timestamp
 from cte_table
 where rnk = 1

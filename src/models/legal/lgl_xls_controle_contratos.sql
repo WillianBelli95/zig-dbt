@@ -30,22 +30,8 @@ select original_table.polo
     , original_table.estado
     , original_table.pre_pos
     , original_table.contrato_status
-    , case original_table.data_de_assinatura
-        when 'NaT' then null
-        when 'nan' then null
-        when '' then null
-        when null then null
-        when 'N/A' then null
-        when 'None' then null
-        else original_table.data_de_assinatura::date end as data_de_assinatura
-    , case original_table.vigencia_meses
-        when 'NaT' then null
-        when 'nan' then null
-        when '' then null
-        when null then null
-        when 'N/A' then null
-        when 'None' then null
-        else original_table.vigencia_meses::float::int end as vigencia_meses
+    , {{ normalize_null_values('data_de_assinatura', 'date') }}
+    , {{ normalize_null_values('vigencia_meses', 'int') }}
     , original_table.aditivo
     , original_table.obs
     , original_table.py_timestamp

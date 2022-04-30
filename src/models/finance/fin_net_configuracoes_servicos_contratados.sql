@@ -23,44 +23,14 @@ with cte_table as (
     {% endif %}
 )
 select dms_id
-    , case codevento
-        when '' then null::float::int
-        when 'nan' then null::float::int
-        when 'NaT' then null::float::int
-        when 'None' then null::float::int
-        else codevento::float::int end as codevento
-    , case codcontrato
-        when '' then null::float::int
-        when 'nan' then null::float::int
-        when 'NaT' then null::float::int
-        when 'None' then null::float::int
-        else codcontrato::float::int end as codcontrato
-    , case codservico
-        when '' then null::float::int
-        when 'nan' then null::float::int
-        when 'NaT' then null::float::int
-        when 'None' then null::float::int
-        else codservico::float::int end as codservico
+    , {{ normalize_null_values('codevento', 'int') }}
+    , {{ normalize_null_values('codcontrato', 'int') }}
+    , {{ normalize_null_values('codservico', 'int') }}
     , servico
     , tipocobrancaservico
-    , case valorreferencia
-        when '' then null::float
-        when 'nan' then null::float
-        when 'NaT' then null::float
-        when 'None' then null::float
-        else valorreferencia::float end as valorreferencia
-    , case valorinicial
-        when '' then null::float
-        when 'nan' then null::float
-        when 'NaT' then null::float
-        when 'None' then null::float
-        else valorinicial::float end as valorinicial
-    , case valorfinal
-        when '' then null::float
-        when 'nan' then null::float
-        when 'NaT' then null::float
-        when 'None' then null::float
-        else valorfinal::float end as valorfinal
+    , {{ normalize_null_values('valorreferencia', 'float') }}
+    , {{ normalize_null_values('valorinicial', 'float') }}
+    , {{ normalize_null_values('valorfinal') }}
     , dms_timestamp
 from cte_table
 where rnk = 1

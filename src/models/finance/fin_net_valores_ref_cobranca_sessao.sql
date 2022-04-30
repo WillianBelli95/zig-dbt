@@ -22,18 +22,16 @@ with cte_table as (
         {% endif %}
     {% endif %}
 )
-select codevento::bigint as codevento
-    , case codsessao
-        when 'nan' then null
-        when '' then null
-        else codsessao::float::bigint end as codsessao
-    , datareferencia::datetime as datareferencia
+select
+    {{ normalize_null_values('codevento', 'bigint') }}
+    , {{ normalize_null_values('codsessao', 'bigint') }}
+    , {{ normalize_null_values('datareferencia', 'datetime') }}
     , situacaofechamento
-    , datafechamento::datetime as datafechamento
-    , qtdcartoesutilizados::float::bigint as qtdcartoesutilizados
-    , qtdpessoas::float::bigint as qtdpessoas
-    , qtdterminais::float::bigint as qtdterminais
-    , qtdnotasfiscais::float::bigint as qtdnotasfiscais
+    , {{ normalize_null_values('datafechamento', 'datetime') }}
+    , {{ normalize_null_values('qtdcartoesutilizados', 'bigint') }}
+    , {{ normalize_null_values('qtdpessoas', 'bigint') }}
+    , {{ normalize_null_values('qtdterminais', 'bigint') }}
+    , {{ normalize_null_values('qtdnotasfiscais', 'bigint') }}
     , dms_id
     , dms_timestamp
 from cte_table

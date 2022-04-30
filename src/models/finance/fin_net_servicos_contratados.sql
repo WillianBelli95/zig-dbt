@@ -23,18 +23,15 @@ with cte_table as (
     {% endif %}
 )
 select dms_id
-    , case codcontrato when '' then null else codcontrato::bigint end as codcontrato
-    , case codevento when '' then null else codevento::bigint end as codevento
-    , case codservico when '' then null else codservico::bigint end as codservico
+    , {{ normalize_null_values('codcontrato', 'bigint') }}
+    , {{ normalize_null_values('codevento', 'bigint') }}
+    , {{ normalize_null_values('codservico', 'bigint') }}
     , servico
     , condicaopagamento
     , formapagamento
     , cobranca
-    , case prazolimiteantecipado
-        when 'NaT' then null
-        when '' then null
-        else prazolimiteantecipado::date end as prazolimiteantecipado
-    , case qtddiaspostecipado when '' then null else qtddiaspostecipado::float::bigint end as qtddiaspostecipado
+    , {{ normalize_null_values('prazolimiteantecipado', 'date') }}
+    , {{ normalize_null_values('qtddiaspostecipado', 'bigint') }}
     , dms_timestamp
 from cte_table
 where rnk = 1
