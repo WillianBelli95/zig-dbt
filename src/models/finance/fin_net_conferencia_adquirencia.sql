@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
         unique_key="dms_id",
-        enabled=false
+        enabled=true
 	)
 }}
 
@@ -10,18 +10,57 @@ with cte_table as (
     select *
         , row_number() over(partition by "dms_id" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
-
-    {% if is_incremental() %}
+    {% if is_incremental() -%}
     where 1=1
         and partition_0::int = date_part(year, getdate())
 		and partition_1::int = date_part(month, getdate())
-        {% if get_start_run_hour() == 0 %}
+        {% if get_start_run_hour() == 0 -%}
             and partition_2::int in (date_part(day, getdate()), date_part(day, getdate() - interval '1 days') )
-        {% else %}
+        {% else -%}
             and partition_2::int = date_part(day, getdate())
-        {% endif %}
-    {% endif %}
+        {% endif -%}
+    {% endif -%}
 )
-select *
+select
+		dms_id
+	, {{ normalize_null_values('datareferencia', 'datetime') }}
+	, {{ normalize_null_values('codigooperacao', 'int') }}
+	, tipo
+	, {{ normalize_null_values('datahorarealizacao', 'datetime') }}
+	, {{ normalize_null_values('datahoracadastro', 'datetime') }}
+	, operacao
+	, {{ normalize_null_values('codigoevento', 'int') }}
+	, evento
+	, {{ normalize_null_values('codsessao', 'int') }}
+	, codigoponto
+	, nomeponto
+	, tipoponto
+	, operador
+	, terminal
+	, terminallogico
+	, terminalfisico
+	, cartao
+	, situacao
+	, documento
+	, nome
+	, {{ normalize_null_values('nascimento', 'date') }}
+	, email
+	, telefone
+	, uf
+	, cidade
+	, {{ normalize_null_values('datahoraadquirente', 'datetime') }}
+	, formapagamento
+	, {{ normalize_null_values('valor', 'float') }}
+	, adquirente
+	, nsu
+	, codigoautorizacao
+	, transacaoadquirente
+	, paymentid
+	, bandeiracartao
+	, ultimosdigitoscartao
+	, cnpjadquirenteec
+	, codigoativacaoecpagseguro
+	, adquirentezignet
+	, dms_timestamp
 from cte_table
 where rnk = 1

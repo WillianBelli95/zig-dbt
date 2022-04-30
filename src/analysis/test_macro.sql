@@ -1,0 +1,1 @@
+select 1, {{ normalize_null_values('None', 'int') }}
