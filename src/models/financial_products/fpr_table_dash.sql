@@ -28,16 +28,17 @@ select
         else ''
     end as zig_net,
     sum(ca.valor)::float8 as value
-    from finance.fin_net_conferencia_adquirencia ca
-    inner join finance.fin_net_contratos cn on cn.codevento = ca.codigoevento
-    where to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date  > date_trunc('month', current_date - interval '1 months')
+from {{ref('fin_net_conferencia_adquirencia')}} ca
+inner join {{ref('fin_net_contratos')}} cn on cn.codevento = ca.codigoevento
+where to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date  >= date_trunc('month', current_date - interval '1 months')
     and to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date < current_date
     and ca.valor is not null
     and cn.tipoadquirencia not in ('Sem adquirencia','Adquirencia separada','Adquirência do Cliente')
+    and cn.paisevento = 'Brasil'
     and ca.valor > 0
     group by 1,2,3,4,5,6,7,8,9,10
-    union all
-    select
+union all
+select
     case 
         when a.acquirer = 'pagseguro' then (a.nsu)::text
         when a.acquirer in ('auttar','stone')  then (a.approval_code || a.authorizer_nsu)::text
@@ -77,9 +78,10 @@ inner join {{ref('rfd_users')}} u on u.id = a.userid
 inner join {{ref('rfd_organizations')}} ro on p.organizationid = ro.id
 inner join {{ref('rfd_card_machine_transactions')}} cmt on a.id = cmt.acquirer_internalid
 inner join {{ref('rfd_devices')}} d on d.id = cmt.deviceid
-where to_char(a.date - interval '3 hours','YYYY-MM-DD')::date  > (current_date - extract(day from current_date)) - extract(day from (current_date - extract(day from current_date)))
+where to_char(a.date - interval '3 hours','YYYY-MM-DD')::date  >= date_trunc('month',current_date - interval '1 months')
     and to_char(a.date - interval '3 hours','YYYY-MM-DD')::date < current_date
     and a.amount is not null
     and a.amount > 0
     and a.brand <> 'BRAND'
 group by 1,2,3,4,5,6,7,8,9,10
+order by 2
