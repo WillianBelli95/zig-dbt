@@ -31,6 +31,6 @@ select
     , {{ normalize_null_values('qtdterminais', 'bigint') }}
     , {{ normalize_null_values('qtdnotasfiscais', 'bigint') }}
     , dms_id
-    , {{ normalize_null_values('dms_timestamp', 'datetime') }}
+    , dms_timestamp
 from cte_table
 where rnk = 1

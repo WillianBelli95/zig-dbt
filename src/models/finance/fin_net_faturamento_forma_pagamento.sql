@@ -22,7 +22,8 @@ with cte_table as (
         {% endif %}
     {% endif %}
 )
-select {{ normalize_null_values('CodEvento', 'int') }}
+select dms_id
+    , {{ normalize_null_values('CodEvento', 'int') }}
     , {{ normalize_null_values('CodSessao', 'int') }}
     , {{ normalize_null_values('CodContrato', 'int')}}
     , {{ normalize_null_values('DataReferencia', 'date') }}
