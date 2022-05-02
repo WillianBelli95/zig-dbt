@@ -70,6 +70,8 @@ select dms_id
     , {{ normalize_null_values('documentoconta', '') }}
     , {{ normalize_null_values('razaosocialconta', '') }}
     , {{ normalize_null_values('chavepix', '') }}
+    , repasseautomatico
+    , modulocontrato
     , dms_timestamp
 from cte_table
 where rnk = 1

@@ -32,6 +32,7 @@ select dms_id
     , cobranca
     , {{ normalize_null_values('prazolimiteantecipado', 'date') }}
     , {{ normalize_null_values('qtddiaspostecipado', 'bigint') }}
+    , condicaoparcelamento
     , dms_timestamp
 from cte_table
 where rnk = 1
