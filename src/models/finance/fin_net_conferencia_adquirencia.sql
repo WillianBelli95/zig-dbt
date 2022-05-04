@@ -22,7 +22,7 @@ with cte_table as (
     {% endif -%}
 )
 select
-		dms_id
+	dms_id
 	, {{ normalize_null_values('datareferencia', 'datetime') }}
 	, {{ normalize_null_values('codigooperacao', 'int') }}
 	, tipo

@@ -1,0 +1,79 @@
+﻿CodServico,Servico,ModuloProposta
+1,Percentual de Remuneração Sem Adquirência,ANTIGO
+2,Locação POS,ANTIGO
+3,Locação POS com Adquirência,ANTIGO
+4,Locação POS MENSAL,ANTIGO
+5,Locação POS com Adquirência MENSAL,ANTIGO
+6,Saldo Residual,ANTIGO
+7,Ingresso,ANTIGO
+8,Setup de equipamentos,ANTIGO
+9,Cartão Mifare Default,ANTIGO
+10,Pulseira Mifare,ANTIGO
+11,Equipe técnica,ANTIGO
+12,Bobinas Excedentes Personalizadas,ANTIGO
+13,Recarga Antecipada,ANTIGO
+14,Adquirencia,ANTIGO
+15,Ativação,ANTIGO
+16,Cartão Mifare Personalizado,ANTIGO
+17,Pulseira Mifare Borracha,ANTIGO
+18,Alimentação Equipe,ANTIGO
+19,Despesas Extras,ANTIGO
+20,Plataforma Reembolso,ANTIGO
+21,Licença de Software,ANTIGO
+22,Controle de Acesso,ANTIGO
+23,Impressão na Cozinha,ANTIGO
+24,Enriquecimento de Dados,ANTIGO
+25,Emissão de Nota Fiscal,ANTIGO
+26,BI Avançado,ANTIGO
+27,Fulfillment,ANTIGO
+28,Pirulito Movel,ANTIGO
+29,Power Bank,ANTIGO
+30,Hospedagem,ANTIGO
+31,Passagem,ANTIGO
+32,Alimentação de Setup,ANTIGO
+33,Logística de Equipamento,ANTIGO
+34,Diária de Setup,ANTIGO
+35,Diária de Viagem ,ANTIGO
+36,Percentual de Remuneração Sem Adquirência,ANTIGO
+37,Locação de terminal de impressão,ANTIGO
+38,Locação de terminal de queima (QR Code),ANTIGO
+39,Antecipação de recebíveis,ANTIGO
+40,Licença de uso de software NadaPay,ANTIGO
+41,Taxa de Administração,ANTIGO
+42,Percentual de remuneração com adquirência,ANTIGO
+43,Reserva,ANTIGO
+44,Delivery,ANTIGO
+45,PIX Online,ANTIGO
+46,PIX Equipamento,ANTIGO
+47,Taxa Única,NOVO
+48,Taxa Segmentada,NOVO
+49,Licença Software,NOVO
+50,Taxa Sistema,NOVO
+51,Tags Ativadas,NOVO
+52,Mínimo Garantido,NOVO
+53,Cap,NOVO
+54,Antecipação,NOVO
+55,Spread,NOVO
+56,Aluguel Máquina,NOVO
+57,App,NOVO
+58,QR Autoatendimento,NOVO
+59,Totem,NOVO
+60,Recarga Antecipada,NOVO
+61,Resíduo,NOVO
+62,Reembolso,NOVO
+63,Comodato Tag,NOVO
+64,Venda Tag,NOVO
+65,Setup,NOVO
+66,Operadores,NOVO
+67,Wifi,NOVO
+68,Despesas,NOVO
+69,BI,NOVO
+70,Enriquecimento de Base,NOVO
+71,Envio de SMS,NOVO
+72,Outros Equipamentos,NOVO
+73,Ingresso,NOVO
+74,Reserva de Mesa,NOVO
+75,Nota Fiscal Emitida,NOVO
+76,Bobinas,NOVO
+77,Delivery,NOVO
+78,Retenção Fornecedores,NOVO
