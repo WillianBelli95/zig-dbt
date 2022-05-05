@@ -30,8 +30,8 @@ select original_table.polo
     , original_table.estado
     , original_table.pre_pos
     , original_table.contrato_status
-    , {{ normalize_null_values('data_de_assinatura', 'date') }}
-    , {{ normalize_null_values('vigencia_meses', 'int') }}
+    , {{ normalize_null_values('data_de_assinatura', 'date') }} as data_de_assinatura
+    , {{ normalize_null_values('vigencia_meses', 'int') }} as vigencia_meses
     , original_table.aditivo
     , original_table.obs
     , original_table.py_timestamp

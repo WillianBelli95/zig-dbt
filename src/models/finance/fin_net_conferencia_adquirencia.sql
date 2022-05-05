@@ -23,15 +23,15 @@ with cte_table as (
 )
 select
 	dms_id
-	, {{ normalize_null_values('datareferencia', 'datetime') }}
-	, {{ normalize_null_values('codigooperacao', 'int') }}
+	, {{ normalize_null_values('datareferencia', 'datetime') }} as datareferencia
+	, {{ normalize_null_values('codigooperacao', 'int') }} as codigooperacao
 	, tipo
-	, {{ normalize_null_values('datahorarealizacao', 'datetime') }}
-	, {{ normalize_null_values('datahoracadastro', 'datetime') }}
+	, {{ normalize_null_values('datahorarealizacao', 'datetime') }} as datahorarealizacao
+	, {{ normalize_null_values('datahoracadastro', 'datetime') }} as datahoracadastro
 	, operacao
-	, {{ normalize_null_values('codigoevento', 'int') }}
+	, {{ normalize_null_values('codigoevento', 'int') }} as codigoevento
 	, evento
-	, {{ normalize_null_values('codsessao', 'int') }}
+	, {{ normalize_null_values('codsessao', 'int') }} as codsessao
 	, codigoponto
 	, nomeponto
 	, tipoponto
@@ -43,14 +43,14 @@ select
 	, situacao
 	, documento
 	, nome
-	, {{ normalize_null_values('nascimento', 'date') }}
+	, {{ normalize_null_values('nascimento', 'date') }} as nascimento
 	, email
 	, telefone
 	, uf
 	, cidade
-	, {{ normalize_null_values('datahoraadquirente', 'datetime') }}
+	, {{ normalize_null_values('datahoraadquirente', 'datetime') }} as datahoraadquirente
 	, formapagamento
-	, {{ normalize_null_values('valor', 'float') }}
+	, {{ normalize_null_values('valor', 'float') }} as valor
 	, adquirente
 	, nsu
 	, codigoautorizacao

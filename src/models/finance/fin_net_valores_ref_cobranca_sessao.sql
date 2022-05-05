@@ -23,15 +23,15 @@ with cte_table as (
     {% endif %}
 )
 select
-    {{ normalize_null_values('codevento', 'bigint') }}
-    , {{ normalize_null_values('codsessao', 'bigint') }}
-    , {{ normalize_null_values('datareferencia', 'datetime') }}
+    {{ normalize_null_values('codevento', 'bigint') }} as codevento
+    , {{ normalize_null_values('codsessao', 'bigint') }} as codsessao
+    , {{ normalize_null_values('datareferencia', 'datetime') }} as datareferencia
     , situacaofechamento
-    , {{ normalize_null_values('datafechamento', 'datetime') }}
-    , {{ normalize_null_values('qtdcartoesutilizados', 'bigint') }}
-    , {{ normalize_null_values('qtdpessoas', 'bigint') }}
-    , {{ normalize_null_values('qtdterminais', 'bigint') }}
-    , {{ normalize_null_values('qtdnotasfiscais', 'bigint') }}
+    , {{ normalize_null_values('datafechamento', 'datetime') }} as datafechamento
+    , {{ normalize_null_values('qtdcartoesutilizados', 'bigint') }} as qtdcartoesutilizados
+    , {{ normalize_null_values('qtdpessoas', 'bigint') }} as qtdpessoas
+    , {{ normalize_null_values('qtdterminais', 'bigint') }} as qtdterminais
+    , {{ normalize_null_values('qtdnotasfiscais', 'bigint') }} as qtdnotasfiscais
     , dms_id
     , dms_timestamp
 from cte_table

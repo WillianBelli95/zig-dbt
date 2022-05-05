@@ -23,27 +23,27 @@ with cte_table as (
     {% endif %}
 )
 select dms_id
-    , {{ normalize_null_values('codcliente', 'int') }}
+    , {{ normalize_null_values('codcliente', 'int') }} as codcliente
     , cliente
     , documentocliente
     , representantelegal
     , emailrepresentantelegal
     , telefonerepresentantelegal
-    , representantecomercial
-    , emailrepresentantecomercial
-    , telefonerepresentantecomercial
-    , representantefinanceiro
-    , emailrepresentantefinanceiro
-    , telefonerepresentantefinanceiro
-    , representanteoperacional
-    , emailrepresentanteoperacional
-    , telefonerepresentanteoperacional
-    , {{ normalize_null_values('codcontrato', 'bigint') }}
-    , {{ normalize_null_values('codsituacaocontrato', 'bigint')}}
+    , {{ normalize_null_values('representantecomercial', '') }} as representantecomercial
+    , {{ normalize_null_values('emailrepresentantecomercial', '') }} as emailrepresentantecomercial
+    , {{ normalize_null_values('telefonerepresentantecomercial', '') }} as telefonerepresentantecomercial
+    , {{ normalize_null_values('representantefinanceiro', '') }} as representantefinanceiro
+    , {{ normalize_null_values('emailrepresentantefinanceiro', '') }} as emailrepresentantefinanceiro
+    , {{ normalize_null_values('telefonerepresentantefinanceiro', '') }} as telefonerepresentantefinanceiro
+    , {{ normalize_null_values('representanteoperacional', '') }} as representanteoperacional
+    , {{ normalize_null_values('emailrepresentanteoperacional', '') }} as emailrepresentanteoperacional
+    , {{ normalize_null_values('telefonerepresentanteoperacional', '') }} as telefonerepresentanteoperacional
+    , {{ normalize_null_values('codcontrato', 'bigint') }} as codcontrato
+    , {{ normalize_null_values('codsituacaocontrato', 'bigint')}} as codsituacaocontrato
     , situacaocontrato
-    , {{ normalize_null_values('iniciocontrato', 'date') }}
-    , {{ normalize_null_values('terminocontrato', 'date') }}
-    , {{ normalize_null_values('codevento', 'bigint') }}
+    , {{ normalize_null_values('iniciocontrato', 'date') }} as iniciocontrato
+    , {{ normalize_null_values('terminocontrato', 'date') }} as terminocontrato
+    , {{ normalize_null_values('codevento', 'bigint') }} as codevento
     , evento
     , tipoevento
     , ufevento
@@ -58,18 +58,18 @@ select dms_id
     , reembolsopaypal
     , reembolsoformulario
     , finder
-    , {{ normalize_null_values('observacoes', '') }}
-    , {{ normalize_null_values('informacoesoperacionais', '') }}
-    , {{ normalize_null_values('informacoesfinanceiro', '') }}
-    , {{ normalize_null_values('banco', '') }}
-    , {{ normalize_null_values('codbanco', '') }}
-    , {{ normalize_null_values('tipoconta', '') }}
-    , {{ normalize_null_values('agencia', '') }}
-    , {{ normalize_null_values('conta', '') }}
-    , {{ normalize_null_values('digito', '') }}
-    , {{ normalize_null_values('documentoconta', '') }}
-    , {{ normalize_null_values('razaosocialconta', '') }}
-    , {{ normalize_null_values('chavepix', '') }}
+    , {{ normalize_null_values('observacoes', '') }} as observacoes
+    , {{ normalize_null_values('informacoesoperacionais', '') }} as informacoesoperacionais
+    , {{ normalize_null_values('informacoesfinanceiro', '') }} as informacoesfinanceiro
+    , {{ normalize_null_values('banco', '') }} as banco
+    , {{ normalize_null_values('codbanco', 'int') }} as codbanco
+    , {{ normalize_null_values('tipoconta', '') }} as tipoconta
+    , {{ normalize_null_values('agencia', '') }} as agencia
+    , {{ normalize_null_values('conta', '') }} as conta
+    , {{ normalize_null_values('digito', '') }} as digito
+    , trim(replace(replace(replace({{ normalize_null_values('documentoconta', '') }}, '.', ''), '-', ''), '/', '')) as documentoconta
+    , {{ normalize_null_values('razaosocialconta', '') }} as razaosocialconta
+    , {{ normalize_null_values('chavepix', '') }} as chavepix
     , repasseautomatico
     , modulocontrato
     , dms_timestamp

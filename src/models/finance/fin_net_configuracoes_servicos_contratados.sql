@@ -23,14 +23,14 @@ with cte_table as (
     {% endif %}
 )
 select dms_id
-    , {{ normalize_null_values('codevento', 'int') }}
-    , {{ normalize_null_values('codcontrato', 'int') }}
-    , {{ normalize_null_values('codservico', 'int') }}
+    , {{ normalize_null_values('codevento', 'int') }} as codevento
+    , {{ normalize_null_values('codcontrato', 'int') }} as codcontrato
+    , {{ normalize_null_values('codservico', 'int') }} as codservico
     , servico
     , tipocobrancaservico
-    , {{ normalize_null_values('valorreferencia', 'float') }}
-    , {{ normalize_null_values('valorinicial', 'float') }}
-    , {{ normalize_null_values('valorfinal') }}
+    , {{ normalize_null_values('valorreferencia', 'float') }} as valorreferencia
+    , {{ normalize_null_values('valorinicial', 'float') }} as valorinicial
+    , {{ normalize_null_values('valorfinal') }} as valorfinal
     , dms_timestamp
 from cte_table
 where rnk = 1

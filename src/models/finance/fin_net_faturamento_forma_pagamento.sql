@@ -23,14 +23,14 @@ with cte_table as (
     {% endif %}
 )
 select dms_id
-    , {{ normalize_null_values('CodEvento', 'int') }}
-    , {{ normalize_null_values('CodSessao', 'int') }}
-    , {{ normalize_null_values('CodContrato', 'int')}}
-    , {{ normalize_null_values('DataReferencia', 'date') }}
-    , {{ normalize_null_values('CodFormaPagamento', 'int') }}
+    , {{ normalize_null_values('CodEvento', 'int') }} as CodEvento
+    , {{ normalize_null_values('CodSessao', 'int') }} as CodSessao
+    , {{ normalize_null_values('CodContrato', 'int')}} as CodContrato
+    , {{ normalize_null_values('DataReferencia', 'date') }} as DataReferencia
+    , {{ normalize_null_values('CodFormaPagamento', 'int') }} as CodFormaPagamento
     , FormaPagamento
     , Adquirente
-    , {{ normalize_null_values('Valor', 'float') }}
+    , {{ normalize_null_values('Valor', 'float') }} as Valor
     , Origem
     , TipoEquipamento
 from cte_table

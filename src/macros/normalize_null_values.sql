@@ -19,5 +19,5 @@
     {% else -%}
         else {{ column_name }}
     {% endif -%}
-    end as {{ column_name }}
+    end
 {% endmacro -%}
