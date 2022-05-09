@@ -24,7 +24,7 @@ with cte_table as (
     {% if is_incremental() -%}
         and partition_0 = date_part('year', current_date)::text
         and partition_1 = date_part('month', current_date)::text
-        and (partition_2 = date_part('day', current_date)::text or partition_2 = date_part('day', current_date - interval '1 days'))::text
+        and (partition_2 = date_part('day', current_date)::text or partition_2 = date_part('day', current_date - interval '1 days')::text)
     {% endif -%}
 )
 select dms_id
