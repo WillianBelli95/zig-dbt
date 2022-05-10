@@ -10,9 +10,9 @@ with cte_file as (
     select max(py_timestamp) as py_timestamp
     from {{source('spectrum','lnd_net_pessoa')}}
     where 1=1
-        and partition_0::int = date_part(year, getdate())
-		and partition_1::int = date_part(month, getdate())
-        and partition_2::int = date_part(day, getdate())
+        and partition_0::int = date_part(year, current_date)
+		and partition_1::int = date_part(month, current_date)
+        and partition_2::int = date_part(day, current_date)
 )
 , cte_table as (
     select pessoa_id::float::int as pessoa_id
@@ -155,9 +155,9 @@ with cte_file as (
         , row_number() over(partition by pessoa_id order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_pessoa')}}
     where 1=1
-        and partition_0::int = date_part(year, getdate())
-		and partition_1::int = date_part(month, getdate())
-        and partition_2::int = date_part(day, getdate())
+        and partition_0::int = date_part(year, current_date)
+		and partition_1::int = date_part(month, current_date)
+        and partition_2::int = date_part(day, current_date)
         and py_timestamp = (select py_timestamp from cte_file)
 )
 select *

@@ -9,7 +9,7 @@
 {% set table_id = "md5((getdate()::date)::text + fcv.placeid::text)" %}
 
 select {{ table_id }} as id
-	, getdate()::date as "database"
+	, current_date::date as "database"
 	, fcv.placeid
 	, sum(value - withdrew)::float/100 +
           coalesce((select sum(value)::float/100

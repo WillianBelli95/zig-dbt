@@ -10,12 +10,12 @@ with cte_table as (
     from {{source('spectrum','lnd_xls_movimentacao_estoque')}}
     where 1=1
     {% if is_incremental() %}
-        and partition_0::int = date_part(year, getdate())
-		and partition_1::int = date_part(month, getdate())
+        and partition_0::int = date_part(year, current_date)
+		and partition_1::int = date_part(month, current_date)
         {% if get_start_run_hour() == 0 %}
-            and partition_2::int in ( date_part(day, getdate() + interval '1 days'), date_part(day, getdate()) )
+            and partition_2::int in ( date_part(day, current_date + interval '1 days'), date_part(day, current_date) )
         {% else %}
-            and partition_2::int in ( date_part(day, getdate() + interval '1 days'), date_part(day, getdate()), date_part(day, getdate() - interval '1 days') )
+            and partition_2::int in ( date_part(day, current_date + interval '1 days'), date_part(day, current_date), date_part(day, current_date - interval '1 days') )
         {% endif %}
     {% endif %}
     group by origem
