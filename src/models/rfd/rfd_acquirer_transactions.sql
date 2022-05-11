@@ -6,6 +6,23 @@
 	)
 }}
 
+{%- set column_list = [
+    'nsu',
+    'brand',
+    'type',
+    'method',
+    'amount',
+    'orderId',
+    'nsuLocal',
+    'refunded',
+    'cardLastDigits',
+    'authorizationCode',
+    'approvalCode',
+    'authorizerNsu',
+    'serialNumber',
+    'resultDetails'
+] -%}
+
 with cte_table as (
 select id
     , acquirer
@@ -14,54 +31,9 @@ select id
     , eventid
     , userid
     , case hassucceded when 'true' then true else false end as hassucceded
-    , case json_extract_path_text(acquirertransaction, 'nsu')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'nsu')
-    end as nsu
-    , case json_extract_path_text(acquirertransaction, 'brand')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'brand')
-    end as brand
-    , case json_extract_path_text(acquirertransaction, 'type')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'type')
-    end as "type"
-    , case json_extract_path_text(acquirertransaction, 'method')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'method')
-    end as "method"
-    , case json_extract_path_text(acquirertransaction, 'amount')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'amount')::float / 100::float
-    end as amount
-    , case json_extract_path_text(acquirertransaction, 'orderId')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'orderId')
-    end as orderid
-    , case json_extract_path_text(acquirertransaction, 'nsuLocal')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'nsuLocal')
-    end as nsu_local
-    , case json_extract_path_text(acquirertransaction, 'refunded')
-        when 'true' then true
-        else false
-    end as refunded
-    , case json_extract_path_text(acquirertransaction, 'cardLastDigits')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'cardLastDigits')
-    end as card_last_digits
-    , case json_extract_path_text(acquirertransaction, 'authorizationCode')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'authorizationCode')
-    end as authorization_code
-    , case json_extract_path_text(acquirertransaction, 'approvalCode')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'approvalCode')
-    end as approval_code
-    , case json_extract_path_text(acquirertransaction, 'authorizerNsu')
-        when '' then null
-        else json_extract_path_text(acquirertransaction, 'authorizerNsu')
-    end as authorizer_nsu
+    {% for col in column_list -%}
+    , json_extract_path_text(acquirertransaction, '{{ col }}', true) as {{ col }}
+    {% endfor -%}
     , dms_timestamp
     , coalesce(op, 'I') as op
     , row_number() over(partition by id order by dms_timestamp desc) as rnk
