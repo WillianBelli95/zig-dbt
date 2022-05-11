@@ -6,6 +6,7 @@
         when '' then null
         when 'N/A' then null
         when 'null' then null
+        when ' ' then null
     {% if dtype == 'int' -%}
         else {{ column_name }}::float::int
     {% elif dtype == 'bigint' -%}
