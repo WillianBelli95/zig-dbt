@@ -41,8 +41,8 @@ union all
 select
     case 
         when a.acquirer = 'pagseguro' then (a.nsu)::text
-        when a.acquirer in ('auttar','stone')  then (a.approval_code || a.authorizer_nsu)::text
-        else a.authorization_code || a.nsu
+        when a.acquirer in ('auttar','stone')  then (a.approvalCode || a.authorizerNsu)::text
+        else a.authorizationCode || a.nsu
     end as unique_id,
     to_char(a.date - interval '3 hours','YYYY-MM-DD')::date as data,
     u.name as user_name,
