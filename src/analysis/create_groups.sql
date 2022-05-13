@@ -32,6 +32,7 @@ add user johnathan_oliveira
 
 alter group finance
 add user igor_paim
+
 alter group finance
 drop user igor_paim
 
@@ -41,6 +42,8 @@ add user jonathan_oliveira
 alter group finance
 add user henrique_lemos
 
+alter group finance
+add user lucas_moraes
 
 create group developers
 
