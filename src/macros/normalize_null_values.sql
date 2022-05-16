@@ -21,4 +21,4 @@
         else {{ column_name }}
     {% endif -%}
     end
-{% endmacro -%}
+{%- endmacro -%}

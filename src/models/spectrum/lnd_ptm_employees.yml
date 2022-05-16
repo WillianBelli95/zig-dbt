@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_ptm_employees
+        description: >
+          TODO: Gerar descrição.
+          

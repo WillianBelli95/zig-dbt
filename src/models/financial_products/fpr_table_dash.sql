@@ -70,7 +70,7 @@ select
         when a.amount::float > 0 then 'ZigPay'
         else ''
     end as zig_net,
-    sum(a.amount)::float8 as value
+    sum(a.amount)::float8 / 100 as value
 from {{ref('rfd_acquirer_transactions')}} a
 inner join {{ref('rfd_events')}} e on a.eventid = e.id
 inner join {{ref('rfd_places')}} p on a.placeid = p.id
