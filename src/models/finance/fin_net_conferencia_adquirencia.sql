@@ -1,17 +1,21 @@
 {{
 	config(
 		materialized="incremental",
-        unique_key="dms_id",
+        unique_key="dbt_id",
         enabled=true
 	)
 }}
 
+{% set dbt_id = 'md5(id::float::int::text || tabela)' %}
+
 with cte_table as (
     select *
-        , row_number() over(partition by "dms_id" order by "dms_timestamp" desc) as rnk
+		, {{ dbt_id }} as dbt_id
+        , row_number() over(partition by "dbt_id" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
+	where 1=1
+		and id <> 'nan'
     {% if is_incremental() -%}
-    where 1=1
         and partition_0::int = date_part(year, current_date)
 		and partition_1::int = date_part(month, current_date)
         {% if get_start_run_hour() == 0 -%}
@@ -22,7 +26,7 @@ with cte_table as (
     {% endif -%}
 )
 select
-	dms_id
+	dbt_id
 	, {{ normalize_null_values('datareferencia', 'datetime') }} as datareferencia
 	, {{ normalize_null_values('codigooperacao', 'int') }} as codigooperacao
 	, tipo

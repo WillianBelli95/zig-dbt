@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_con_colaborador_full_info
+        description: >
+          TODO: Gerar descrição.
+          
