@@ -19,7 +19,6 @@ with cte_table as (
             and partition_2::int = date_part(day, current_date)
         {% endif %}
     {% endif %}
-
 )
 select movimento_api_codigo
     , tipo_registro::int as tipo_registro

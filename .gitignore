@@ -6,3 +6,4 @@ src/profile_local/
 src/logs/
 src/profile_dev/
 src/target/
+.vscode
