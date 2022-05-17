@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: spectrum
     tables:
-      - name: lnd_xls_carga_inicial_jackson
+      - name: lnd_xls_estoque_carga_inicial
         description: >
           TODO: Gerar descrição.
           
