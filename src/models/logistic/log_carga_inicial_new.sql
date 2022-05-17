@@ -6,7 +6,7 @@
 
 with cte_table as (
     select max(py_timestamp) as py_timestamp
-    from {{source('spectrum','lnd_xls_carga_inicial_jackson')}}
+    from {{source('spectrum','lnd_xls_estoque_carga_inicial')}}
     where 1=1
     {% if is_incremental() %}
         and partition_0::int = date_part(year, current_date)
@@ -19,5 +19,5 @@ with cte_table as (
     {% endif %}
 )
 select original_table.*
-from {{source('spectrum','lnd_xls_carga_inicial_jackson')}} as original_table
+from {{source('spectrum','lnd_xls_estoque_carga_inicial')}} as original_table
 where original_table.py_timestamp = (select py_timestamp from cte_table)

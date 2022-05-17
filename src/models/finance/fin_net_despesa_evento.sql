@@ -18,7 +18,7 @@ with cte_table as (
         {% if get_start_run_hour() == 0 %}
             and partition_2::int in (date_part(day, current_date), date_part(day, current_date - interval '1 days') )
         {% else %}
-            and partition_2::int = date_part(day, current_date)
+            and partition_2::int in (date_part(day, current_date), date_part(day, current_date + interval '1 days') )
         {% endif %}
     {% endif %}
 )
