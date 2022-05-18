@@ -21,8 +21,12 @@ with cte_table as (
     group by file_name
 )
 select original_table.codigo
+    , original_table.origem_id
     , original_table.origem
+    , original_table.destino_id
     , original_table.destino
+    , {{ normalize_null_values('polo', '') }} as polo
+    , {{ normalize_null_values('tipo_local', '') }} as tipo_local
     , {{ normalize_null_values('qtd', 'int') }} as qtd
     , original_table.date_register
     , original_table.file_name

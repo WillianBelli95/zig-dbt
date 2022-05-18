@@ -18,6 +18,15 @@ with cte_table as (
         {% endif %}
     {% endif %}
 )
-select original_table.*
+select modelo
+    , numero_serie
+    , localizacao
+    , polo
+    , tipo_de_local
+    , origem
+    , tipo_item
+    , {{ normalize_null_values('quantidade', 'int') }} as quantidade
+    , "file_name"
+    , py_timestamp
 from {{source('spectrum','lnd_xls_estoque_carga_inicial')}} as original_table
 where original_table.py_timestamp = (select py_timestamp from cte_table)

@@ -48,7 +48,7 @@ select movimento_api_codigo
     , {{ normalize_null_values('taxa_antecipacao', 'float') }} as taxa_antecipacao
     , {{ normalize_null_values('valor_liquido_antecipacao', 'float') }} as valor_liquido_antecipacao
     , status_pagamento::int as status_pagamento
-    , {{ normalize_null_values('identificador_revenda', '') }}
+    , {{ normalize_null_values('identificador_revenda', '') }} as identificador_revenda
     , {{ normalize_null_values('meio_pagamento', 'int') }} as meio_pagamento
     , instituicao_financeira
     , canal_entrada

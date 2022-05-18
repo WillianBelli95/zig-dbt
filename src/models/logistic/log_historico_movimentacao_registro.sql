@@ -7,8 +7,8 @@ with cte_table as (
         , upper(log_xls_movimentacao_registro.origem) as origem
         , upper(log_xls_movimentacao_registro.destino) as destino
         , coalesce(log_xls_movimentacao_registro.qtd, 1) as qtd
-        , null as polo
-        , null as tipo_local
+        , polo
+        , tipo_local
         , log_xls_movimentacao_registro.date_register as data_registro
     from {{ref('log_xls_movimentacao_registro')}} as log_xls_movimentacao_registro
     left join {{ref('log_classificacao_equipamento')}} as log_classificacao_equipamento on log_xls_movimentacao_registro.codigo = log_classificacao_equipamento.codigo
@@ -20,7 +20,7 @@ with cte_table as (
         , coalesce(log_classificacao_equipamento.adquirencia, 'Sem Info') as adquirencia
         , upper('Carga Inicial') as origem
         , upper(log_xls_carga_inicial_registro.localizacao) as destino
-        , 1 as qtd
+        , quantidade as qtd
         , log_xls_carga_inicial_registro.polo as polo
         , log_xls_carga_inicial_registro.tipo_de_local as tipo_local
         , log_xls_carga_inicial_registro.py_timestamp as data_registro

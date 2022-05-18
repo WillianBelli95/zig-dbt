@@ -40,3 +40,5 @@ create user thiago_goes with password 'Zigpay123';
 create user metabase createuser password '4GHEYjnp<W.8j<pj';
 
 create user lucas_moraes with password 'Zigpay123';
+
+create user patricia_abrantes with password 'Zigpay123';
