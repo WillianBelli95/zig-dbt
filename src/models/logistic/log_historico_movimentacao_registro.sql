@@ -10,6 +10,7 @@ with cte_table as (
         , polo
         , tipo_local
         , log_xls_movimentacao_registro.date_register as data_registro
+        , log_xls_movimentacao_registro.file_name || '.xlsx' as file_name
     from {{ref('log_xls_movimentacao_registro')}} as log_xls_movimentacao_registro
     left join {{ref('log_classificacao_equipamento')}} as log_classificacao_equipamento on log_xls_movimentacao_registro.codigo = log_classificacao_equipamento.codigo
     union all 
@@ -20,10 +21,11 @@ with cte_table as (
         , coalesce(log_classificacao_equipamento.adquirencia, 'Sem Info') as adquirencia
         , upper('Carga Inicial') as origem
         , upper(log_xls_carga_inicial_registro.localizacao) as destino
-        , quantidade as qtd
+        , coalesce(quantidade, 1) as qtd
         , log_xls_carga_inicial_registro.polo as polo
         , log_xls_carga_inicial_registro.tipo_de_local as tipo_local
-        , log_xls_carga_inicial_registro.py_timestamp as data_registro
+        , '2022-05-13'::date as data_registro
+        , log_xls_carga_inicial_registro.file_name || '.xlsx' as file_name
     from {{ref('log_xls_carga_inicial_registro')}} as log_xls_carga_inicial_registro
     left join {{ref('log_classificacao_equipamento')}} as log_classificacao_equipamento on log_xls_carga_inicial_registro.numero_serie = log_classificacao_equipamento.codigo
 )
