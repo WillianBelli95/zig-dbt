@@ -1,0 +1,62 @@
+with cte_table as (
+    select codigo
+        , modelo
+        , equipamento
+        , categoria
+        , adquirencia
+        , destino
+        , polo
+        , tipo_local
+        , qtd
+        , data_registro
+        , file_name
+    from {{ref('log_historico_movimentacao_registro')}}
+    where categoria in (
+        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL'
+    )
+        and rnk = 1
+    union all
+    select codigo
+        , modelo
+        , equipamento
+        , categoria
+        , adquirencia
+        , destino
+        , polo
+        , tipo_local
+        , qtd
+        , data_registro
+        , file_name
+    from {{ref('log_historico_movimentacao_registro')}}
+    where categoria not in (
+        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL'
+    )
+    union all
+    select codigo
+        , modelo
+        , equipamento
+        , categoria
+        , adquirencia
+        , origem
+        , polo
+        , tipo_local
+        , -qtd
+        , data_registro
+        , file_name
+    from {{ref('log_historico_movimentacao_registro')}}
+    where categoria not in (
+        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL'
+    )
+        and origem <> 'CARGA INICIAL'
+)
+select codigo
+    , modelo
+    , equipamento
+    , categoria
+    , adquirencia
+    , destino as "local"
+    , polo
+    , tipo_local
+    , sum(qtd) as total
+from cte_table
+group by 1,2,3,4,5,6,7,8
