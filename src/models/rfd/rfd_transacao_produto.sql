@@ -26,18 +26,24 @@ with cte_table as (
         , py_timestamp
         , row_number() over(partition by {{ table_id }} order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_transacao_produto')}}
-
-    {% if is_incremental() %}
     where 1=1
-        and partition_0::int = date_part(year, current_date)
-		and partition_1::int = date_part(month, current_date)
+    {% if is_incremental() %}
         {% if get_start_run_hour() == 0 %}
-            and partition_2::int in (date_part(day, current_date), date_part(day, current_date - interval '1 days') )
+        and ((
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            and partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ))
         {% else %}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
         {% endif %}
     {% endif %}
-
 )
 select *
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}

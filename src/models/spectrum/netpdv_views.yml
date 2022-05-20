@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_net_backoffice_chargeback
+      - name: lnd_net_conferencia_adquirencia
+      - name: lnd_net_configuracoes_servicos_contratados
+      - name: lnd_net_contratos
+      - name: lnd_net_despesa_evento
+      - name: lnd_net_eventos_com_faturamento
+      - name: lnd_net_faturamento_forma_pagamento
+      - name: lnd_net_informacoes_reembolso
+      - name: lnd_net_servicos_contratados
+      - name: lnd_net_transacao_adquirente
+      - name: lnd_net_transacao_produto
+      - name: lnd_net_transacao
+      - name: lnd_net_valores_ref_cobranca_sessao
+      - name: lnd_net_valores_ref_cobranca
+      

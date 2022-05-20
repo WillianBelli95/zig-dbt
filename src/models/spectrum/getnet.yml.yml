@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_get_file_type_0
+      - name: lnd_get_file_type_1
+      - name: lnd_get_file_type_2
+      - name: lnd_get_file_type_3
+      - name: lnd_get_file_type_4
+      - name: lnd_get_file_type_5
+      - name: lnd_get_file_type_6
+      - name: lnd_get_file_type_9
+      

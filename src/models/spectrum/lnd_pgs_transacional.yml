@@ -1,9 +1,0 @@
-version: 2
-
-sources:
-  - name: spectrum
-    tables:
-      - name: lnd_pgs_transacional
-        description: >
-          TODO: Gerar descrição.
-          

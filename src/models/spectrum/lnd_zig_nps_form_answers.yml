@@ -1,9 +1,0 @@
-version: 2
-
-sources:
-  - name: spectrum
-    tables:
-      - name: lnd_zig_nps_form_answers
-        description: >
-          TODO: Gerar descrição.
-          

@@ -38,17 +38,23 @@ with cte_table as (
     where operacao_terminal <> ''
         or bandeira_do_cartao <> ''
         or codigo_autorizacao <> ''
-
     {% if is_incremental() %}
-        and partition_0::int = date_part(year, current_date)
-		and partition_1::int = date_part(month, current_date)
         {% if get_start_run_hour() == 0 %}
-            and partition_2::int in (date_part(day, current_date), date_part(day, current_date - interval '1 days') )
+        and ((
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            and partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ))
         {% else %}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
         {% endif %}
     {% endif %}
-
 )
 select *
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}

@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_xls_connexus_acesso
+      - name: lnd_xls_controle_contratos
+      - name: lnd_xls_estoque_carga_inicial
+      - name: lnd_xls_inventario_equipamentos
+      - name: lnd_xls_lineup
+      - name: lnd_xls_movimentacao_estoque_backup
+      - name: lnd_xls_movimentacao_estoque_novo
+      - name: lnd_xls_movimentacao_estoque
+      - name: lnd_xls_movimentacao_registro
+      - name: lnd_xls_movimentacao_terminais
+      - name: lnd_xls_pipe_canceladas_cs
+      - name: lnd_xls_pipe_cs
+      - name: lnd_xls_pipe_eventos_novo
+      - name: lnd_xls_plano_operacional
+      - name: lnd_xls_posicao_terminais
+      

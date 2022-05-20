@@ -22,9 +22,21 @@ with cte_table as (
     from {{source('spectrum', 'lnd_rds_deals')}} deals
     where 1=1
     {% if is_incremental() -%}
-        and partition_0 = date_part('year', current_date)::text
-        and partition_1 = date_part('month', current_date)::text
-        and (partition_2 = date_part('day', current_date)::text or partition_2 = date_part('day', current_date - interval '1 days')::text)
+        {% if get_start_run_hour() == 0 -%}
+        and ((
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            and partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ))
+        {% else -%}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {% endif -%}
     {% endif -%}
 )
 select dms_id

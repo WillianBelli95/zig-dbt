@@ -1,9 +1,0 @@
-version: 2
-
-sources:
-  - name: spectrum
-    tables:
-      - name: lnd_net_pessoa
-        description: >
-          TODO: Gerar descrição.
-          

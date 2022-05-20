@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_ptm_employees
+      - name: lnd_ptm_work_days
+          

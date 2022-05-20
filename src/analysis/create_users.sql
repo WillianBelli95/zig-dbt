@@ -42,3 +42,5 @@ create user metabase createuser password '4GHEYjnp<W.8j<pj';
 create user lucas_moraes with password 'Zigpay123';
 
 create user patricia_abrantes with password 'Zigpay123';
+
+CREATE USER dbt_cloud CREATEUSER PASSWORD 'A123b456c7';

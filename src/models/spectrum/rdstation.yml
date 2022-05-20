@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_rds_deals
+      
+          

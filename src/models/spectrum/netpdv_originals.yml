@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_net_clientedata
+      - name: lnd_net_movimento_ambulante
+      - name: lnd_net_pessoa_sessao
+      - name: lnd_net_pessoa
+      - name: lnd_net_pessoaoptin
+      
+          
