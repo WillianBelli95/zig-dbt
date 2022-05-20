@@ -51,7 +51,6 @@ sources:
       - name: lnd_zig_buyer_pre_payments
       - name: lnd_zig_buyer_ppu_payments
       - name: lnd_zig_buyer_post_payments
-      - name: lnd_zig_buyer_post_payments
       - name: lnd_zig_bars
       - name: lnd_zig_audits
       - name: lnd_zig_admins
