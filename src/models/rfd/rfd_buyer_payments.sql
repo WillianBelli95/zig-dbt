@@ -6,6 +6,8 @@
 	)
 }}
 
+{#- Query Variables -#}
+
 SELECT
     md5(buyer_pre_payments.id || 'pre') as dbt_id
   , buyer_pre_payments.id
@@ -36,9 +38,9 @@ INNER JOIN {{ref('rfd_transactions')}} as transactions
 LEFT JOIN {{ref('rfd_recharges')}} as recharges
   ON recharges.id = buyer_pre_payments.rechargeid
 WHERE 1=1
-{% if is_incremental() %}
+{%- if is_incremental() %}
   and buyer_pre_payments.dms_timestamp >= (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'pre')
-{% endif %}
+{%- endif %}
 
 UNION ALL
 
@@ -64,9 +66,9 @@ INNER JOIN {{ref('rfd_transactions')}} as transactions
   ON buyer_post_payments.transactionid = transactions.id
   AND buyer_post_payments.eventid = transactions.eventid
 WHERE 1=1
-{% if is_incremental() %}
+{%- if is_incremental() %}
   and buyer_post_payments.dms_timestamp >= (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'post')
-{% endif %}
+{%- endif %}
 
 UNION ALL
 
@@ -92,6 +94,6 @@ INNER JOIN {{ref('rfd_transactions')}} as transactions
   ON buyer_ppu_payments.transactionid = transactions.id
   AND buyer_ppu_payments.eventid = transactions.eventid
 WHERE 1=1
-{% if is_incremental() %}
+{%- if is_incremental() %}
   and buyer_ppu_payments.dms_timestamp >= (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'ppu')
-{% endif %}
+{%- endif %}
