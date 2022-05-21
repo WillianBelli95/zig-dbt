@@ -18,6 +18,7 @@
     'orderId',
     'nsuLocal',
     'refunded',
+    'cardBin',
     'cardLastDigits',
     'authorizationCode',
     'approvalCode',
@@ -66,7 +67,7 @@ select id
     , userid
     , case hassucceded when 'true' then true else false end as hassucceded
     {%- for col in column_list %}
-    , json_extract_path_text(acquirertransaction, '{{ col }}', true) as {{ col }}
+    , case json_extract_path_text(acquirertransaction, '{{ col }}', true) when '' then null else trim(json_extract_path_text(acquirertransaction, '{{ col }}', true)) end as {{ col }}
     {%- endfor %}
     , dms_timestamp
     , coalesce(op, 'I') as op

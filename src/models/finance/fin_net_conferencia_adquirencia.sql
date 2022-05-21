@@ -6,7 +6,7 @@
 	)
 }}
 
-{% set dbt_id = 'md5(id::float::int::text || tabela)' %}
+{%- set dbt_id = 'md5(id::float::int::text || tabela)' -%}
 
 with cte_table as (
     select *
@@ -15,8 +15,8 @@ with cte_table as (
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
     where 1=1
 		and id <> 'nan'
-    {% if is_incremental() -%}
-        {% if get_start_run_hour() == 0 -%}
+    {%- if is_incremental() %}
+        {%- if get_start_run_hour() == 0 %}
         and ((
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
@@ -26,12 +26,12 @@ with cte_table as (
             and partition_1::int = date_part(month, current_date - interval '1 days')
             and partition_2::int = date_part(day, current_date - interval '1 days')
         ))
-        {% else -%}
+        {%- else %}
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
-        {% endif -%}
-    {% endif -%}
+        {%- endif %}
+    {%- endif %}
 )
 select
 	dbt_id

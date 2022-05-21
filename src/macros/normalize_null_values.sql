@@ -1,4 +1,4 @@
-{% macro normalize_null_values(column_name, dtype) -%}
+{%- macro normalize_null_values(column_name, dtype) -%}
     case {{ column_name }}
         when 'None' then null
         when 'nan' then null
@@ -7,18 +7,18 @@
         when 'N/A' then null
         when 'null' then null
         when ' ' then null
-    {% if dtype == 'int' -%}
+    {%- if dtype == 'int' %}
         else {{ column_name }}::float::int
-    {% elif dtype == 'bigint' -%}
+    {%- elif dtype == 'bigint' %}
         else {{ column_name }}::float::bigint
-    {% elif dtype == 'float' -%}
+    {%- elif dtype == 'float' %}
         else {{ column_name }}::float
-    {% elif dtype == 'date' -%}
+    {%- elif dtype == 'date' %}
         else {{ column_name }}::datetime::date
-    {% elif dtype == 'datetime' -%}
+    {%- elif dtype == 'datetime' %}
         else {{ column_name }}::datetime
-    {% else -%}
+    {%- else %}
         else {{ column_name }}
-    {% endif -%}
+    {%- endif %}
     end
 {%- endmacro -%}
