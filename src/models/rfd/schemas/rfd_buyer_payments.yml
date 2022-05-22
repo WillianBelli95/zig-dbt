@@ -43,8 +43,6 @@ models:
           | ppu    | creditauthorizationid |
           +--------+-----------------------+
         quote: true
-        tests:
-          - not_null
       - name: transactiontype
         description: Tipo de transação (Normal, Entrance, etc...). TODO Validar se é uma lista pré definida e fixa
         quote: true
