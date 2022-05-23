@@ -79,3 +79,4 @@ on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'financial_products'], 'financial_products') }}"
   - "grant all on schema financial_products_sandbox to group financial_products"
   - "alter default privileges in schema financial_products_sandbox grant select on tables to group financial_products"
+  - "{{ grant_select_on_schemas(['sales', 'rfd', 'dwh'], 'sales') }}"

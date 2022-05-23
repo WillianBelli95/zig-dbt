@@ -73,3 +73,9 @@ create group financial_products
 
 alter group financial_products
 add user igor_paim
+
+
+create group sales
+
+alter group sales
+add user tales_hauache
