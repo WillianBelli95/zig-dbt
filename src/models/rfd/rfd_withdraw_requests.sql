@@ -50,7 +50,6 @@ select id
     , createdby
     , case isdeleted when 'true' then true else false end as isdeleted
     , "type"
-    , "value"
     , requestdate
     , paymentdate
     , "status"
@@ -66,6 +65,12 @@ select id
     , json_extract_path_text(bankaccount, 'account', true) as bank_account
     , json_extract_path_text(bankaccount, 'cpfOrCnpj', true) as bank_document
     , proratafee
+    , withdrawValue
+    , anticipationValue
+    , bankAccountId
+    , attachments
+    , bankPaymentSlipInfo
+    , employeeId
 	, dms_timestamp
 {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
