@@ -55,4 +55,7 @@ sources:
       - name: lnd_zig_audits
       - name: lnd_zig_admins
       - name: lnd_zig_acquirer_transactions
+      - name: lnd_zig_app_post_payments
+      
+
       

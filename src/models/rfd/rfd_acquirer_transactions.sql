@@ -69,6 +69,7 @@ select id
     {%- for col in column_list %}
     , case json_extract_path_text(acquirertransaction, '{{ col }}', true) when '' then null else trim(json_extract_path_text(acquirertransaction, '{{ col }}', true)) end as {{ col }}
     {%- endfor %}
+    , acquirertransaction
     , dms_timestamp
     , coalesce(op, 'I') as op
 from cte_table
