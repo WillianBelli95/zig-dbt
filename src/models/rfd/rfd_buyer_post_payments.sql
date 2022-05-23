@@ -15,11 +15,15 @@ with cte_table as (
             partition by id
             order by
                 dms_timestamp desc
-            {%- if is_column_present(source_schema, source_table, 'op') > 0 -%}
-                , case op when 'D' then 1 when 'U' then 2 when 'I' then 3 end asc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
             {%- else %}
-                , 1
-            {%- endif -%}
+            {%- endif %}
         ) as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
