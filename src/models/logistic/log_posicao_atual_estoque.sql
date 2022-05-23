@@ -12,7 +12,7 @@ with cte_table as (
         , file_name
     from {{ref('log_historico_movimentacao_registro')}}
     where categoria in (
-        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL'
+        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
     )
         and rnk = 1
     union all
@@ -29,7 +29,7 @@ with cte_table as (
         , file_name
     from {{ref('log_historico_movimentacao_registro')}}
     where categoria not in (
-        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL'
+        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
     )
     union all
     select codigo
@@ -45,7 +45,7 @@ with cte_table as (
         , file_name
     from {{ref('log_historico_movimentacao_registro')}}
     where categoria not in (
-        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL'
+        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
     )
         and origem <> 'CARGA INICIAL'
 )
