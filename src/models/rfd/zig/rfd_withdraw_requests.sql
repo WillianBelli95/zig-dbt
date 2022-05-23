@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
 		unique_key="id",
-        post_hook="delete from {{this}} where op = 'D'"
+        post_hook="delete from {{ this }} where op = 'D'"
 	)
 }}
 
@@ -65,7 +65,7 @@ select id
     , json_extract_path_text(bankaccount, 'account', true) as bank_account
     , json_extract_path_text(bankaccount, 'cpfOrCnpj', true) as bank_document
     , proratafee
-    , withdrawValue
+    , withdrawValue as "value"
     , anticipationValue
     , bankAccountId
     , attachments
