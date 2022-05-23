@@ -65,6 +65,10 @@ models:
       enabled: true
       materialized: table
       schema: people
+    it:
+      enabled: true
+      materialized: table
+      schema: it
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic'], 'finance') }}"
