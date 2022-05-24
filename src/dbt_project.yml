@@ -69,17 +69,21 @@ models:
       materialized: table
       schema: people
     it:
-      enabled: true
+      enabled: false
       materialized: table
       schema: it
+    data:
+      enabled: true
+      materialized: table
+      schema: data
 
 on-run-end:
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic'], 'finance') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'data'], 'finance') }}"
   - "grant all on schema finance_sandbox to group finance"
   - "alter default privileges in schema finance_sandbox grant select on tables to group finance"
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'legal', 'spectrum'], 'developers') }}"
-  - "{{ grant_select_on_schemas(['rfd', 'dwh'], 'produtos') }}"
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'financial_products'], 'financial_products') }}"
+  - "{{ grant_select_on_schemas(['rfd', 'dwh', 'data'], 'produtos') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'financial_products', 'data'], 'financial_products') }}"
   - "grant all on schema financial_products_sandbox to group financial_products"
   - "alter default privileges in schema financial_products_sandbox grant select on tables to group financial_products"
-  - "{{ grant_select_on_schemas(['sales', 'rfd', 'dwh'], 'sales') }}"
+  - "{{ grant_select_on_schemas(['sales', 'rfd', 'dwh', 'data'], 'sales') }}"

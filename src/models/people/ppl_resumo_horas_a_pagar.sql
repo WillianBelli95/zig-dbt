@@ -17,8 +17,9 @@ select ppl_con_employee_info.id
         when horas_a_pagar < 0 then '00:00'
         else {{ normalize_int_to_HHMM('horas_a_pagar') }}
     end as horas_a_pagar
-	, round((ppl_int__calc_horas_a_pagar.horas_a_pagar::float / 3600) * (fn.aes_decrypt(ppl_con_employee_info.salary, 'pplConEmployeeInfoSalary123456@#')::float/220) * 1.8, 2) as valor_a_pagar
-    , fn.aes_decrypt(ppl_con_employee_info.salary, 'pplConEmployeeInfoSalary123456@#')::float salary
+	, case
+        when horas_a_pagar < 0 then fn.aes_encrypt('0.0', 'pplConEmployeeInfoSalary123456@#')
+        else fn.aes_encrypt(round((ppl_int__calc_horas_a_pagar.horas_a_pagar::float / 3600) * (fn.aes_decrypt(ppl_con_employee_info.salary, 'pplConEmployeeInfoSalary123456@#')::float/220) * 1.8, 2)::text, 'pplConEmployeeInfoSalary123456@#')
+    end as valor_a_pagar
 from {{ ref('ppl_int__calc_horas_a_pagar') }}
 join {{ ref('ppl_con_employee_info') }} on ppl_int__calc_horas_a_pagar.conveniaid = ppl_con_employee_info.id
-order by date_ref asc
