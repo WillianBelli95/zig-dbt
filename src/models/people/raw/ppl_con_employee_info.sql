@@ -65,9 +65,9 @@ select id
     , json_extract_path_text(department, 'name', true) as department_name
     , json_extract_path_text(job, 'id', true) as job_id
     , json_extract_path_text(job, 'name', true) as job_name
-    , json_extract_path_text(dismissal, 'date', true) as dismissal_date
-    , json_extract_path_text(cost_center, 'id', true) as cost_center_id
-    , json_extract_path_text(cost_center, 'name', true) as cost_center_name
+    , {{ normalize_null_values("json_extract_path_text(dismissal, 'date', true)", 'date') }} as dismissal_date
+    , {{ normalize_null_values("json_extract_path_text(cost_center, 'id', true)", '') }} as cost_center_id
+    , {{ normalize_null_values("json_extract_path_text(cost_center, 'name', true)", '') }} as cost_center_name
 	, py_timestamp
 from cte_table
 where rnk = 1

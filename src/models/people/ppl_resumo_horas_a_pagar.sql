@@ -1,0 +1,24 @@
+{{
+	config(
+		materialized="table"
+	)
+}}
+
+select ppl_con_employee_info.id
+	, ppl_int__calc_horas_a_pagar.date_ref
+	, ppl_con_employee_info.full_name
+	--, ppl_con_employee_info.job_name
+	, ppl_con_employee_info.department_name
+    , {{ normalize_int_to_HHMM('saldo_banco_mes') }} as saldo_banco_mes
+	, {{ normalize_int_to_HHMM('saldo_banco_M4') }} as saldo_banco_4o_mes
+    , {{ normalize_int_to_HHMM('saldo_banco_acum_ult_4_meses') }} as saldo_banco_total
+	, {{ normalize_int_to_HHMM('saldo_extra_mes') }} as saldo_extra_mes
+	, case 
+        when horas_a_pagar < 0 then '00:00'
+        else {{ normalize_int_to_HHMM('horas_a_pagar') }}
+    end as horas_a_pagar
+	, round((ppl_int__calc_horas_a_pagar.horas_a_pagar::float / 3600) * (fn.aes_decrypt(ppl_con_employee_info.salary, 'pplConEmployeeInfoSalary123456@#')::float/220) * 1.8, 2) as valor_a_pagar
+    , fn.aes_decrypt(ppl_con_employee_info.salary, 'pplConEmployeeInfoSalary123456@#')::float salary
+from {{ ref('ppl_int__calc_horas_a_pagar') }}
+join {{ ref('ppl_con_employee_info') }} on ppl_int__calc_horas_a_pagar.conveniaid = ppl_con_employee_info.id
+order by date_ref asc

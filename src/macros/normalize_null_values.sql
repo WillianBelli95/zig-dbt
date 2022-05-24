@@ -8,17 +8,22 @@
         when 'null' then null
         when ' ' then null
     {%- if dtype == 'int' %}
-        else {{ column_name }}::float::int
+        else {{ column_name }}
+    end::float::int
     {%- elif dtype == 'bigint' %}
-        else {{ column_name }}::float::bigint
+        else {{ column_name }}
+    end::float::bigint
     {%- elif dtype == 'float' %}
-        else {{ column_name }}::float
+        else {{ column_name }}
+    end::float
     {%- elif dtype == 'date' %}
-        else {{ column_name }}::datetime::date
+        else {{ column_name }}
+    end::datetime::date
     {%- elif dtype == 'datetime' %}
-        else {{ column_name }}::datetime
+        else {{ column_name }}
+    end::datetime
     {%- else %}
         else {{ column_name }}
-    {%- endif %}
     end
+    {%- endif %}
 {%- endmacro -%}

@@ -22,6 +22,9 @@ seeds:
     rfd:
       enabled: true
       schema: rfd
+    people:
+      enabled: true
+      schema: people
 
 models:
   default:
