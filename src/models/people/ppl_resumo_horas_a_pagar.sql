@@ -6,6 +6,21 @@
 
 select ppl_con_employee_info.id
 	, ppl_int__calc_horas_a_pagar.date_ref
+	, case to_char(ppl_int__calc_horas_a_pagar.date_ref, 'Month')
+		when 'January' then 'Janeiro'
+		when 'February' then 'Fevereiro'
+		when 'March' then 'Março'
+		when 'April' then 'Abril'
+		when 'May' then 'Maio'
+		when 'June' then 'Junho'
+		when 'July' then 'Julho'
+		when 'August' then 'Agosto'
+		when 'September' then 'Setembro'
+		when 'October' then 'Outubro'
+		when 'November' then 'Novembro'
+		when 'December' then 'Dezembro'
+		else to_char(ppl_int__calc_horas_a_pagar.date_ref, 'Month')
+	end as mes_ref
 	, ppl_con_employee_info.full_name
 	--, ppl_con_employee_info.job_name
 	, ppl_con_employee_info.department_name

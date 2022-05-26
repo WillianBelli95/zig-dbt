@@ -76,6 +76,10 @@ models:
       enabled: true
       materialized: table
       schema: data
+    metabase:
+      enabled: true
+      materialized: table
+      schema: metabase
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'data'], 'finance') }}"

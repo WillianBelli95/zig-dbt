@@ -1,8 +1,7 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="acquirertransactionid",
-        post_hook="delete from {{ this }} where op = 'D'"
+		unique_key="acquirertransactionid"
 	)
 }}
 
