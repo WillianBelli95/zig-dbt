@@ -1,11 +1,12 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="dms_id"
+		unique_key="id"
 	)
 }}
 
-{% set dms_id = "md5(id || coalesce(json_extract_path_text( deal_stage, 'id', true), ''))" %}
+{% set schema_name = 'spectrum' %}
+{% set table_name = 'lnd_rds_deals' %}
 {%- set custom_values_array_count = [1, 2, 3, 4, 5] -%}
 {% set custom_values_array_keys = [
     ['625eff8c74fc44001739c325', 'previsao', 'text'],
@@ -17,9 +18,8 @@
 
 with cte_table as (
     select *
-        , {{ dms_id }} as dms_id
-        , row_number() over(partition by {{ dms_id }} order by dms_timestamp desc) rnk
-    from {{source('spectrum', 'lnd_rds_deals')}} deals
+        , row_number() over(partition by id order by dms_timestamp desc) rnk
+    from {{source(schema_name, table_name)}} deals
     where 1=1
     {% if is_incremental() -%}
         {% if get_start_run_hour() == 0 -%}
@@ -39,8 +39,7 @@ with cte_table as (
         {% endif -%}
     {% endif -%}
 )
-select dms_id
-    , id
+select id
     , "name"
     , amount_montly::float as amount_montly
     , amount_unique::float as amount_unique
