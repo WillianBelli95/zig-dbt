@@ -29,7 +29,7 @@ with cte_table as (
     where 1=1
     {% if is_incremental() %}
         {% if get_start_run_hour() == 0 %}
-        and ((
+        and (
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
@@ -37,7 +37,11 @@ with cte_table as (
             and partition_0::int = date_part(year, current_date - interval '1 days')
             and partition_1::int = date_part(month, current_date - interval '1 days')
             and partition_2::int = date_part(day, current_date - interval '1 days')
-        ))
+        ) or (
+            and partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        )
         {% else %}
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
