@@ -14,6 +14,7 @@ with cte_places as (
 	where not rfd_organizations.istest
 		and not rfd_organizations.isdeleted
 		and not rfd_places.isdeleted
+		and rfd_organizations.id <> 'df73bf55-50cf-48fe-8665-c2fc29acd810' --mercadinhos zig
 )
 select {{ dbt_id }} as dbt_id
     , rfd_buyer_payments.userid
@@ -22,7 +23,7 @@ select {{ dbt_id }} as dbt_id
 	, (rfd_events.beginat - interval '3 hours')::date as beginat
 	, rfd_transactions."source" as transaction_source
 	, rfd_buyer_payments."type" as payment_type
-	, case rfd_buyer_payments.paidbyapp when true then 'Pelo App' else 'Fora App' end as paidbyapp
+	, rfd_buyer_payments.paidbyapp
 	, case rfd_place_configs.ishouse when true then 'Casa' else 'Evento' end as place_type
 	, rfd_buyer_payments.dms_timestamp::datetime as dms_timestamp
 	, sum(rfd_buyer_payments.value)::float / 100 as total_value
