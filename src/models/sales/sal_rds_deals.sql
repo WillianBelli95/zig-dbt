@@ -12,8 +12,9 @@
     ['625eff8c74fc44001739c325', 'previsao', 'text'],
     ['625eb60b489725000cb6d965', 'tipo_negocio', 'text'],
     ['62604d2a8821ab000d70242f', 'uf', 'text'],
-    ['62680d5eff7c1d0016472866', 'publico_por_dia', 'text'],
-    ['627186bdf01c60001c8d6cf0', 'tipo_lead', 'text']
+    ['62680d5eff7c1d0016472866', 'publico_por_dia', 'int'],
+    ['627186bdf01c60001c8d6cf0', 'tipo_lead', 'text'],
+    ['62726c67c29a9d00145c8cfe', 'tipo_solucao', 'text']
 ] -%}
 
 with cte_table as (

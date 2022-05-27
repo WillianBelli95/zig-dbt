@@ -1,0 +1,46 @@
+{{
+	config(
+		materialized="incremental",
+		unique_key="dbt_id"
+	)
+}}
+
+{% set dbt_id = "md5(id || json_extract_path_text( deal_stage, 'id', true))" %}
+{% set schema_name = 'spectrum' %}
+{% set table_name = 'lnd_rds_deals' %}
+
+with cte_table as (
+    select *
+        , {{ dbt_id }} as dbt_id
+        , row_number() over(partition by id order by dms_timestamp desc) rnk
+    from {{source(schema_name, table_name)}} deals
+    where 1=1
+    {% if is_incremental() -%}
+        {% if get_start_run_hour() == 0 -%}
+        and ((
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            and partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ))
+        {% else -%}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {% endif -%}
+    {% endif -%}
+)
+select {{ dbt_id }} as dbt_id
+    , id as dealid
+    , "name"
+    , created_at::datetime as created_at
+    , updated_at::datetime as updated_at
+    , json_extract_path_text( deal_stage, 'id', true) as deal_stage_id
+    , json_extract_path_text( deal_stage, 'name', true) as deal_stage_name
+    , json_extract_path_text( deal_stage, 'nickname', true) as deal_stage_nickname
+    , dms_timestamp
+from cte_table
+where rnk = 1
