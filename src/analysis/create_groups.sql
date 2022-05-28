@@ -48,6 +48,9 @@ add user lucas_moraes
 alter group finance
 add user patricia_abrantes
 
+alter group finance
+add user vinicius_gomes
+
 
 create group developers
 

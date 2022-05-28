@@ -44,3 +44,5 @@ create user lucas_moraes with password 'Zigpay123';
 create user patricia_abrantes with password 'Zigpay123';
 
 CREATE USER dbt_cloud CREATEUSER PASSWORD 'A123b456c7';
+
+create user vinicius_gomes with password 'Zigpay123';
