@@ -35,6 +35,6 @@ join {{ ref('rfd_place_configs') }} on rfd_buyer_payments.placeid = rfd_place_co
 where rfd_buyer_payments.paid
 	and not rfd_buyer_payments.isrefunded 
 	{%- if is_incremental() %}
-	and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }}) 
+	and rfd_buyer_payments.dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }}) 
 	{%- endif %}
 group by 1,2,3,4,5,6,7,8,9,10
