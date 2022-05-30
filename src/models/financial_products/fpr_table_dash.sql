@@ -76,7 +76,7 @@ inner join {{ref('rfd_events')}} e on a.eventid = e.id
 inner join {{ref('rfd_places')}} p on a.placeid = p.id
 inner join {{ref('rfd_users')}} u on u.id = a.userid 
 inner join {{ref('rfd_organizations')}} ro on p.organizationid = ro.id
-inner join {{ref('rfd_card_machine_transactions')}} cmt on a.id = cmt.acquirer_internalid
+left join {{ref('rfd_card_machine_transactions')}} cmt on a.id = cmt.acquirer_internalid
 inner join {{ref('rfd_devices')}} d on d.id = cmt.deviceid
 where to_char(a.date - interval '3 hours','YYYY-MM-DD')::date  >= date_trunc('month',current_date - interval '1 months')
     and to_char(a.date - interval '3 hours','YYYY-MM-DD')::date < current_date
