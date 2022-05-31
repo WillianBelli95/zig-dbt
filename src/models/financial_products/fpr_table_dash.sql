@@ -1,3 +1,29 @@
+with cte_acquirer_trans as (
+	select *
+	from {{ref('rfd_acquirer_transactions')}}
+	where to_char(rfd_acquirer_transactions.date - interval '3 hours','YYYY-MM-DD')::date  >= date_trunc('month',current_date - interval '1 months')
+        and to_char(rfd_acquirer_transactions.date - interval '3 hours','YYYY-MM-DD')::date < current_date
+		and rfd_acquirer_transactions.amount is not null
+		and rfd_acquirer_transactions.amount > 0
+)
+, cte_places as (
+	select rfd_organizations."name" as organization_name
+		, rfd_places."name" as place_name
+		, rfd_events.id as eventid
+	from {{ref('rfd_organizations')}}
+	join {{ref('rfd_places')}} on rfd_organizations.id = rfd_places.organizationid
+	join {{ref('rfd_events')}} on rfd_places.id = rfd_events.placeid
+	where not rfd_organizations.istest
+		and not rfd_organizations.isdeleted
+		and not rfd_places.isdeleted
+)
+, cte_terminals as (
+	select distinct rfd_card_machine_transactions.acquirer_internalid
+		, rfd_devices.fingerprint
+	from cte_acquirer_trans
+	join {{ref('rfd_card_machine_transactions')}} on cte_acquirer_trans.id = rfd_card_machine_transactions.acquirer_internalid
+	join {{ref('rfd_devices')}} on rfd_devices.id = rfd_card_machine_transactions.deviceid
+)
 select
     case
         when ca.transacaoadquirente = '' then (ca.codigoautorizacao || ca.nsu)
@@ -14,6 +40,7 @@ select
         when lower(ca.bandeiracartao) like '%hiper%' then 'hipercard'
         when lower(ca.bandeiracartao) like '%amex%' then 'american express'
         when lower(ca.bandeiracartao) like '%visa%' then 'visa'
+        when lower(ca.bandeiracartao) = 'brand' then 'não identificado'
         when lower(ca.bandeiracartao) = '' then 'não identificado'
         else lower(ca.bandeiracartao)
     end as card_brand,
@@ -38,16 +65,15 @@ where to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date  >= date_trunc('month',
     and ca.valor > 0
     group by 1,2,3,4,5,6,7,8,9,10
 union all
-select
-    case 
+select case 
         when a.acquirer = 'pagseguro' then (a.nsu)::text
         when a.acquirer in ('auttar','stone')  then (a.approvalCode || a.authorizerNsu)::text
         else a.authorizationCode || a.nsu
     end as unique_id,
     to_char(a.date - interval '3 hours','YYYY-MM-DD')::date as data,
     u.name as user_name,
-    ro.name as organization_name,
-    p.name as place_name,
+    p.organization_name,
+    p.place_name,
     lower(a.acquirer) as adquirente,
     case
         when lower(a.brand) like '%elo%' then 'elo'
@@ -65,23 +91,15 @@ select
         when a.type = 30 then 'não identificado'
         when a.method is not null then lower(a.method)
     end as payment_type,
-    d.fingerprint as terminal,
+    t.fingerprint as terminal,
     case 
         when a.amount::float > 0 then 'ZigPay'
         else ''
     end as zig_net,
     sum(a.amount)::float8 / 100 as value
-from {{ref('rfd_acquirer_transactions')}} a
-inner join {{ref('rfd_events')}} e on a.eventid = e.id
-inner join {{ref('rfd_places')}} p on a.placeid = p.id
-inner join {{ref('rfd_users')}} u on u.id = a.userid 
-inner join {{ref('rfd_organizations')}} ro on p.organizationid = ro.id
-left join {{ref('rfd_card_machine_transactions')}} cmt on a.id = cmt.acquirer_internalid
-inner join {{ref('rfd_devices')}} d on d.id = cmt.deviceid
-where to_char(a.date - interval '3 hours','YYYY-MM-DD')::date  >= date_trunc('month',current_date - interval '1 months')
-    and to_char(a.date - interval '3 hours','YYYY-MM-DD')::date < current_date
-    and a.amount is not null
-    and a.amount > 0
-    and a.brand <> 'BRAND'
+from cte_acquirer_trans as a
+join {{ref('rfd_users')}} as u on a.userid = u.id
+left join cte_places as p on a.eventid = p.eventid
+left join cte_terminals as t on a.id = t.acquirer_internalid
 group by 1,2,3,4,5,6,7,8,9,10
 order by 2

@@ -6,8 +6,9 @@ with cte_full_category as (
 		, null as adqui
 		, case upper(trim("desconsiderar?")) when 'SIM' then true else false end as desconsiderar
 		, case valor_unitário when '' then 0 else valor_unitário::float end as valor_unitario
+		, 1 as rnking
 	from {{ref('log_xls_inventario_equipamentos')}}
-	union distinct
+	/*union distinct
 	select distinct translate(upper(trim(sn)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 		, translate(upper(trim(modelo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -17,6 +18,7 @@ with cte_full_category as (
 			when '' then false
 			else true end as desconsiderar
 		, 0.0 as valor_unitario
+		, 2 as rnking
 	from {{ref('log_xls_posicao_terminais')}}
 	union distinct
 	select distinct translate(upper(trim(terminal)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
@@ -28,11 +30,12 @@ with cte_full_category as (
 			when '' then false
 			else true end as desconsiderar
 		, 0.0 as valor_unitario
-	from {{ref('log_xls_posicao_terminais')}}
+		, 3 as rnking
+	from {{ref('log_xls_posicao_terminais')}}*/
 )
 , cte_category_rnk as (
 	select *
-		, row_number() over(partition by codigo) rnk
+		, row_number() over(partition by codigo order by rnking asc) rnk
 	from cte_full_category
 	where codigo <> ''
 		and codigo <> '0'

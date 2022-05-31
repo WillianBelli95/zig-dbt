@@ -21,6 +21,7 @@ select {{ dbt_id }} as dbt_id
 	, rfd_buyer_payments.placeid
 	, rfd_buyer_payments.eventid
 	, (rfd_events.beginat - interval '3 hours')::date as beginat
+	, rfd_buyer_payments."transactiontype" as transaction_type
 	, rfd_transactions."source" as transaction_source
 	, rfd_buyer_payments."type" as payment_type
 	, rfd_buyer_payments.paidbyapp
@@ -37,4 +38,4 @@ where rfd_buyer_payments.paid
 	{%- if is_incremental() %}
 	and rfd_buyer_payments.dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }}) 
 	{%- endif %}
-group by 1,2,3,4,5,6,7,8,9,10
+group by 1,2,3,4,5,6,7,8,9,10,11
