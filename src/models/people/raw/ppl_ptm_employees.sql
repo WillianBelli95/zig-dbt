@@ -90,8 +90,14 @@ select id
     , email
     , replace(replace({{ normalize_null_values('nis', '') }}, '.', ''), '-', '') as nis
     , time_card_source
-    , (substring(admission_date, 7, 4) || '-' || substring(admission_date, 4, 2) || '-' || substring(admission_date, 1, 2))::date as admission_date
-    , (substring(initial_date, 7, 4) || '-' || substring(initial_date, 4, 2) || '-' || substring(initial_date, 1, 2))::date as initial_date
+    , case
+        when admission_date = 'null' then null
+        else (substring(admission_date, 7, 4) || '-' || substring(admission_date, 4, 2) || '-' || substring(admission_date, 1, 2))::date
+    end as admission_date
+    , case
+        when initial_date = 'null' then null
+        else (substring(initial_date, 7, 4) || '-' || substring(initial_date, 4, 2) || '-' || substring(initial_date, 1, 2))::date
+    end as initial_date
     , {{ normalize_null_values('last_synchronization', 'datetime') }} as last_synchronization
     {% for b_col in boolean_columns -%}
         , case {{ b_col }} when 'True' then true else false end as {{ b_col }}
