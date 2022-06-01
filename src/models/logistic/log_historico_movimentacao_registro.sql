@@ -15,7 +15,7 @@ with cte_table as (
     left join {{ref('log_classificacao_equipamento')}} as log_classificacao_equipamento on log_xls_movimentacao_registro.codigo = log_classificacao_equipamento.codigo
     union all 
     select numero_serie
-        , coalesce(log_classificacao_equipamento.categoria || ' ' || log_classificacao_equipamento.equipamento, log_xls_carga_inicial_registro.modelo, 'SEM INFO') as modelo
+        , coalesce(log_classificacao_equipamento.categoria || ' ' || log_classificacao_equipamento.equipamento, 'SEM INFO') as modelo
         , coalesce(log_classificacao_equipamento.categoria, 'SEM INFO') as categoria
         , coalesce(log_classificacao_equipamento.equipamento, 'SEM INFO') as equipamento
         , coalesce(log_classificacao_equipamento.adquirencia, 'SEM INFO') as adquirencia
