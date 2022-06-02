@@ -5,7 +5,14 @@
 	)
 }}
 
-{%- set dbt_id = "md5(userid || rfd_buyer_payments.eventid || source || rfd_buyer_payments.type || case paidbyapp when true then 'true' else 'false' end )" -%}
+{%- set dbt_id = "md5(
+	rfd_buyer_payments.userid ||
+	rfd_buyer_payments.eventid ||
+	rfd_buyer_payments.transactiontype ||
+	rfd_transactions.source ||
+	rfd_buyer_payments.type ||
+	case paidbyapp when true then 'true' else 'false' end
+)" -%}
 
 with cte_places as (
 	select rfd_places.id as placeid
