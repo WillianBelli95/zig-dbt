@@ -58,8 +58,14 @@ select id
 	, placeid
 	, eventid
 	, "type"
-	, replace(replace(split_part(payments, ',', 1), '{"(', ''), ')"}', '') as payments_method
-	, replace(replace(split_part(payments, ',', 2), '{"(', ''), ')"}', '')::float as payments_value
+	, case
+        when replace(replace(replace(split_part(payments, ',', 1), '{', ''), '"', ''), '(', '') = '' then null
+        else replace(replace(replace(split_part(payments, ',', 1), '{', ''), '"', ''), '(', '') 
+    end as payments_method
+	, case
+        when replace(replace(replace(split_part(payments, ',', 2), '}', ''), '"', ''), ')', '') = '' then null
+        else replace(replace(replace(split_part(payments, ',', 2), '}', ''), '"', ''), ')', '')::float
+    end as payments_value
 	, payers
 	, offlineid
 	, innovaroid
