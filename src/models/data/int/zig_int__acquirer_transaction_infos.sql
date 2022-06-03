@@ -49,10 +49,10 @@ with cte_table as (
             else null
         end as terminal_serial_number
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'originalAmount', true)
-            when 'getnet' then json_extract_path_text(acquirertransaction, 'amount', true)
-            when 'getnet-online' then json_extract_path_text(acquirertransaction, 'amount', true)
-            when 'auttar' then json_extract_path_text(acquirertransaction, 'amount', true)
+            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), '')::float/100
+            when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
+            when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
+            when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
             else null
         end as amount
         , dms_timestamp::datetime as dms_timestamp
@@ -74,6 +74,6 @@ select acquirertransactionid
     , {{ normalize_null_values('card_bin', '') }} as card_bin
     , {{ normalize_null_values('card_last_digits', '') }} as card_last_digits
     , {{ normalize_null_values('terminal_serial_number', '') }} as terminal_serial_number
-    , {{ normalize_null_values('amount', 'float') }} as amount
+    , amount
     , dms_timestamp
 from cte_table
