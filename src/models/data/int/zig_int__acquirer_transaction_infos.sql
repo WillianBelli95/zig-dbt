@@ -56,7 +56,7 @@ with cte_table as (
             else null
         end as amount
         , dms_timestamp::datetime as dms_timestamp
-    from rfd.rfd_acquirer_transactions
+    from {{ ref('rfd_acquirer_transactions') }}
     where 1=1
     {% if is_incremental() %}
         where dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }}) 
