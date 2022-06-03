@@ -58,8 +58,8 @@ select id
 	, placeid
 	, eventid
 	, "type"
-	, REGEXP_SUBSTR(split_part(payments, ',', 1), '[A-z0-9.:-]+') as payments_method
-	, cast(REGEXP_SUBSTR(split_part(payments, ',', 2), '[A-z0-9.:-]+') || '0' as float) as payments_value
+	, replace(replace(split_part(payments, ',', 1), '{"(', ''), ')""}', '') as payments_method
+	, replace(replace(split_part(payments, ',', 2), '{"(', ''), ')""}', '')::float as payments_value
 	, payers
 	, offlineid
 	, innovaroid
