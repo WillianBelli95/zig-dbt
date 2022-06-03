@@ -13,10 +13,28 @@ with cte_table as (
     select *
         , {{ dbt_id }} as dbt_id
         , row_number() over(partition by {{ dbt_id }} order by dms_timestamp desc) rnk
-    from {{ ref('sal_rds_deals_raw') }} deals
+    from {{source(schema_name, table_name)}} deals
     where 1=1
     {% if is_incremental() -%}
-        and dms_timestamp::datetime >= (select max(dms_timestamp::datetime) from {{ this }})
+        {% if get_start_run_hour() == 0 -%}
+        and (
+            partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ) or (
+            partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        )
+        {% else -%}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {% endif -%}
     {% endif -%}
 )
 select {{ dbt_id }} as dbt_id
