@@ -14,14 +14,14 @@ with cte_table as (
         , "date"
         , hassucceded
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'cardBrand', true)
+            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'transactionCode', true)
             when 'getnet' then right('000000'||json_extract_path_text(acquirertransaction, 'authorizationCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 9)
             when 'getnet-online' then right('000000'||json_extract_path_text(acquirertransaction, 'credit', 'terminal_nsu', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'credit', 'acquirer_transaction_id', true), 9)
             when 'auttar' then right('000000'||json_extract_path_text(acquirertransaction, 'approvalCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'authorizerNsu', true), 9)
             else null
         end as nsu
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'transactionCode', true)
+            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'cardBrand', true)
             when 'getnet' then json_extract_path_text(acquirertransaction, 'brand', true)
             when 'getnet-online' then json_extract_path_text(acquirertransaction, 'credit', 'brand', true)
             when 'auttar' then json_extract_path_text(acquirertransaction, 'brand', true)
