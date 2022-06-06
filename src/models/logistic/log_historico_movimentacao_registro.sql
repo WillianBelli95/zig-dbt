@@ -1,3 +1,9 @@
+{{
+	config(
+		tags=["hourly"]
+	)
+}}
+
 with cte_table as (
     select log_xls_movimentacao_registro.codigo
         , coalesce(log_classificacao_equipamento.categoria || ' ' || log_classificacao_equipamento.equipamento, 'SEM INFO') as modelo

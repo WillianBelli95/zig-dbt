@@ -1,3 +1,9 @@
+{{
+	config(
+		tags=["hourly"]
+	)
+}}
+
 with cte_full_category as (
 	select distinct translate(upper(trim(codigo)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as codigo
 		, null as terminal

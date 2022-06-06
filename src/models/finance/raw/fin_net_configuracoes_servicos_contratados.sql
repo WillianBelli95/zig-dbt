@@ -2,6 +2,7 @@
 	config(
 		materialized="incremental",
         unique_key="dms_id",
+		tags=["hourly"],
         enabled=true
 	)
 }}
