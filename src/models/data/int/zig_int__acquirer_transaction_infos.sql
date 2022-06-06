@@ -18,6 +18,7 @@ with cte_table as (
             when 'getnet' then right('000000'||json_extract_path_text(acquirertransaction, 'authorizationCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 9)
             when 'getnet-online' then right('000000'||json_extract_path_text(acquirertransaction, 'credit', 'terminal_nsu', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'credit', 'acquirer_transaction_id', true), 9)
             when 'auttar' then right('000000'||json_extract_path_text(acquirertransaction, 'approvalCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'authorizerNsu', true), 9)
+            when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'details', 'nsu', true)
             else null
         end as nsu
         , case acquirer
@@ -25,6 +26,7 @@ with cte_table as (
             when 'getnet' then json_extract_path_text(acquirertransaction, 'brand', true)
             when 'getnet-online' then json_extract_path_text(acquirertransaction, 'credit', 'brand', true)
             when 'auttar' then json_extract_path_text(acquirertransaction, 'brand', true)
+            --when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'details', 'nsu', true)
             else null
         end as brand
         , case acquirer
@@ -32,6 +34,7 @@ with cte_table as (
             when 'getnet' then json_extract_path_text(acquirertransaction, 'cardBin', true)
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna bin
             when 'auttar' then left(json_extract_path_text(acquirertransaction, 'cardNumber', true), 6)
+            when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'firstSix', true)
             else null
         end as card_bin
         , case acquirer
@@ -39,6 +42,7 @@ with cte_table as (
             when 'getnet' then json_extract_path_text(acquirertransaction, 'cardLastDigits', true)
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna card_last_digits
             when 'auttar' then right(json_extract_path_text(acquirertransaction, 'cardNumber', true), 4)
+            when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true)
             else null
         end as card_last_digits
         , case acquirer
@@ -46,6 +50,7 @@ with cte_table as (
             when 'getnet' then json_extract_path_text(acquirertransaction, 'serialNumber', true)
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna terminal_serial_number
             when 'auttar' then json_extract_path_text(acquirertransaction, 'terminal', true)
+            --when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true)
             else null
         end as terminal_serial_number
         , case acquirer
@@ -53,6 +58,7 @@ with cte_table as (
             when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
             when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
             when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
+            when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'sum_up', true), '')::float
             else null
         end as amount
         , dms_timestamp::datetime as dms_timestamp

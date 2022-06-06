@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
 		unique_key="id",
-        enabled=false
+        enabled=true
 	)
 }}
 
@@ -17,7 +17,7 @@ with cte_table as (
         , dt_transacao
         , dt_pagamento
         , 'getnet' as acquirer
-        , dms_timestamp::datetime as dms_timestamp
+        , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}
     where 1=1
     {%- if is_incremental() %}
