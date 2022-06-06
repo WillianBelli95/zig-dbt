@@ -61,6 +61,22 @@ with cte_table as (
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'sum_up', true), '')::float
             else null
         end as amount
+        , case acquirer
+            --when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), '')
+            --when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'document', true), '')
+            else null
+        end as "document"
+        , case acquirer
+            --when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), '')
+            when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'cardholderName', true), '')
+            --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'name', true), '')
+            else null
+        end as card_holder_name
         , dms_timestamp::datetime as dms_timestamp
     from {{ ref('rfd_acquirer_transactions') }}
     where 1=1
@@ -80,6 +96,8 @@ select acquirertransactionid
     , {{ normalize_null_values('card_bin', '') }} as card_bin
     , {{ normalize_null_values('card_last_digits', '') }} as card_last_digits
     , {{ normalize_null_values('terminal_serial_number', '') }} as terminal_serial_number
+    , {{ normalize_null_values('document', '') }} as document
+    , {{ normalize_null_values('card_holder_name', '') }} as card_holder_name
     , amount
     , dms_timestamp
 from cte_table
