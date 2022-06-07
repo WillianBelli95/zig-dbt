@@ -26,7 +26,7 @@ with cte_table as (
         , tipo_local
         , qtd
         , data_registro
-        , file_name
+        , null
     from {{ref('log_historico_movimentacao_registro')}}
     where categoria not in (
         'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
@@ -42,7 +42,7 @@ with cte_table as (
         , tipo_local
         , -qtd
         , data_registro
-        , file_name
+        , null
     from {{ref('log_historico_movimentacao_registro')}}
     where categoria not in (
         'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
@@ -58,5 +58,7 @@ select codigo
     , polo
     , tipo_local
     , sum(qtd) as total
+    , max(data_registro) as ultimo_registro
+    , max(file_name) as ultimo_arquivo
 from cte_table
 group by 1,2,3,4,5,6,7,8
