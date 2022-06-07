@@ -55,6 +55,7 @@ with cte_table as (
 select id
     , "name" || ' ' || "last_name" as full_name
     , "name"
+    , email
     {% for col in text_columns -%}
     , {{ normalize_null_values(col, '') }} as {{ col }}
     {% endfor -%}
