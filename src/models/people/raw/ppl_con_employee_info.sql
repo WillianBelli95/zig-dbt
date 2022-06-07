@@ -58,7 +58,7 @@ select id
     {% for col in text_columns -%}
     , {{ normalize_null_values(col, '') }} as {{ col }}
     {% endfor -%}
-    , {{ normalize_null_values('birth_date', 'date') }} as birth_date
+    , {{ normalize_null_values('case when length(birth_date) < 10 then null else birth_date end', 'date') }} as birth_date
     , {{ normalize_null_values('hiring_date', 'date') }} as hiring_date
     , fn.aes_encrypt(salary, 'pplConEmployeeInfoSalary123456@#') as salary
     , case first_job when 'True' then true else false end as first_job
