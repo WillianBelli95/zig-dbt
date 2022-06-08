@@ -84,6 +84,7 @@ select dms_id
     , {{ normalize_null_values('chavepix', '') }} as chavepix
     , repasseautomatico
     , modulocontrato
+    , PeriodicidadeFaturamento
     , dms_timestamp
 from cte_table
 where rnk = 1
