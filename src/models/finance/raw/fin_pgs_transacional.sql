@@ -42,8 +42,8 @@ select movimento_api_codigo
     , numero_serie_leitor
     , codigo_transacao
     , codigo_venda
-    , valor_total_transacao::float as valor_total_transacao
-    , valor_parcela::float as valor_parcela
+    , {{ normalize_null_values('valor_total_transacao', 'float') }} as valor_total_transacao
+    , {{ normalize_null_values('valor_parcela', 'float') }} as valor_parcela
     , pagamento_prazo
     , plano::int as plano
     , parcela::int as parcela
@@ -51,10 +51,10 @@ select movimento_api_codigo
     , data_prevista_pagamento::date as data_prevista_pagamento
     , {{ normalize_null_values('taxa_parcela_comprador', 'float') }} as taxa_parcela_comprador
     , {{ normalize_null_values('tarifa_boleto_compra', 'float') }} as tarifa_boleto_compra
-    , valor_original_transacao::float as valor_original_transacao
+    , {{ normalize_null_values('valor_original_transacao', 'float') }} as valor_original_transacao
     , {{ normalize_null_values('taxa_parcela_vendedor', 'float') }} as taxa_parcela_vendedor
-    , taxa_intermediacao::float as taxa_intermediacao
-    , tarifa_intermediacao::float as tarifa_intermediacao
+    , {{ normalize_null_values('taxa_intermediacao', 'float')}} as taxa_intermediacao
+    , {{ normalize_null_values('tarifa_intermediacao', 'float')}} as tarifa_intermediacao
     , {{ normalize_null_values('tarifa_boleto_vendedor', 'float')}} as tarifa_boleto_vendedor
     , {{ normalize_null_values('taxa_rep_aplicacao', 'float')}} as taxa_rep_aplicacao
     , {{ normalize_null_values('valor_liquido_transacao', 'float') }} as valor_liquido_transacao
