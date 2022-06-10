@@ -54,6 +54,7 @@ select codigo
         when null then 'SEM INFO'
         else equipamento end as equipamento
     , case
+		when equipamento = 'PDV' then ''
         when categoria = '' then 'SEM INFO'
         when categoria is null then 'SEM INFO'
         else categoria end as categoria
