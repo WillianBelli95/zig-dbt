@@ -14,7 +14,7 @@ select merchant_account_id
     , tax_amount
     , settlement_currency
     , settlement_amount
-    , "effective_date"::date as effective_date
+    , {{normalize_null_values('effective_date', 'date')}} as effective_date
     , order_id
     , purchase_order_number
     , payment_instrument_type
@@ -22,7 +22,7 @@ select merchant_account_id
     , card_type
     , customer_id
     , installment_disbursed
-    , "projected_disbursement_date"::date as projected_disbursement_date
+    , {{normalize_null_values('projected_disbursement_date', 'date')}} as projected_disbursement_date
     , number_of_installments
     , installment_number
     , reason
