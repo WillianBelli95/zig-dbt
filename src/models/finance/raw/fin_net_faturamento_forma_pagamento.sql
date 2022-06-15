@@ -45,6 +45,6 @@ select dms_id
     , {{ normalize_null_values('Valor', 'float') }} as Valor
     , Origem
     , TipoEquipamento
-    , case considerafaturamento when 'true' then true else false end as considerafaturamento
+    , case considerafaturamento when 'True' then true else false end as considerafaturamento
 from cte_table
 where rnk = 1
