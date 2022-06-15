@@ -45,5 +45,6 @@ select dms_id
     , {{ normalize_null_values('Valor', 'float') }} as Valor
     , Origem
     , TipoEquipamento
+    , {{ normalize_null_values('considerafaturamento', 'int') }} as considerafaturamento
 from cte_table
 where rnk = 1

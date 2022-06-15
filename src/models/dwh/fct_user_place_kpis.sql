@@ -3,7 +3,8 @@
 {{
     config(
         enabled=true,
-        materialized='table'
+        materialized='table',
+        tags=["daily"]
     )
 }}
 
