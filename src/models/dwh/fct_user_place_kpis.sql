@@ -7,11 +7,13 @@
     )
 }}
 
-with cte_checkins as (
+with
+cte_checkins as (
   select
     rfd_checkins.userid
     , rfd_checkins.placeid
-    , count(rfd_checkins.userid) as num_checkins
+    , max(rfd_checkins.dms_timestamp::datetime) as dms_timestamp
+    , count(1) as num_checkins
   from {{ref('rfd_checkins')}} as rfd_checkins
   group by 1, 2
 ),
@@ -36,7 +38,7 @@ cte_total_gasto as (
   from {{ref('rfd_buyer_payments')}} as rfd_buyer_payments
   group by 1,2
 
-union all
+  union all
 
   select
     rfd_consumption_obligations.userid

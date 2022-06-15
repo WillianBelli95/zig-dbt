@@ -12,7 +12,7 @@
 with cte_table as (
     select *
 		, {{ dbt_id }} as dbt_id
-        , row_number() over(partition by "dbt_id" order by "dms_timestamp" desc) as rnk
+        , rank() over(partition by "datareferencia" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
     where 1=1
 		and id <> 'nan'
