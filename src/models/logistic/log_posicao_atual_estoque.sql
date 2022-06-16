@@ -11,9 +11,14 @@ with cte_table as (
         , data_registro
         , file_name
     from {{ref('log_historico_movimentacao_registro')}}
-    where categoria in (
-        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
-    )
+    where 
+        (
+            categoria in (
+                'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
+            )
+            or 
+            equipamento in ('PDV')
+        )
         and rnk = 1
     union all
     select codigo
@@ -28,9 +33,11 @@ with cte_table as (
         , data_registro
         , null
     from {{ref('log_historico_movimentacao_registro')}}
-    where categoria not in (
-        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
-    )
+    where
+        categoria not in (
+            'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
+        )
+        and equipamento not in ('PDV')
     union all
     select codigo
         , modelo
@@ -45,8 +52,9 @@ with cte_table as (
         , null
     from {{ref('log_historico_movimentacao_registro')}}
     where categoria not in (
-        'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
-    )
+            'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
+        )
+        and equipamento not in ('PDV')
         and origem <> 'CARGA INICIAL'
 )
 select codigo
