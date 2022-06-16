@@ -22,35 +22,46 @@ with cte_table as (
             else null
         end as nsu
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'cardBrand', true)
-            when 'getnet' then json_extract_path_text(acquirertransaction, 'brand', true)
-            when 'getnet-online' then json_extract_path_text(acquirertransaction, 'credit', 'brand', true)
-            when 'auttar' then json_extract_path_text(acquirertransaction, 'brand', true)
-            --when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'details', 'nsu', true)
+            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'cardBrand', true), '')
+            when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'brand', true), '')
+            when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'credit', 'brand', true), '')
+            when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'brand', true), '')
+            --when 'ingresse' then json_extract_path_text(acquirertransaction, '', true)
             else null
         end as brand
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'bin', true)
-            when 'getnet' then json_extract_path_text(acquirertransaction, 'cardBin', true)
+            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'autoCode', true), '')
+            when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'authorizationCode', true), '')
+            --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true)
+            when 'auttar' then nullif(left(json_extract_path_text(acquirertransaction, 'approvalCode', true), 6), '')
+            --when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            else null
+        end as authorization_code
+        , case acquirer
+            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'bin', true), '')
+            when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'cardBin', true), '')
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna bin
-            when 'auttar' then left(json_extract_path_text(acquirertransaction, 'cardNumber', true), 6)
-            when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'firstSix', true)
+            when 'auttar' then nullif(left(json_extract_path_text(acquirertransaction, 'cardNumber', true), 6), '')
+            when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'firstSix', true), '')
             else null
         end as card_bin
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'holder', true)
-            when 'getnet' then json_extract_path_text(acquirertransaction, 'cardLastDigits', true)
+            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'holder', true), '')
+            when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'cardLastDigits', true), '')
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna card_last_digits
-            when 'auttar' then right(json_extract_path_text(acquirertransaction, 'cardNumber', true), 4)
-            when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true)
+            when 'auttar' then nullif(right(json_extract_path_text(acquirertransaction, 'cardNumber', true), 4), '')
+            when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true), '')
             else null
         end as card_last_digits
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'terminalSerialNumber', true)
-            when 'getnet' then json_extract_path_text(acquirertransaction, 'serialNumber', true)
+            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'terminalSerialNumber', true), '')
+            when 'getnet' then coalesce(
+                nullif(json_extract_path_text(acquirertransaction, 'logicalNumber', true), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'logicalNumber', true), '')
+            )
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna terminal_serial_number
-            when 'auttar' then json_extract_path_text(acquirertransaction, 'terminal', true)
-            --when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true)
+            when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'terminal', true), '')
+            --when 'ingresse' then json_extract_path_text(acquirertransaction, '', true)
             else null
         end as terminal_serial_number
         , case acquirer
@@ -62,18 +73,18 @@ with cte_table as (
             else null
         end as amount
         , case acquirer
-            --when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), '')
-            --when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
-            --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
-            --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            --when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'getnet' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'document', true), '')
             else null
         end as "document"
         , case acquirer
-            --when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), '')
+            --when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'cardholderName', true), '')
-            --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
-            --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'name', true), '')
             else null
         end as card_holder_name
