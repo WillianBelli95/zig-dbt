@@ -56,8 +56,8 @@ with cte_table as (
         , case acquirer
             when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'terminalSerialNumber', true), '')
             when 'getnet' then coalesce(
-                nullif(json_extract_path_text(acquirertransaction, 'logicalNumber', true), ''),
-                nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'logicalNumber', true), '')
+                nullif(json_extract_path_text(acquirertransaction, 'logicNumber', true), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'logicNumber', true), '')
             )
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna terminal_serial_number
             when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'terminal', true), '')
