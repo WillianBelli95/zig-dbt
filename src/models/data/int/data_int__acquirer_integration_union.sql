@@ -14,6 +14,7 @@ with cte_table as (
         , numero_parcelas
         , valor_parcela 
         , cod_terminal
+        , numero_cartao
         , dt_transacao
         , dt_pagamento
         , 'getnet' as acquirer
@@ -31,6 +32,7 @@ with cte_table as (
         , quantidade_parcela
         , valor_parcela
         , numero_serie_leitor
+        , cartao_bin || '******' || cartao_holder as numero_cartao
         , data_inicial_transacao
         , data_prevista_pagamento
         , 'pagseguro' as acquirer
