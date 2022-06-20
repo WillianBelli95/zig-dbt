@@ -46,5 +46,6 @@ select dms_id
     , Origem
     , TipoEquipamento
     , case considerafaturamento when 'True' then true else false end as considerafaturamento
+    , dms_timestamp
 from cte_table
 where rnk = 1
