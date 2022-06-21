@@ -119,5 +119,6 @@ select acquirertransactionid
     , {{ normalize_null_values('document', '') }} as document
     , {{ normalize_null_values('card_holder_name', '') }} as card_holder_name
     , amount
+    , case when nsu = '000000000000000' then true else false end as is_error
     , dms_timestamp
 from cte_table

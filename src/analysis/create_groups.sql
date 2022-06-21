@@ -51,6 +51,15 @@ add user patricia_abrantes
 alter group finance
 add user vinicius_gomes
 
+alter group finance
+add user vitor_souza
+
+alter group finance
+add user guilherme_lucio
+
+alter group finance
+add user william_kang
+
 
 create group developers
 

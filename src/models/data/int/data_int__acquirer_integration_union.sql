@@ -25,7 +25,9 @@ with cte_table as (
     {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where acquirer = 'getnet')
     {%- endif %}
+
     union all
+    
     select movimento_api_codigo
         , codigo_transacao
         , valor_original_transacao
@@ -43,6 +45,29 @@ with cte_table as (
     where 1=1
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where acquirer = 'pagseguro')
-    {%- endif %}    
+    {%- endif %}
+/*
+    union all
+
+    select record_id
+        , order_id
+        , presentment_amout
+        , total_fee_amount
+        , number_of_installments
+        , null
+        , merchant_account_id
+        , null
+        , null
+        , effective_date
+        , projected_disbursement_date
+        , 'braintree' as acquirer
+        , py_timestamp::datetime
+    from {{ ref('fin_btr_activity_report') }}
+    where 1=1
+        and record_type = 'sale'
+    {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where acquirer = 'pagseguro')
+    {%- endif %}
+*/
 )
 select * from cte_table
