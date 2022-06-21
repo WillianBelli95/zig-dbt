@@ -5,4 +5,5 @@ sources:
     tables:
       - name: lnd_ptm_employees
       - name: lnd_ptm_work_days
-          
+      - name: lnd_ptm_time_cards
+      

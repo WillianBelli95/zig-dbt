@@ -14,7 +14,10 @@ with cte_table as (
         , "date"
         , hassucceded
         , case acquirer
-            when 'pagseguro' then json_extract_path_text(acquirertransaction, 'transactionCode', true)
+            when 'pagseguro' then coalesce(
+                nullif(json_extract_path_text(acquirertransaction, 'transactionCode', true), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'transactionCode', true), '')
+            )
             when 'getnet' then right('000000'||json_extract_path_text(acquirertransaction, 'authorizationCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 9)
             when 'getnet-online' then right('000000'||json_extract_path_text(acquirertransaction, 'credit', 'terminal_nsu', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'credit', 'acquirer_transaction_id', true), 9)
             when 'auttar' then right('000000'||json_extract_path_text(acquirertransaction, 'approvalCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'authorizerNsu', true), 9)
@@ -54,7 +57,10 @@ with cte_table as (
             else null
         end as card_last_digits
         , case acquirer
-            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'terminalSerialNumber', true), '')
+            when 'pagseguro' then coalesce(
+                nullif(json_extract_path_text(acquirertransaction, 'terminalSerialNumber', true), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'terminalSerialNumber', true), '')
+            )
             when 'getnet' then coalesce(
                 nullif(json_extract_path_text(acquirertransaction, 'logicNumber', true), ''),
                 nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'logicNumber', true), '')
@@ -65,7 +71,10 @@ with cte_table as (
             else null
         end as terminal_serial_number
         , case acquirer
-            when 'pagseguro' then nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), '')::float/100
+            when 'pagseguro' then coalesce(
+                nullif(json_extract_path_text(acquirertransaction, 'originalAmount', true), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'originalTransaction', 'originalAmount', true), '')
+            )::float/100
             when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
             when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
             when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
