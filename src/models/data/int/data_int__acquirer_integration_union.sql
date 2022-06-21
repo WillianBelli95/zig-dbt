@@ -19,6 +19,11 @@ with cte_table as (
         , dt_transacao
         , dt_pagamento
         , 'getnet' as acquirer
+        , case ec
+            when 4711484 then 'NetPDV'
+            when 4148426 then 'Zigpay'
+            else 'VALIDAR'
+        end as system_origin
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}
     where 1=1
@@ -40,6 +45,7 @@ with cte_table as (
         , data_inicial_transacao
         , data_prevista_pagamento
         , 'pagseguro' as acquirer
+        , 'VALIDAR'
         , py_timestamp::datetime
     from {{ ref('fin_pgs_transacional') }}
     where 1=1
