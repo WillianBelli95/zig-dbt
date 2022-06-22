@@ -23,10 +23,15 @@ with cte_acquirer_trans as (
 , cte_places as (
     select rfd_organizations."name" as organization_name
         , rfd_places."name" as place_name
+        , case
+            when rfd_place_configs."ishouse" = 1 then 'casa'
+            else 'evento'
+          end as casa_evento
         , rfd_events.id as eventid
     from {{ref('rfd_organizations')}}
     join {{ref('rfd_places')}} on rfd_organizations.id = rfd_places.organizationid
     join {{ref('rfd_events')}} on rfd_places.id = rfd_events.placeid
+    join {{ref('rfd_place_configs')}} on rfd_place_configs.placeid = rfd_places.id
     where not rfd_organizations.istest
         and not rfd_organizations.isdeleted
         and not rfd_places.isdeleted
@@ -48,6 +53,10 @@ select
     ca.nome as user_name,
     cn.cliente as organization_name,
     ca.evento as place_name,
+    case
+        when cn.tipoevento in ('Casa Fixa', 'Escola', 'Restaurante', 'Bar') then 'casa'
+        else 'evento'
+    end as casa_evento,
     lower(ca.adquirente) as adquirente,
     case
         when lower(ca.bandeiracartao) like '%elo%' then 'elo'
@@ -82,7 +91,7 @@ where to_char(ca.datahorarealizacao, 'YYYY-MM-DD')::date  >= date_trunc('month',
     and cn.tipoadquirencia not in ('Sem adquirencia','Adquirencia separada','Adquirência do Cliente')
     and cn.paisevento = 'Brasil'
     and ca.valor > 0
-    group by 1,2,3,4,5,6,7,8,9,10,11
+    group by 1,2,3,4,5,6,7,8,9,10,11,12
 union all
 select case 
         when a.acquirer = 'pagseguro' then (a.nsu)::text
@@ -93,6 +102,7 @@ select case
     u.name as user_name,
     p.organization_name,
     p.place_name,
+    p.casa_evento,
     lower(a.acquirer) as adquirente,
     case
         when lower(a.brand) like '%elo%' then 'elo'
@@ -124,5 +134,5 @@ from cte_acquirer_trans as a
 join {{ref('rfd_users')}} as u on a.userid = u.id
 left join cte_places as p on a.eventid = p.eventid
 left join cte_terminals as t on a.id = t.acquirer_internalid
-group by 1,2,3,4,5,6,7,8,9,10,11
+group by 1,2,3,4,5,6,7,8,9,10,11,12
 order by 2
