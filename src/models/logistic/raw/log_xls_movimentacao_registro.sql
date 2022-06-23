@@ -40,7 +40,7 @@ select original_table.codigo
     , original_table.destino
     , {{ normalize_null_values('polo', '') }} as polo
     , {{ normalize_null_values('tipo_local', '') }} as tipo_local
-    , {{ normalize_null_values("replace(regexp_replace(qtd, '[A-z\-]', '', 1, 'ip'), ' ', '0')", 'int') }} as qtd
+    , {{ normalize_null_values("replace(regexp_replace(qtd, '([^0-9])', '', 1, 'ip'), ' ', '0')", 'int') }} as qtd
     , original_table.date_register
     , original_table.file_name
     , original_table.py_timestamp
