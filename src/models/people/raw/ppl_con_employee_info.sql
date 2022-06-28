@@ -64,7 +64,7 @@ select id
     , fn.aes_encrypt(salary, 'pplConEmployeeInfoSalary123456@#') as salary
     , case first_job when 'True' then true else false end as first_job
     {% for col in docs_columns -%}
-    , json_extract_path_text(documents, '{{ col }}') as {{ col }}
+    , regexp_replace(json_extract_path_text(documents, '{{ col }}'), '([^0-9])', '', 1, 'ip') as {{ col }}
     {% endfor -%}
     , json_extract_path_text(department, 'id', true) as department_id
     , json_extract_path_text(department, 'name', true) as department_name

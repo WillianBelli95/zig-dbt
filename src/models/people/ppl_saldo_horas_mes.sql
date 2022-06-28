@@ -5,30 +5,30 @@
 }}
 
 with base_table as (
-select ppl_con_employee_info.id
-	, case
-		when date_part('day', ppl_ptm_work_days."date") >= 21 then last_day(ppl_ptm_work_days."date") + interval '1 days'
-		else date_trunc('month', ppl_ptm_work_days."date")
-	end::date date_ref
-	, to_char(case
-		when date_part('day', ppl_ptm_work_days."date") >= 21 then last_day(ppl_ptm_work_days."date") + interval '1 days'
-		else date_trunc('month', ppl_ptm_work_days."date")
-	end, 'Month') as month_ref
-	, to_char(case
-		when date_part('day', ppl_ptm_work_days."date") >= 21 then last_day(ppl_ptm_work_days."date") + interval '1 days'
-		else date_trunc('month', ppl_ptm_work_days."date")
-	end, 'yyyy') as year_ref
-	, min(ppl_ptm_work_days."date") as date_from
-	, max(ppl_ptm_work_days."date") as date_to
-	, coalesce(sum(trim(split_part(ppl_ptm_work_days.debit_time, ':', 1))::int * 3600 + trim(split_part(ppl_ptm_work_days.debit_time, ':', 2))::int * 60), 0) as horas_debito
-    , coalesce(sum(trim(split_part(ppl_ptm_work_days.extra_hour_1, ':', 1))::int * 3600 + trim(split_part(ppl_ptm_work_days.extra_hour_1, ':', 2))::int * 60), 0) as horas_banco
-    , coalesce(sum(trim(split_part(ppl_ptm_work_days.extra_hour_2, ':', 1))::int * 3600 + trim(split_part(ppl_ptm_work_days.extra_hour_2, ':', 2))::int * 60), 0) as horas_extras
-from {{ ref('ppl_ptm_employees') }}
-join {{ ref('ppl_ptm_work_days') }} on ppl_ptm_work_days.employee_id = ppl_ptm_employees.id
-join {{ ref('ppl_con_employee_info') }} on ppl_ptm_employees.nis = ppl_con_employee_info.pis
-where 1=1
-    and coalesce(ppl_con_employee_info.dismissal_date, current_date::date) > date_ref
-group by 1, 2, 3, 4
+	select ppl_con_employee_info.id
+		, case
+			when date_part('day', ppl_ptm_work_days."date") >= 21 then last_day(ppl_ptm_work_days."date") + interval '1 days'
+			else date_trunc('month', ppl_ptm_work_days."date")
+		end::date date_ref
+		, to_char(case
+			when date_part('day', ppl_ptm_work_days."date") >= 21 then last_day(ppl_ptm_work_days."date") + interval '1 days'
+			else date_trunc('month', ppl_ptm_work_days."date")
+		end, 'Month') as month_ref
+		, to_char(case
+			when date_part('day', ppl_ptm_work_days."date") >= 21 then last_day(ppl_ptm_work_days."date") + interval '1 days'
+			else date_trunc('month', ppl_ptm_work_days."date")
+		end, 'yyyy') as year_ref
+		, min(ppl_ptm_work_days."date") as date_from
+		, max(ppl_ptm_work_days."date") as date_to
+		, coalesce(sum(trim(split_part(ppl_ptm_work_days.debit_time, ':', 1))::int * 3600 + trim(split_part(ppl_ptm_work_days.debit_time, ':', 2))::int * 60), 0) as horas_debito
+		, coalesce(sum(trim(split_part(ppl_ptm_work_days.extra_hour_1, ':', 1))::int * 3600 + trim(split_part(ppl_ptm_work_days.extra_hour_1, ':', 2))::int * 60), 0) as horas_banco
+		, coalesce(sum(trim(split_part(ppl_ptm_work_days.extra_hour_2, ':', 1))::int * 3600 + trim(split_part(ppl_ptm_work_days.extra_hour_2, ':', 2))::int * 60), 0) as horas_extras
+	from {{ ref('ppl_ptm_employees') }}
+	join {{ ref('ppl_ptm_work_days') }} on ppl_ptm_work_days.employee_id = ppl_ptm_employees.id
+	join {{ ref('ppl_con_employee_info') }} on ppl_ptm_employees.nis = ppl_con_employee_info.pis
+	where 1=1
+		and coalesce(ppl_con_employee_info.dismissal_date, current_date::date) > date_ref
+	group by 1, 2, 3, 4
 )
 select id as conveniaid, date_ref, month_ref, year_ref, date_from, date_to
 	, horas_banco - horas_debito as saldo_banco_mes

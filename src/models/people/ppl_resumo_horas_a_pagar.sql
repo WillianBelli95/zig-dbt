@@ -38,8 +38,9 @@ select ppl_con_employee_info.id
     end as valor_a_pagar
 from {{ ref('ppl_int__calc_horas_a_pagar') }}
 join {{ ref('ppl_con_employee_info') }} on ppl_int__calc_horas_a_pagar.conveniaid = ppl_con_employee_info.id
-	and ppl_int__calc_horas_a_pagar.date_ref >= ppl_con_employee_info.hiring_date
+	and ppl_int__calc_horas_a_pagar.date_ref >= date_trunc('month', ppl_con_employee_info.hiring_date)
 	and ppl_int__calc_horas_a_pagar.date_ref <= coalesce(ppl_con_employee_info.dismissal_date, current_date::date)
 join {{ ref('ppl_int__salary_history') }} on ppl_con_employee_info.id = ppl_int__salary_history.id
 	and ppl_int__salary_history."from_date" <= ppl_int__calc_horas_a_pagar.date_ref + interval '25 days'
 	and coalesce(ppl_int__salary_history."to_date", current_date) >= ppl_int__calc_horas_a_pagar.date_ref + interval '25 days'
+	
