@@ -8,6 +8,8 @@
 
 with cte_table as (
     select id
+        , fin_get_detalhe_cv.cod_autorizacao
+        , fin_get_detalhe_cv.nsu_adquirente
         , right('000000'||(fin_get_detalhe_cv.cod_autorizacao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) as nsu
         , valor_transacao
         , valor_comissao_venda
@@ -34,6 +36,8 @@ with cte_table as (
     union all
     
     select movimento_api_codigo
+        , codigo_autorizacao
+        , nsu
         , codigo_transacao
         , valor_original_transacao
         , taxa_intermediacao
@@ -52,10 +56,12 @@ with cte_table as (
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where acquirer = 'pagseguro')
     {%- endif %}
-/*
+
     union all
 
     select record_id
+        , null
+        , null
         , order_id
         , presentment_amout
         , total_fee_amount
@@ -67,6 +73,7 @@ with cte_table as (
         , effective_date
         , projected_disbursement_date
         , 'braintree' as acquirer
+        , 'VALIDAR'
         , py_timestamp::datetime
     from {{ ref('fin_btr_activity_report') }}
     where 1=1
@@ -74,6 +81,5 @@ with cte_table as (
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where acquirer = 'pagseguro')
     {%- endif %}
-*/
 )
 select * from cte_table
