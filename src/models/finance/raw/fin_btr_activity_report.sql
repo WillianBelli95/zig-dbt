@@ -29,4 +29,5 @@ select merchant_account_id
     , adjuster_id
     , total_fee_amount
     , original_record_id
+    , getdate() as py_timestamp
 from {{source('spectrum','lnd_btr_activity_report')}}
