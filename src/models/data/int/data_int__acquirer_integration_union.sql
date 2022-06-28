@@ -63,7 +63,7 @@ with cte_table as (
         , null
         , null
         , order_id
-        , presentment_amout
+        , presentment_amount
         , total_fee_amount
         , number_of_installments
         , null
