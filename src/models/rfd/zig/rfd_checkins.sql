@@ -6,7 +6,7 @@
 	)
 }}
 
-{% set table_id = "md5(userid || placeid || eventid)" %}
+{% set table_id = "md5(userid || eventid)" %}
 
 with cte_table as (
     select *
