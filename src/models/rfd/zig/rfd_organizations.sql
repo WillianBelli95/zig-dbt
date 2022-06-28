@@ -58,6 +58,7 @@ select id
 	, devicefingerprints
 	, case istest when 'true' then true else false end as istest
 	, username
+    , countryid
 	--, reportmails
     , dms_timestamp
 {% if is_column_present(source_schema, source_table, 'op') > 0 %}
