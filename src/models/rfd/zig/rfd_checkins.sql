@@ -6,17 +6,19 @@
 	)
 }}
 
-{% set table_id = "md5(userid || eventid)" %}
+{%- set table_id = "md5(userid || eventid)" -%}
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_zig_checkins' -%}
 
 with cte_table as (
     select *
         , {{ table_id }} as id
         , row_number() over(partition by {{ table_id }} order by dms_timestamp desc) as rnk
-    from {{source('spectrum','lnd_zig_checkins')}}
+    from {{source(source_schema, source_table)}}
     where 1=1
-    {% if is_incremental() %}
-        {% if get_start_run_hour() == 0 %}
-        and (
+    {%- if is_incremental() %}
+        {%- if get_start_run_hour() == 0 %}
+        and ((
             partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
@@ -28,13 +30,13 @@ with cte_table as (
             partition_0::int = date_part(year, current_date + interval '1 days')
             and partition_1::int = date_part(month, current_date + interval '1 days')
             and partition_2::int = date_part(day, current_date + interval '1 days')
-        )
-        {% else %}
+        ))
+        {%- else %}
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
-        {% endif %}
-    {% endif %}
+        {%- endif %}
+    {%- endif %}
 )
 select id
     , userid
@@ -47,10 +49,10 @@ select id
     , checkouttime
     , checkoutby
     , dms_timestamp
-{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
+{%- if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
-{% else %}
+{%- else %}
 	, 'I' as op
-{% endif %}
+{%- endif %}
 from cte_table
 where rnk = 1
