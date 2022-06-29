@@ -31,7 +31,7 @@ with cte_table as (
     {% endif -%}
 )
 select modelo
-    , numero_serie
+    , trim(upper(numero_serie)) as numero_serie
     , localizacao
     , polo
     , tipo_de_local

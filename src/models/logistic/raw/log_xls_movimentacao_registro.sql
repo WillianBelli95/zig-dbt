@@ -33,11 +33,11 @@ with cte_table as (
     {% endif -%}
     group by file_name
 )
-select original_table.codigo
+select trim(upper(original_table.codigo)) as codigo
     , original_table.origem_id
-    , original_table.origem
+    , trim(upper(original_table.origem)) as origem
     , original_table.destino_id
-    , original_table.destino
+    , trim(upper(original_table.destino)) as destino
     , {{ normalize_null_values('polo', '') }} as polo
     , {{ normalize_null_values('tipo_local', '') }} as tipo_local
     , {{ normalize_null_values("replace(regexp_replace(qtd, '([^0-9])', '', 1, 'ip'), ' ', '0')", 'bigint') }} as qtd
