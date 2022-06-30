@@ -58,3 +58,4 @@ sources:
       - name: lnd_zig_app_post_payments
       - name: lnd_zig_user_app_tokens
       - name: lnd_zig_countries
+      - name: lnd_zig_cards
