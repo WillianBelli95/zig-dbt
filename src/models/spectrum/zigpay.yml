@@ -60,3 +60,4 @@ sources:
       - name: lnd_zig_countries
       - name: lnd_zig_cards
       - name: lnd_zig_general_charges
+      - name: lnd_zig_sms_sents
