@@ -60,6 +60,18 @@ add user guilherme_lucio
 alter group finance
 add user william_kang
 
+alter group finance
+add user patricia_silva
+
+alter group finance
+add user liliane_santos
+
+alter group finance
+add user vitoria_rodrigues
+
+alter group finance
+add user guilherme_oliveira
+
 
 create group developers
 

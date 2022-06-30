@@ -59,3 +59,4 @@ sources:
       - name: lnd_zig_user_app_tokens
       - name: lnd_zig_countries
       - name: lnd_zig_cards
+      - name: lnd_zig_general_charges

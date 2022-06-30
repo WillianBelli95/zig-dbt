@@ -52,3 +52,11 @@ create user vitor_souza with password 'Zigpay123';
 create user guilherme_lucio with password 'Zigpay123';
 
 create user william_kang with password 'Zigpay123';
+
+create user patricia_silva with password 'Zigpay123';
+
+create user liliane_santos with password 'Zigpay123';
+
+create user vitoria_rodrigues with password 'Zigpay123';
+
+create user guilherme_oliveira with password 'Zigpay123';
