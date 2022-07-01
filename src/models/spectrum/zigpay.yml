@@ -61,3 +61,5 @@ sources:
       - name: lnd_zig_cards
       - name: lnd_zig_general_charges
       - name: lnd_zig_sms_sents
+      - name: lnd_zig_financial_facts
+      - name: lnd_zig_financial_fact_types
