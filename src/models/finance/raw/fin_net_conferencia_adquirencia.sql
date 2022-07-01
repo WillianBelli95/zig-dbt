@@ -40,6 +40,8 @@ with cte_table as (
 )
 select
 	dbt_id
+	, id
+	, tabela
 	, {{ normalize_null_values('datareferencia', 'datetime') }} as datareferencia
 	, {{ normalize_null_values('codigooperacao', 'int') }} as codigooperacao
 	, tipo
