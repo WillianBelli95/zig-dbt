@@ -1,7 +1,7 @@
 {{
 	config(
-        enabled=false,
-		materialized="table"
+        enabled=true,
+		materialized="incremental"
 	)
 }}
 
@@ -17,6 +17,9 @@ with cte_table as (
         , row_number() over(partition by {{ table_id }} order by _airbyte_emitted_at desc) as rnk
     from {{source('spectrum','lnd_zig_buyers')}}
     where 1=1
+    {% if is_incremental() %}
+        where _airbyte_emitted_at > (select max(_airbyte_emitted_at) from {{ this }}) 
+    {% endif %}
 )
 select zigid
     , userid
