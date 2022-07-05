@@ -22,6 +22,7 @@ with cte_table as (
             when 'getnet-online' then right('000000'||json_extract_path_text(acquirertransaction, 'credit', 'terminal_nsu', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'credit', 'acquirer_transaction_id', true), 9)
             when 'auttar' then right('000000'||json_extract_path_text(acquirertransaction, 'approvalCode', true), 6) || right('000000000'||json_extract_path_text(acquirertransaction, 'authorizerNsu', true), 9)
             when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'details', 'nsu', true)
+            when 'braintree' then json_extract_path_text(acquirertransaction, 'id', true)
             else null
         end as nsu
         , case acquirer
@@ -30,6 +31,7 @@ with cte_table as (
             when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'credit', 'brand', true), '')
             when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'brand', true), '')
             --when 'ingresse' then json_extract_path_text(acquirertransaction, '', true)
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'cardType', true), '')
             else null
         end as brand
         , case acquirer
@@ -38,6 +40,7 @@ with cte_table as (
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true)
             when 'auttar' then nullif(left(json_extract_path_text(acquirertransaction, 'approvalCode', true), 6), '')
             --when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'processorAuthorizationCode', true), '')
             else null
         end as authorization_code
         , case acquirer
@@ -46,6 +49,7 @@ with cte_table as (
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna bin
             when 'auttar' then nullif(left(json_extract_path_text(acquirertransaction, 'cardNumber', true), 6), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'firstSix', true), '')
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'bin', true), '')
             else null
         end as card_bin
         , case acquirer
@@ -54,6 +58,7 @@ with cte_table as (
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna card_last_digits
             when 'auttar' then nullif(right(json_extract_path_text(acquirertransaction, 'cardNumber', true), 4), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true), '')
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'last4', true), '')
             else null
         end as card_last_digits
         , case acquirer
@@ -68,6 +73,7 @@ with cte_table as (
             --when 'getnet-online' then json_extract_path_text(acquirertransaction, '', true) --nao retorna terminal_serial_number
             when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'terminal', true), '')
             --when 'ingresse' then json_extract_path_text(acquirertransaction, '', true)
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'last4', true), '')
             else null
         end as terminal_serial_number
         , case acquirer
@@ -79,6 +85,7 @@ with cte_table as (
             when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
             when 'auttar' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'sum_up', true), '')::float
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
             else null
         end as amount
         , case acquirer
@@ -87,6 +94,7 @@ with cte_table as (
             --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'document', true), '')
+            --when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
             else null
         end as "document"
         , case acquirer
@@ -95,6 +103,7 @@ with cte_table as (
             --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'name', true), '')
+            when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'customer', 'firstName', true), '') || nullif(json_extract_path_text(acquirertransaction, 'customer', 'lastName', true), '')
             else null
         end as card_holder_name
         , dms_timestamp::datetime as dms_timestamp
