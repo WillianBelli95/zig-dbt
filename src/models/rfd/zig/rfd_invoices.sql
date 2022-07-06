@@ -11,10 +11,12 @@
 
 with cte_table as (
     select *
+        , lead(pdfurl, 1) over(partition by id order by dms_timestamp asc) pdfurl_lead
         , row_number() over(
             partition by id
             order by
-                dms_timestamp desc
+                case when "xml" is null then 1 else 0 end asc
+                , dms_timestamp desc
             {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
                 , case op
                     when 'D' then 1
@@ -60,7 +62,7 @@ select id
     , fiscalprofile
     , issuerrequest
     , "xml"
-    , pdfurl
+    , coalesce(pdfurl, pdfurl_lead) as pdfurl
     , qrcodeurl
     , imgurl
     , cpf
