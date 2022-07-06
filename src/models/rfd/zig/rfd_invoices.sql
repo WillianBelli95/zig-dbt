@@ -11,7 +11,6 @@
 
 with cte_table as (
     select *
-        , lead(pdfurl, 1) over(partition by id order by dms_timestamp asc) pdfurl_lead
         , row_number() over(
             partition by id
             order by
@@ -29,9 +28,9 @@ with cte_table as (
         ) as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
-    {% if is_incremental() %}
-        {% if get_start_run_hour() == 0 %}
-        and (
+    {%- if is_incremental() %}
+        {%- if get_start_run_hour() == 0 %}
+        and ((
             partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
@@ -43,13 +42,13 @@ with cte_table as (
             partition_0::int = date_part(year, current_date + interval '1 days')
             and partition_1::int = date_part(month, current_date + interval '1 days')
             and partition_2::int = date_part(day, current_date + interval '1 days')
-        )
-        {% else %}
+        ))
+        {%- else %}
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
-        {% endif %}
-    {% endif %}
+        {%- endif %}
+    {%- endif %}
 )
 select id
     , mode
@@ -62,7 +61,7 @@ select id
     , fiscalprofile
     , issuerrequest
     , "xml"
-    , coalesce(pdfurl, pdfurl_lead) as pdfurl
+    , pdfurl
     , qrcodeurl
     , imgurl
     , cpf
@@ -77,10 +76,10 @@ select id
     , shouldretrygetxml
     , canceledxml
     , dms_timestamp
-{% if is_column_present(source_schema, source_table, 'op') > 0 %}
+{%- if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
-{% else %}
+{%- else %}
 	, 'I' as op
-{% endif %}
+{%- endif %}
 from cte_table
 where rnk = 1
