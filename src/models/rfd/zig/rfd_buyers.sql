@@ -18,7 +18,7 @@ with cte_table as (
     from {{source('spectrum','lnd_zig_buyers')}}
     where 1=1
     {% if is_incremental() %}
-        where _airbyte_emitted_at > (select max(_airbyte_emitted_at) from {{ this }}) 
+        and _airbyte_emitted_at > (select max(_airbyte_emitted_at) from {{ this }}) 
     {% endif %}
 )
 select zigid
