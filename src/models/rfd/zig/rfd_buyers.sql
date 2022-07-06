@@ -18,7 +18,9 @@ with cte_table as (
     from {{source('spectrum','lnd_zig_buyers')}}
     where 1=1
     {% if is_incremental() %}
-        and _airbyte_emitted_at > (select max(_airbyte_emitted_at) from {{ this }}) 
+        and partition_0::int = date_part(year, current_date)
+        and partition_1::int = date_part(month, current_date)
+        and partition_2::int = date_part(day, current_date)
     {% endif %}
 )
 select zigid
