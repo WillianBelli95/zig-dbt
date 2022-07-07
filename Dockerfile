@@ -16,4 +16,4 @@ WORKDIR $DBT_DIR
 
 COPY src /dbt
 
-CMD ["dbt", "test", "--profiles-dir", "profile"]
+CMD ["dbt", "run", "--profiles-dir", "profile"]
