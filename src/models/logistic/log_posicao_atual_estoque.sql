@@ -3,7 +3,7 @@ with cte_table as (
         , modelo
         , equipamento
         , categoria
-        , adquirencia
+        , propriedade
         , destino
         , polo
         , tipo_local
@@ -25,7 +25,7 @@ with cte_table as (
         , modelo
         , equipamento
         , categoria
-        , adquirencia
+        , propriedade
         , destino
         , polo
         , tipo_local
@@ -43,7 +43,7 @@ with cte_table as (
         , modelo
         , equipamento
         , categoria
-        , adquirencia
+        , propriedade
         , origem
         , polo
         , tipo_local
@@ -61,7 +61,7 @@ select codigo
     , modelo
     , equipamento
     , categoria
-    , adquirencia
+    , propriedade
     , destino as "local"
     , polo
     , tipo_local

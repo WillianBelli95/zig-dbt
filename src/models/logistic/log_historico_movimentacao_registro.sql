@@ -9,7 +9,7 @@ with cte_table as (
         , coalesce(log_classificacao_equipamento.categoria || ' ' || log_classificacao_equipamento.equipamento, 'SEM INFO') as modelo
         , coalesce(log_classificacao_equipamento.categoria, 'SEM INFO') as categoria
         , coalesce(log_classificacao_equipamento.equipamento, 'SEM INFO') as equipamento
-        , coalesce(log_classificacao_equipamento.adquirencia, 'SEM INFO') as adquirencia
+        , coalesce(log_classificacao_equipamento.propriedade, 'SEM INFO') as propriedade
         , upper(log_xls_movimentacao_registro.origem) as origem
         , upper(log_xls_movimentacao_registro.destino) as destino
         , coalesce(log_xls_movimentacao_registro.qtd, 1) as qtd
@@ -25,7 +25,7 @@ with cte_table as (
         , coalesce(log_classificacao_equipamento.categoria || ' ' || log_classificacao_equipamento.equipamento, 'SEM INFO') as modelo
         , coalesce(log_classificacao_equipamento.categoria, 'SEM INFO') as categoria
         , coalesce(log_classificacao_equipamento.equipamento, 'SEM INFO') as equipamento
-        , coalesce(log_classificacao_equipamento.adquirencia, 'SEM INFO') as adquirencia
+        , coalesce(log_classificacao_equipamento.propriedade, 'SEM INFO') as propriedade
         , upper('Carga Inicial') as origem
         , upper(log_xls_carga_inicial_registro.localizacao) as destino
         , coalesce(quantidade, 1) as qtd
