@@ -25,6 +25,9 @@ seeds:
     people:
       enabled: true
       schema: people
+    cs:
+      enabled: true
+      schema: cs
 
 models:
   default:
