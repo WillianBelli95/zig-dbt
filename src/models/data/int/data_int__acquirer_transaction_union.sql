@@ -57,6 +57,5 @@ select dbt_id as id
 from {{ ref('fin_net_conferencia_adquirencia') }}
 where 1=1
 {% if is_incremental() %}
-    -- this filter will only be applied on an incremental run
     and dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'net') 
 {% endif %}

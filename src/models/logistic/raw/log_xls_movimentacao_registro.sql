@@ -33,7 +33,7 @@ with cte_table as (
     {% endif -%}
     group by file_name
 )
-select replace(trim(upper(original_table.codigo)), '\'', '') as codigo
+select translate(replace(trim(upper(original_table.codigo)), '\'', ''), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as codigo
     , original_table.origem_id
     , trim(upper(original_table.origem)) as origem
     , original_table.destino_id

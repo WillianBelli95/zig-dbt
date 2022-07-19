@@ -18,6 +18,7 @@ with cte_table as (
         , cod_terminal
         , left(numero_cartao, 6) as cartao_bin
         , right(numero_cartao, 4) as cartao_holder
+        , null as tipo_evento
         , dt_transacao
         , dt_pagamento
         , 'getnet' as acquirer
@@ -46,6 +47,7 @@ with cte_table as (
         , numero_serie_leitor
         , cartao_bin
         , cartao_holder
+        , tipo_evento
         , data_inicial_transacao
         , data_prevista_pagamento
         , 'pagseguro' as acquirer
@@ -68,6 +70,7 @@ with cte_table as (
         , number_of_installments
         , null
         , merchant_account_id
+        , null
         , null
         , null
         , effective_date
