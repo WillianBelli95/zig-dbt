@@ -65,3 +65,4 @@ sources:
       - name: lnd_zig_financial_fact_types
       - name: lnd_zig_bank_accounts
       - name: lnd_zig_antifraud_order
+      - name: lnd_zig_promotion_uses

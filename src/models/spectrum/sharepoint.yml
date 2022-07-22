@@ -18,4 +18,5 @@ sources:
       - name: lnd_xls_pipe_eventos_novo
       - name: lnd_xls_plano_operacional
       - name: lnd_xls_posicao_terminais
+      - name: lnd_xls_planejamento_operacoes
       
