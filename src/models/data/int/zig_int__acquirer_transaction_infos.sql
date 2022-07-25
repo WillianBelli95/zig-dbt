@@ -159,6 +159,7 @@ select cte_table.acquirertransactionid
     , {{ normalize_null_values('cte_table.card_holder_name', '') }} as card_holder_name
     , cte_transacoes.value as amount
     , case when cte_table.nsu = '000000000000000' then true else false end as is_error
+    , cte_transacoes.tipo
     , cte_table.dms_timestamp
 from cte_table
 join cte_transacoes on cte_table.acquirertransactionid = cte_transacoes.acquirertransactionid

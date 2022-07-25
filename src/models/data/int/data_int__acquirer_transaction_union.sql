@@ -22,6 +22,7 @@ select acquirertransactionid as id
     , card_holder_name
     , amount
     , is_error
+    , tipo as "type"
     , dms_timestamp
     , 'zig' as system_origin
 from {{ ref('zig_int__acquirer_transaction_infos') }}
@@ -52,6 +53,7 @@ select dbt_id as id
     , null as card_holder_name
     , valor as amount
     , false is_error
+    , 'TO-DO' as "type"
     , dms_timestamp
     , 'net' as system_origin
 from {{ ref('fin_net_conferencia_adquirencia') }}
