@@ -49,6 +49,6 @@ select id
         when lag("date", 1) over(partition by id order by py_timestamp asc) is null then '2010-01-01'::date
         else "date"
     end as from_date
-    , lead("date", 1) over(partition by id order by py_timestamp asc) as to_date
+    , lead("date", 1) over(partition by id order by py_timestamp asc) - interval '1 days' as to_date
 from cte_table
 where rnk = 1
