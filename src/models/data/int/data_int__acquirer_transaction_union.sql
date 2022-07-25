@@ -20,7 +20,7 @@ select acquirertransactionid as id
     , terminal_serial_number
     , document
     , card_holder_name
-    , amount
+    , amount::float / 100 as amount
     , is_error
     , tipo as "type"
     , dms_timestamp
