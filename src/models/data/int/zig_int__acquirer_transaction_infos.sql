@@ -110,24 +110,55 @@ with cte_table as (
     from {{ ref('rfd_acquirer_transactions') }}
     where 1=1
     {% if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }}) 
+        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }})
     {% endif %}
 )
-select acquirertransactionid
-    , placeid
-    , eventid 
-    , userid 
-    , acquirer 
-    , "date"
-    , hassucceded
-    , {{ normalize_null_values('nsu', '') }} as nsu
-    , {{ normalize_null_values('brand', '') }} as brand
-    , {{ normalize_null_values('card_bin', '') }} as card_bin
-    , {{ normalize_null_values('card_last_digits', '') }} as card_last_digits
-    , {{ normalize_null_values('terminal_serial_number', '') }} as terminal_serial_number
-    , {{ normalize_null_values('document', '') }} as document
-    , {{ normalize_null_values('card_holder_name', '') }} as card_holder_name
-    , amount
-    , case when nsu = '000000000000000' then true else false end as is_error
-    , dms_timestamp
+, cte_transacoes as (
+	select rfd_credit_authorizations.acquirertransactionid
+		, rfd_credit_authorizations.placeId	
+		, rfd_credit_authorizations.eventId
+		, rfd_credit_authorizations.userId
+		, 'app' as tipo
+		, coalesce(rfd_credit_authorizations.value, 0) as value
+	from {{ ref('rfd_credit_authorizations') }} as rfd_credit_authorizations
+	join cte_table on cte_table.acquirertransactionid = rfd_credit_authorizations.acquirertransactionid
+	union all 	
+	select rfd_card_machine_transactions.acquirer_internalid as acquirertransactionid
+		, rfd_card_machine_transactions.placeId	
+		, rfd_card_machine_transactions.eventId
+		, rfd_card_machine_transactions.userId
+		, rfd_card_machine_transactions."method"
+		, coalesce(rfd_card_machine_transactions.value, 0)
+	from {{ ref('rfd_card_machine_transactions') }} as rfd_card_machine_transactions
+	join cte_table on cte_table.acquirertransactionid = rfd_card_machine_transactions.acquirer_internalid
+	union all
+	select rfd_app_post_payments.acquirertransactionid
+		, rfd_events.placeId	
+		, rfd_app_post_payments.eventid 
+		, rfd_app_post_payments.userId
+		, 'app'
+		, coalesce(rfd_app_post_payments.value,0) as value
+	from {{ ref('rfd_app_post_payments') }} as rfd_app_post_payments
+    join cte_table on cte_table.acquirertransactionid = rfd_app_post_payments.acquirertransactionid
+	join {{ ref('rfd_events') }} as rfd_events
+		on rfd_app_post_payments.eventid = rfd_events.id
+)
+select cte_table.acquirertransactionid
+    , cte_table.placeid
+    , cte_table.eventid 
+    , cte_table.userid 
+    , cte_table.acquirer 
+    , cte_table."date"
+    , cte_table.hassucceded
+    , {{ normalize_null_values('cte_table.nsu', '') }} as nsu
+    , {{ normalize_null_values('cte_table.brand', '') }} as brand
+    , {{ normalize_null_values('cte_table.card_bin', '') }} as card_bin
+    , {{ normalize_null_values('cte_table.card_last_digits', '') }} as card_last_digits
+    , {{ normalize_null_values('cte_table.terminal_serial_number', '') }} as terminal_serial_number
+    , {{ normalize_null_values('cte_table.document', '') }} as document
+    , {{ normalize_null_values('cte_table.card_holder_name', '') }} as card_holder_name
+    , cte_transacoes.value as amount
+    , case when cte_table.nsu = '000000000000000' then true else false end as is_error
+    , cte_table.dms_timestamp
 from cte_table
+join cte_transacoes on cte_table.acquirertransactionid = cte_transacoes.acquirertransactionid
