@@ -5,7 +5,7 @@
 	)
 }}
 
-{%- set custom_values_array_count = [1, 2, 3, 4, 5, 6] -%}
+{%- set custom_values_array_count = [0, 1, 2, 3, 4, 5] -%}
 {% set custom_values_array_keys = [
     ['625eff8c74fc44001739c325', 'previsao', 'text'],
     ['625eb60b489725000cb6d965', 'tipo_negocio', 'text'],
