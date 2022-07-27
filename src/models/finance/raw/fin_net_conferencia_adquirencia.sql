@@ -15,7 +15,7 @@ with cte_table as (
         , rank() over(partition by "datareferencia" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
     where 1=1
-		and id <> 'nan'
+		and id <> 'nan' and id <> 'None'
     {%- if is_incremental() %}
         {%- if get_start_run_hour() == 0 %}
         and ((
