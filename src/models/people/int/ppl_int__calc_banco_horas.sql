@@ -8,7 +8,7 @@ select conveniaid
 	, date_ref
 	, saldo_extra_mes
 	, saldo_banco_mes
-	, coalesce(sum(saldo_banco_mes) over(
+	, coalesce(sum(case when saldo_banco_mes < 0 then 0 else saldo_banco_mes end) over(
 			partition by conveniaid
 			order by date_ref asc
 			rows between 4 preceding and 4 preceding
