@@ -28,6 +28,7 @@ with base_table as (
 	join {{ ref('ppl_con_employee_info') }} on ppl_ptm_employees.nis = ppl_con_employee_info.pis
 	where 1=1
 		and coalesce(ppl_con_employee_info.dismissal_date, current_date::date) > date_ref
+		and not ppl_ptm_work_days.is_deleted
 	group by 1, 2, 3, 4
 )
 select id as conveniaid, date_ref, month_ref, year_ref, date_from, date_to
