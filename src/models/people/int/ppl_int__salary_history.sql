@@ -1,10 +1,3 @@
-{{
-	config(
-		materialized="incremental",
-		unique_key="dms_id"
-	)
-}}
-
 {%- set dms_id = 'md5(id || salary)' -%}
 
 with cte_table as (
