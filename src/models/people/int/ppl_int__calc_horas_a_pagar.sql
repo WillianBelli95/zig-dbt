@@ -10,9 +10,19 @@ with cte_ajustes_calc as (
 				else 0
 		end as horas_ajuste_futuro
 		, case
-				when saldo_banco_acum_ult_4_meses < 0 and saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes > 0 then saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes
-				when saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes < 0 then saldo_banco_M4 + saldo_extra_mes
-				else 0
+			when saldo_banco_acum_ult_4_meses < 0
+			and saldo_extra_mes + saldo_banco_M4 + saldo_banco_acum_ult_4_meses + coalesce(lag(saldo_extra_mes, 1) over(partition by conveniaid order by date_ref asc), 0) > 0
+				then
+					case
+						when -(saldo_banco_acum_ult_4_meses + coalesce(lag(saldo_extra_mes, 1) over(partition by conveniaid order by date_ref asc), 0)) > 0
+							then -(saldo_banco_acum_ult_4_meses + coalesce(lag(saldo_extra_mes, 1) over(partition by conveniaid order by date_ref asc), 0))
+						else 0
+					end
+			when saldo_banco_acum_ult_4_meses < 0 and saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes > 0
+				then saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes
+			when saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes < 0
+				then saldo_banco_M4 + saldo_extra_mes
+			else 0
 		end as horas_acum_ult_4_meses_ajuste_futuro
 		, case
 				when saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes < 0 then saldo_banco_M4 + saldo_extra_mes + saldo_banco_mes
