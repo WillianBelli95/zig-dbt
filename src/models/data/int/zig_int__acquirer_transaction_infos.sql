@@ -11,7 +11,7 @@ with cte_table as (
         , eventid 
         , userid 
         , acquirer 
-        , "date"
+        , "date" - interval '3 hours' as "date"
         , hassucceded
         , case acquirer
             when 'pagseguro' then coalesce(
@@ -119,7 +119,7 @@ with cte_table as (
 		, rfd_credit_authorizations.eventId
 		, rfd_credit_authorizations.userId
 		, 'app' as tipo
-		, coalesce(rfd_credit_authorizations.value, 0) as value
+		, coalesce(rfd_credit_authorizations.value, 0)::float / 100 as value
 	from {{ ref('rfd_credit_authorizations') }} as rfd_credit_authorizations
 	join cte_table on cte_table.acquirertransactionid = rfd_credit_authorizations.acquirertransactionid
 	union all 	
@@ -128,7 +128,7 @@ with cte_table as (
 		, rfd_card_machine_transactions.eventId
 		, rfd_card_machine_transactions.userId
 		, rfd_card_machine_transactions."method"
-		, coalesce(rfd_card_machine_transactions.value, 0)
+		, coalesce(rfd_card_machine_transactions.value, 0)::float / 100
 	from {{ ref('rfd_card_machine_transactions') }} as rfd_card_machine_transactions
 	join cte_table on cte_table.acquirertransactionid = rfd_card_machine_transactions.acquirer_internalid
 	union all
@@ -137,7 +137,7 @@ with cte_table as (
 		, rfd_app_post_payments.eventid 
 		, rfd_app_post_payments.userId
 		, 'app'
-		, coalesce(rfd_app_post_payments.value,0) as value
+		, coalesce(rfd_app_post_payments.value,0)::float / 100 as value
 	from {{ ref('rfd_app_post_payments') }} as rfd_app_post_payments
     join cte_table on cte_table.acquirertransactionid = rfd_app_post_payments.acquirertransactionid
 	join {{ ref('rfd_events') }} as rfd_events

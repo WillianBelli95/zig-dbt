@@ -11,7 +11,7 @@ select acquirertransactionid as id
     , eventid
     , userid
     , acquirer
-    , "date" - interval '3 hours' as "date"
+    , "date"
     , hassucceded
     , nsu
     , brand
@@ -20,7 +20,7 @@ select acquirertransactionid as id
     , terminal_serial_number
     , document
     , card_holder_name
-    , amount::float / 100 as amount
+    , amount
     , is_error
     , tipo as "type"
     , dms_timestamp
