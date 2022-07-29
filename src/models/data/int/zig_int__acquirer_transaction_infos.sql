@@ -157,9 +157,9 @@ select cte_table.acquirertransactionid
     , {{ normalize_null_values('cte_table.terminal_serial_number', '') }} as terminal_serial_number
     , {{ normalize_null_values('cte_table.document', '') }} as document
     , {{ normalize_null_values('cte_table.card_holder_name', '') }} as card_holder_name
-    , cte_transacoes.value as amount
+    , coalesce(cte_transacoes.value, cte_table.amount) as amount
     , case when cte_table.nsu = '000000000000000' then true else false end as is_error
-    , cte_transacoes.tipo
+    , coalesce(cte_transacoes.tipo, 'SEM INFO') as tipo
     , cte_table.dms_timestamp
 from cte_table
-join cte_transacoes on cte_table.acquirertransactionid = cte_transacoes.acquirertransactionid
+left join cte_transacoes on cte_table.acquirertransactionid = cte_transacoes.acquirertransactionid
