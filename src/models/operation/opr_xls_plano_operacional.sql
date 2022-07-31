@@ -1,7 +1,7 @@
 {{
 	config(
 		materialized="table",
-		enable=false
+		enabled=false
 	)
 }}
 
