@@ -186,7 +186,7 @@ with z_events as (
 )
 select
 	total_events.*
-	,device_count.qtd as "Device_quantity"
+	,coalesce(device_count.qtd, 0) as "Device_quantity"
 	,case
 		when device_count.qtd <= 50 then 'P'
 	  when device_count.qtd between 51 and 200 then 'M'
