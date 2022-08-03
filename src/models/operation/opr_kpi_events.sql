@@ -39,7 +39,7 @@ with z_events as (
 ,transacoes_prep as (
 	select
 		codigoevento
-		,md5(case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end) event_id
+		,md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) event_id
 		,'Dia ' || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text as event_name
 		,case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end beginat
 		, max(case (operacao = 'Consumo Cashless') when true then 1 else 0 end) as is_cashless
@@ -122,7 +122,7 @@ with z_events as (
 	group by 1
 	union all
 	select
-		codigoevento::text
+		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
 		,count(distinct terminal)
 	from {{ref('rfd_transacao')}}
 	group by 1
@@ -135,7 +135,7 @@ with z_events as (
 	where "type" = 'waiter'
 	union all
 	select
-		codigoevento::text
+		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
 		,count(distinct operador)
 	from {{ref('rfd_transacao')}}
 	where operacao in ('Compra Ficha', 'Consumo Cashless') and tipo_operacao = 'Operacional'
@@ -164,7 +164,7 @@ with z_events as (
 	group by 1
 	union all
 	select
-		codigoevento::text
+		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
 		,count(distinct operador)
 	from {{ref('rfd_transacao')}}
 	where operacao in ('Recarga', 'Ativação + Recarga')
@@ -178,7 +178,7 @@ with z_events as (
 	where "type" = 'barman'
 	union all
 	select
-		codigoevento::text
+		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
 		,count(distinct pontovenda_id)
 	from {{ref('rfd_transacao')}}
 	where operacao in ('Compra Ficha', 'Consumo Cashless')
