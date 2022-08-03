@@ -35,7 +35,7 @@ with cte_table as (
     from {{ ref('fin_get_detalhe_cv') }}
     where 1=1
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_detalhe_cv')
+        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_detalhe_cv')
     {%- endif %}
 
     union all
