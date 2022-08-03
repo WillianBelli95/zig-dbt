@@ -193,11 +193,11 @@ select
 	  when device_count.qtd between 201 and 600 then 'G'
 	  when device_count.qtd >= 601 then 'MEGA'
 	end "Tamanho_Evento"
-	,waiter_count."count" as "Garçons"
-	,cashier_count."count" as "Caixas"
-	,bar_count."count" as "Bares"
+	,coalesce(waiter_count."count", 0) as "Garçons"
+	,coalesce(cashier_count."count", 0) as "Caixas"
+	,coalesce(bar_count."count", 0) as "Bares"
 from total_events
-join device_count on total_events.event_id = device_count.eventid
-join waiter_count on total_events.event_id = waiter_count.eventid
-join cashier_count on total_events.event_id = cashier_count.eventid
-join bar_count on total_events.event_id = bar_count.eventid  
+left join device_count on total_events.event_id = device_count.eventid
+left join waiter_count on total_events.event_id = waiter_count.eventid
+left join cashier_count on total_events.event_id = cashier_count.eventid
+left join bar_count on total_events.event_id = bar_count.eventid  
