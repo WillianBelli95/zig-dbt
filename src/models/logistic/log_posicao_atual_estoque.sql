@@ -1,3 +1,10 @@
+{{
+    config(
+        tags=["hourly"],
+        enabled=true
+    )
+}}
+
 with cte_table as (
     select codigo
         , modelo

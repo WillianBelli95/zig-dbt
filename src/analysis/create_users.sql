@@ -60,3 +60,5 @@ create user liliane_santos with password 'Zigpay123';
 create user vitoria_rodrigues with password 'Zigpay123';
 
 create user guilherme_oliveira with password 'Zigpay123';
+
+create user gelson_campos with password 'Zigpay123';

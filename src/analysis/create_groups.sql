@@ -72,6 +72,8 @@ add user vitoria_rodrigues
 alter group finance
 add user guilherme_oliveira
 
+alter group finance
+add user gelson_campos
 
 create group developers
 
