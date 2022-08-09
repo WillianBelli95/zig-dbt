@@ -151,6 +151,7 @@ select cte_table.acquirertransactionid
     , cte_table."date"
     , cte_table.hassucceded
     , {{ normalize_null_values('cte_table.nsu', '') }} as nsu
+    , {{ normalize_null_values('cte_table.authorization_code') }} as authorization_code
     , {{ normalize_null_values('cte_table.brand', '') }} as brand
     , {{ normalize_null_values('cte_table.card_bin', '') }} as card_bin
     , {{ normalize_null_values('cte_table.card_last_digits', '') }} as card_last_digits

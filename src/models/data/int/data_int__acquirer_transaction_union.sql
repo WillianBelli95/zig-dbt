@@ -14,6 +14,7 @@ select acquirertransactionid as id
     , "date"
     , hassucceded
     , nsu
+    , authorization_code
     , brand
     , card_bin
     , card_last_digits
@@ -45,6 +46,7 @@ select dbt_id as id
         when 'pagseguro' then transacaoadquirente
         else 'TO-DO'
     end as nsu
+    , codigoautorizacao
     , bandeiracartao as brand
     , null as card_bin
     , ultimosdigitoscartao as card_last_digits

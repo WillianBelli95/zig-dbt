@@ -123,7 +123,16 @@ with cte_table as (
         , cartao_holder
         , 'sem info' as produto
         , Upper(instituicao_financeira) as bandeira
-        , tipo_evento::text
+        , case tipo_evento
+        	when '1' then 'Venda'
+        	when '2' then 'Ajuste a credito'
+        	when '3' then 'Ajuste a debito'
+        	when '4' then 'Saque'
+        	when '5' then 'Chargeback'
+        	when '6' then 'Cancelamento'
+        	when '11' then 'Pre-chargeback'
+        	else 'VALIDAR'
+        end::text as tipo_evento
         , data_inicial_transacao
         , null -- data_prevista_pagamento
         , 'pagseguro' as acquirer
