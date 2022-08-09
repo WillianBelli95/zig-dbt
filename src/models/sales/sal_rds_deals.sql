@@ -57,6 +57,15 @@ select id
     {% for col in custom_values_array_keys -%}
     , {{ normalize_null_values(col[1], col[2]) }} as {{ col[1] }}
     {% endfor -%}
+    , case
+            when json_extract_path_text( deal_source, 'name', true) in  ('Referência | zigpay.com.br','Referência | netpdv.com.br','Tráfego Direto','Referência | serpro.gov.br','Desconhecido','Feiras e Eventos','Redes Sociais','Busca Orgânica | Google') then 'Reativo'
+        	    else 'Proativo'
+                    end as tipold
+    ,case
+            when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
+                else 'BR'
+                end as pais
     , dms_timestamp
+    
 from cte_table
 where rnk = 1
