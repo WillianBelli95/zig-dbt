@@ -85,6 +85,7 @@ select dms_id
     , repasseautomatico
     , modulocontrato
     , PeriodicidadeFaturamento
+    , produto
     , dms_timestamp
 from cte_table
 where rnk = 1
