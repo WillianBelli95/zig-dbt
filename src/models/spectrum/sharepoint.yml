@@ -19,4 +19,5 @@ sources:
       - name: lnd_xls_plano_operacional
       - name: lnd_xls_posicao_terminais
       - name: lnd_xls_planejamento_operacoes
+      - name: lnd_xls_pagamento_equipe_campo
       
