@@ -31,6 +31,7 @@ seeds:
 
 models:
   default:
+    +on_schema_change: 'append_new_columns'
     rfd:
       enabled: true
       materialized: table
