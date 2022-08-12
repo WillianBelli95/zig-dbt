@@ -9,7 +9,9 @@
     'nome_completo',
     'primeiro_nome',
     'aniversario',
-    'genero'
+    'genero',
+	'email',
+	'celular'
 ] -%}
 
 with cte_table as (

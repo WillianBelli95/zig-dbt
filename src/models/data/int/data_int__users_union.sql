@@ -21,6 +21,8 @@ select md5(id || 'zig') as sk_users
         when gender is null then 'Sem Info'
         else 'Validar'
     end as genero
+    , email
+    , phone as celular
     , case isforeign when 'true' then true else false end as estrangeiro
     , 'zig' as sistema
     , dms_timestamp::datetime as dbt_timestamp
@@ -49,6 +51,8 @@ select md5(pessoa_id::text || 'net') as sk_users
         when chrsexo is null then 'Sem Info'
         else 'Validar'
     end as genero
+    , coalesce(vchemail1, vchemail2) as email
+    , coalesce('+55' || sntdddfone1 || vchfone1, '+55' || sntdddfone2 || vchfone2) as celular
 	, false as estrangeiro
     , 'net' as sistema
 	, py_timestamp as dbt_timestamp
