@@ -66,3 +66,6 @@ sources:
       - name: lnd_zig_bank_accounts
       - name: lnd_zig_antifraud_order
       - name: lnd_zig_promotion_uses
+      - name: lnd_zig_pix_charges
+      - name: lnd_zig_pix_uses
+      - name: lnd_zig_pix_payments
