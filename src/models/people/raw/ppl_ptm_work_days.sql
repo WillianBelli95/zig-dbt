@@ -72,6 +72,8 @@ select *
         when employee_id = 1884745 and "date" in ('2022-07-09', '2022-07-10') then true                     --pedido Cantana -> Fabrizzio Barbieri Pedretti
         when employee_id = 2039753 and "date" in ('2022-07-09') then true                                   --pedido Cantana -> Leandro Pereira Rebelo
         when employee_id = 1884756 and "date" in ('2022-07-02') then true                                   --pedido Cantana -> Sabrhina
+        when employee_id = 2040443 and "date" < '2022-08-04' then true                                      --pedido Amanda Carreiro -> Henrique Lemos
+        when employee_id = 2164220 and "date" < '2022-05-22' then true                                      --pedido Amanda Carreiro -> Adrielly Regina
         else false
     end as is_deleted
 from cte_treated_table
