@@ -1,10 +1,37 @@
 {{
 	config(
+		materialized="incremental",
+		unique_key = 'id',
         enabled=true
 	)
 }}
 
-select tipo_registro
+with cte_table as (
+	select *
+		, row_number() over(
+			partition by id
+			order by (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date desc
+		) as rnk
+	from {{source('spectrum','lnd_get_file_type_3')}}
+	where 1=1
+	{%- if is_incremental() %}
+        and ((
+            partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ) or (
+            partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        ))
+    {%- endif %}
+)
+select id::text as id
+	, tipo_registro
 	, cod_ec
 	, num_rv_ajustado
 	, (substring(dt_rv, 5, 4) + '-' + substring(dt_rv, 3, 2) + '-' + substring(dt_rv, 1, 2))::date as dt_rv
@@ -40,4 +67,5 @@ select tipo_registro
 --	, reservado
     , ec::bigint as ec
     , (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date as dt_ref
-from {{source('spectrum','lnd_get_file_type_3')}}
+from cte_table
+where rnk = 1
