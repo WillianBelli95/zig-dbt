@@ -3,7 +3,12 @@
 		materialized="incremental",
         unique_key="dms_id",
 		tags=["hourly"],
-        enabled=true
+        enabled=true,
+        post_hook="delete from {{ this }} where dms_id in (
+            'c0bec743d88be2dfad01a4d521cc74a6f72af5c80bf00d33912c11677277a896',
+            'bd832f4754fde97187842fa03b314519c7f860b03f7eb2f7eba240aea07e63ab',
+            'de003c995b2ab73c12fa0133cae906f43c863fe365c88f40676315b5f7b3a879'
+        )"
 	)
 }}
 
