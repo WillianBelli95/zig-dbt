@@ -8,12 +8,19 @@
 
 {% set dbt_id = 'md5(id || table_origin)' %}
 
-with cte_table as (
-    select id
+with cte_numrv as (
+	select  numero_rv, cod_produto
+	from {{ ref('fin_get_detalhe_rv') }}
+	group by 1, 2
+)
+, cte_table as (
+    select 
+    	id::text
+    	, fin_get_detalhe_cv.cod_ec::text
         , fin_get_detalhe_cv.cod_autorizacao
         , fin_get_detalhe_cv.nsu_adquirente
         , right('000000'||(fin_get_detalhe_cv.cod_autorizacao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) as nsu
-        --, 'adq NET/ZIG' as tipo_adquirencia
+        , left('000000'||(fin_get_detalhe_cv.numero_cartao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) || right('00000000'||(fin_get_detalhe_cv.cod_terminal)::text,8) as nsu_novo         
         , valor_transacao
         , valor_comissao_venda
         , numero_parcelas
@@ -21,30 +28,205 @@ with cte_table as (
         , cod_terminal
         , left(numero_cartao, 6) as cartao_bin
         , right(numero_cartao, 4) as cartao_holder
-        , 'sem info' as Produto
-        , 'sem info' as Bandeira
-        , case status_transacao 
-        	when 'C' then 'Venda'
+       , case cte_numrv.cod_produto  
+        	when '01' then 'Título'
+        	when '02' then 'Convênio'
+        	when '03' then 'Crédito'
+        	when '00' then 'Cupom Eletrônico'
+        	when 'CE' then 'Cupom Eletrônico'
+        	when 'CP' then 'Cupom Papel'
+        	when 'SM' then 'Crédito'
+        	when 'SV' then 'Crédito'
+        	when 'SR' then 'Débito'
+        	when 'SE' then 'Débito'
+        	when 'PV' then 'Pagamento Carnê – Débito'
+        	when 'PM' then 'Pagamento Carnê – Débito'
+        	when 'PE' then 'Pagamento Carnê – Débito'
+        	when 'PR' then 'Pagamento Recorrente'
+        	when 'BM' then 'Crédito'
+        	when 'BV' then 'Crédito'
+        	when 'ED' then 'Débito'
+        	when 'EC' then 'Crédito'
+        	when 'AC' then 'Crédito'
+        	when 'HC' then 'Crédito'
+        	when 'CM' then 'Crediário'
+        	when 'CV' then 'Crediário'
+        	when 'CL' then 'Crediário'
+        	when 'CA' then 'Crediário'
+        	when 'CH' then 'Crediário'
+        end as Produto
+        , case cte_numrv.cod_produto 
+        	when '01' then 'Título'
+        	when '02' then 'Convênio'
+        	when '03' then 'Crédito Digital'
+        	when '00' then 'Cupom Eletrônico'
+        	when 'CE' then 'Cupom Eletrônico'
+        	when 'CP' then 'Cupom Papel'
+        	when 'SM' then 'Mastercard'
+        	when 'SV' then 'Visa'
+        	when 'SR' then 'Mastercard'
+        	when 'SE' then 'Visa Electron'
+        	when 'PV' then 'Carnê Visa Electron'
+        	when 'PM' then 'Carnê Maestro'
+        	when 'PE' then 'Carnê ELO'
+        	when 'PR' then 'Pagamento Recorrente'
+        	when 'BM' then 'BNDES Mastercard'
+        	when 'BV' then 'BNDES Visa'
+        	when 'ED' then 'ELO'
+        	when 'EC' then 'ELO'
+        	when 'AC' then 'AMEX'
+        	when 'HC' then 'HIPERCARD'
+        	when 'CM' then 'Mastercard'
+        	when 'CV' then 'Visa'
+        	when 'CL' then 'ELO'
+        	when 'CA' then 'AMEX'
+        	when 'CH' then 'HIPERCARD'
+        end as Bandeira
+         , case status_transacao       	
+        	when 'C' then 'Venda'        
+        	when 'X' then 'Cancelada'
         	else 'VALIDAR'
         end::text as tipo_evento
         , dt_transacao
         , dt_pagamento
-        , 'getnet' as acquirer
+        , 'getnet' as acquirer        
         ,'fin_get_detalhe_cv' as table_origin
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}
+    join cte_numrv
+        on fin_get_detalhe_cv.num_rv  = cte_numrv.numero_rv 
     where 1=1
     {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_detalhe_cv')
     {%- endif %}
 
     union all
+
+    select 
+    	id as "id"
+    	, fin_get_ajustes.cod_ec::text
+        , null --cod_autorizacao'
+        , fin_get_ajustes.nsu_adquirente
+        , ('000000'::text) || right('000000000'||(fin_get_ajustes.nsu_adquirente)::text,9) as nsu
+        , left(('000000'::text)||(fin_get_ajustes.num_cartao)::text,6) || right('000000000'||(fin_get_ajustes.nsu_adquirente)::text,9) || right('00000000'||(fin_get_ajustes.num_terminal)::text,8) as nsu_novo         
+        , valor_ajuste 
+        , valor_comissao_venda  --valor_comissao_venda
+        , null -- numo_parcelas
+        , null --valor_parcela
+        , num_terminal --cod_terminal
+        , left(num_cartao, 6) as cartao_bin
+        , right(num_cartao, 4) as cartao_holder
+        , case cte_numrv.cod_produto  
+        	when '01' then 'Título'
+        	when '02' then 'Convênio'
+        	when '03' then 'Crédito'
+        	when '00' then 'Cupom Eletrônico'
+        	when 'CE' then 'Cupom Eletrônico'
+        	when 'CP' then 'Cupom Papel'
+        	when 'SM' then 'Crédito'
+        	when 'SV' then 'Crédito'
+        	when 'SR' then 'Débito'
+        	when 'SE' then 'Débito'
+        	when 'PV' then 'Pagamento Carnê – Débito'
+        	when 'PM' then 'Pagamento Carnê – Débito'
+        	when 'PE' then 'Pagamento Carnê – Débito'
+        	when 'PR' then 'Pagamento Recorrente'
+        	when 'BM' then 'Crédito'
+        	when 'BV' then 'Crédito'
+        	when 'ED' then 'Débito'
+        	when 'EC' then 'Crédito'
+        	when 'AC' then 'Crédito'
+        	when 'HC' then 'Crédito'
+        	when 'CM' then 'Crediário'
+        	when 'CV' then 'Crediário'
+        	when 'CL' then 'Crediário'
+        	when 'CA' then 'Crediário'
+        	when 'CH' then 'Crediário'
+        end as Produto
+        , case cte_numrv.cod_produto 
+        	when '01' then 'Título'
+        	when '02' then 'Convênio'
+        	when '03' then 'Crédito Digital'
+        	when '00' then 'Cupom Eletrônico'
+        	when 'CE' then 'Cupom Eletrônico'
+        	when 'CP' then 'Cupom Papel'
+        	when 'SM' then 'Mastercard'
+        	when 'SV' then 'Visa'
+        	when 'SR' then 'Mastercard'
+        	when 'SE' then 'Visa Electron'
+        	when 'PV' then 'Carnê Visa Electron'
+        	when 'PM' then 'Carnê Maestro'
+        	when 'PE' then 'Carnê ELO'
+        	when 'PR' then 'Pagamento Recorrente'
+        	when 'BM' then 'BNDES Mastercard'
+        	when 'BV' then 'BNDES Visa'
+        	when 'ED' then 'ELO'
+        	when 'EC' then 'ELO'
+        	when 'AC' then 'AMEX'
+        	when 'HC' then 'HIPERCARD'
+        	when 'CM' then 'Mastercard'
+        	when 'CV' then 'Visa'
+        	when 'CL' then 'ELO'
+        	when 'CA' then 'AMEX'
+        	when 'CH' then 'HIPERCARD'
+        end as Bandeira
+        , case motivo_ajuste || sinal_ajuste  
+        	when '01+' then 'Ajuste à crédito'
+        	when '01-' then 'Ajuste à débito'
+        	when '02+' then 'Dev. Aluguel'
+        	when '02-' then 'Cobrança Aluguel'
+        	when '03+' then 'Crédito Cancelamento'
+        	when '03-' then 'Débito Cancelamento'
+        	when '04+' then 'Dev. Chargeback '
+        	when '04-' then 'Chargeback'
+        	when '05+' then 'Crédito Recarga Telecom'
+        	when '05-' then 'Débito Recarga Telecom'
+        	when '06+' then 'Crédito Bilhetagem'
+        	when '06-' then 'Débito Bilhetagem'
+        	when '07+' then 'Crédito Consulta Serasa'
+        	when '07-' then 'Débito Consulta Serasa'
+        	when '08+' then 'Crédito Aluguel de verticais'
+        	when '08-' then 'Débito Aluguel de verticais'
+        	when '09+' then 'Crédito Carga e Recarga Cartão Pré Pago'
+        	when '09-' then 'Débito Carga e Recarga Cartão Pré Pago'
+        	when '10+' then 'Crédito Manutenção de Cartão'
+        	when '10-' then 'Débito Manutenção de Cartão'
+        	when '11+' then 'Crédito Venda de Cartão '
+        	when '11-' then 'Débito Venda de Cartão '
+        	when '12+' then 'Crédito Cancelamento com motivo de Estorno'
+        	when '12-' then 'Débito Cancelamento com motivo de Estorno'
+        	when '13+' then 'Crédito Recarga com cartão'
+        	when '13-' then 'Débito Recarga com cartão'
+        	when '14+' then 'Crédito Plataforma Digital'
+        	when '14-' then 'Débito Plataforma Digital'
+        	when '15+' then 'Crédito GetData'
+        	when '15-' then 'Débito GetData'
+        	when '16+' then 'Crédito Reversão de Chargeback'
+        	when '16-' then 'Débito Reversão de Chargeback'        	
+        	else 'VALIDAR'
+        end::text as tipo_evento
+        , dt_transacao_original  --dt_transacao  
+        , dt_pagamento
+        , 'getnet' as acquirer             
+        , 'fin_get_ajustes' as table_origin
+        , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
+    from {{ ref('fin_get_ajustes') }}     
+    join cte_numrv
+        on fin_get_ajustes.num_rv_original  = cte_numrv.numero_rv
+    where 1=1
+    {%- if is_incremental() %}
+        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_ajustes')
+    {%- endif %}
+
+    union all
     
-    select movimento_api_codigo
+    select
+        movimento_api_codigo
+    	, estabelecimento::text
         , codigo_autorizacao
-        , nsu
-        , codigo_transacao
-       -- , 'adq NET/ZIG' as tipo_adquirencia
+        , nsu 
+        , codigo_transacao -- nsu 
+        , null -- nsu_novo
         , valor_original_transacao
         , taxa_intermediacao
         , quantidade_parcela
@@ -52,7 +234,13 @@ with cte_table as (
         , numero_serie_leitor
         , cartao_bin
         , cartao_holder
-        , 'sem info' as produto
+        , case meio_pagamento 
+        when '2' then '2'
+        when '3' then '3'
+        when '4' then '4'
+        when '8' then '8'
+        else 'VALIDAR'
+        end as produto
         , Upper(instituicao_financeira) as bandeira
         , case tipo_evento
         	when '1' then 'Venda'
@@ -62,11 +250,12 @@ with cte_table as (
         	when '5' then 'Chargeback'
         	when '6' then 'Cancelamento'
         	when '11' then 'Pre-chargeback'
+        	when '12' then 'Encerramento Pre-chargeback'
         	else 'VALIDAR'
         end::text as tipo_evento
         , data_inicial_transacao
         , data_prevista_pagamento
-        , 'pagseguro' as acquirer
+        , 'pagseguro' as acquirer        
         , 'fin_pgs_transacional' as table_origin
         , py_timestamp::datetime
     from {{ ref('fin_pgs_transacional') }}
@@ -74,14 +263,60 @@ with cte_table as (
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_pgs_transacional')
     {%- endif %}
+    
+    union all
+
+    select movimento_api_codigo
+    	, estabelecimento::text
+        , codigo_autorizacao
+        , nsu
+        , null -- nsu novo
+        , codigo_transacao        
+        , valor_original_transacao
+        , taxa_intermediacao
+        , quantidade_parcela
+        , valor_parcela
+        , null --numero_serie_leitor
+        , cartao_bin
+        , cartao_holder
+        , case meio_pagamento 
+        when '2' then '2'
+        when '3' then '3'
+        when '4' then '4'
+        when '8' then '8'
+        else 'VALIDAR'
+        end as produto
+        , Upper(instituicao_financeira) as bandeira
+        , case tipo_evento
+        	when '1' then 'Pagamento'
+        	when '2' then 'Ajuste a credito'
+        	when '3' then 'Ajuste a debito'
+        	when '4' then 'Saque'
+        	when '5' then 'Chargeback'
+        	when '6' then 'Cancelamento'
+        	when '11' then 'Chargeback financeiro'
+        	else 'VALIDAR'
+        end::text as tipo_evento
+        , data_inicial_transacao
+        , null -- data_prevista_pagamento
+        , 'pagseguro' as acquirer       
+        , 'fin_pgs_financeiro' as table_origin
+        , py_timestamp::datetime
+    from {{ref('fin_pgs_financeiro')}}
+    where 1=1
+    {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_pgs_financeiro')
+    {%- endif %}
 
     union all
 
-    select record_id
+    select 
+        record_id
+    	, null-- cod_ec
         , null
         , null
         , order_id
-        --, 'adq NET/ZIG' as tipo_adquirencia
+        , null -- nsu novo
         , presentment_amount
         , total_fee_amount
         , number_of_installments
@@ -93,55 +328,18 @@ with cte_table as (
         , Upper(payment_instrument_subtype) as bandeira
         , case record_type 
         	when 'sale' then 'Venda'
-        	when 'refund' then 'Estorno' -- ver qual numero para refund
+        	when 'refund' then 'Estorno' 
         	else 'VALIDAR'
         end::text as tipo_evento   	
         , effective_date
         , projected_disbursement_date
-        , 'braintree' as acquirer
+        , 'braintree' as acquirer        
         ,'fin_btr_activity_report' as table_origin
         , py_timestamp::datetime
     from {{ ref('fin_btr_activity_report') }}
     where 1=1
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_btr_activity_report')
-    {%- endif %}
-
-    union all
-
-    select movimento_api_codigo
-        , codigo_autorizacao
-        , nsu
-        , codigo_transacao
-        --, 'adq NET/ZIG' as tipo_adquirencia
-        , valor_original_transacao
-        , taxa_intermediacao
-        , quantidade_parcela
-        , valor_parcela
-        , null --numero_serie_leitor
-        , cartao_bin
-        , cartao_holder
-        , 'sem info' as produto
-        , Upper(instituicao_financeira) as bandeira
-        , case tipo_evento
-        	when '1' then 'Venda'
-        	when '2' then 'Ajuste a credito'
-        	when '3' then 'Ajuste a debito'
-        	when '4' then 'Saque'
-        	when '5' then 'Chargeback'
-        	when '6' then 'Cancelamento'
-        	when '11' then 'Pre-chargeback'
-        	else 'VALIDAR'
-        end::text as tipo_evento
-        , data_inicial_transacao
-        , null -- data_prevista_pagamento
-        , 'pagseguro' as acquirer
-        , 'fin_pgs_financeiro' as table_origin
-        , py_timestamp::datetime
-    from {{ref('fin_pgs_financeiro')}}
-    where 1=1
-    {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_pgs_financeiro')
     {%- endif %}
 )
 select *
