@@ -24,6 +24,7 @@ select acquirertransactionid as id
     , amount
     , is_error
     , tipo as "type"
+    , null as "operacao"
     , dms_timestamp
     , 'zig' as system_origin
 from {{ ref('zig_int__acquirer_transaction_infos') }}
@@ -56,6 +57,7 @@ select dbt_id as id
     , valor as amount
     , false is_error
     , 'TO-DO' as "type"
+    , Operacao
     , dms_timestamp
     , 'net' as system_origin
 from {{ ref('fin_net_conferencia_adquirencia') }}

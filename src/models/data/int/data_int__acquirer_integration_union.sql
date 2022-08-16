@@ -12,15 +12,18 @@ with cte_numrv as (
 	select  numero_rv, cod_produto
 	from {{ ref('fin_get_detalhe_rv') }}
 	group by 1, 2
-)
-, cte_table as (
+) , cte_num_serie as (
+	select codigo_transacao, numero_serie_leitor
+	from {{ ref('fin_pgs_transacional') }}
+	group by 1,2
+), cte_table as (
     select 
-    	id::text
+    	id as "id"
     	, fin_get_detalhe_cv.cod_ec::text
         , fin_get_detalhe_cv.cod_autorizacao
         , fin_get_detalhe_cv.nsu_adquirente
         , right('000000'||(fin_get_detalhe_cv.cod_autorizacao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) as nsu
-        , left('000000'||(fin_get_detalhe_cv.numero_cartao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) || right('00000000'||(fin_get_detalhe_cv.cod_terminal)::text,8) as nsu_novo         
+        , left(right('000000'||(fin_get_detalhe_cv.numero_cartao)::text,4),4) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) || right('00000000'||(fin_get_detalhe_cv.cod_terminal)::text,8) as chave_concil      
         , valor_transacao
         , valor_comissao_venda
         , numero_parcelas
@@ -108,7 +111,7 @@ with cte_numrv as (
         , null --cod_autorizacao'
         , fin_get_ajustes.nsu_adquirente
         , ('000000'::text) || right('000000000'||(fin_get_ajustes.nsu_adquirente)::text,9) as nsu
-        , left(('000000'::text)||(fin_get_ajustes.num_cartao)::text,6) || right('000000000'||(fin_get_ajustes.nsu_adquirente)::text,9) || right('00000000'||(fin_get_ajustes.num_terminal)::text,8) as nsu_novo         
+        , left(right(('000000'::text)||(fin_get_ajustes.num_cartao)::text,4),4) || right('000000000'||(fin_get_ajustes.nsu_adquirente)::text,9) || right('00000000'||(fin_get_ajustes.num_terminal)::text,8) as chave_concil      
         , valor_ajuste 
         , valor_comissao_venda  --valor_comissao_venda
         , null -- numo_parcelas
@@ -226,7 +229,7 @@ with cte_numrv as (
         , codigo_autorizacao
         , nsu 
         , codigo_transacao -- nsu 
-        , null -- nsu_novo
+        , (cartao_bin) || (nsu) ||(numero_serie_leitor)
         , valor_original_transacao
         , taxa_intermediacao
         , quantidade_parcela
@@ -235,10 +238,15 @@ with cte_numrv as (
         , cartao_bin
         , cartao_holder
         , case meio_pagamento 
-        when '2' then '2'
-        when '3' then '3'
-        when '4' then '4'
-        when '8' then '8'
+		when '0' then 'Operacao conta pagseguro'
+		when '1' then 'Debito online'
+        when '2' then 'Boleto'
+        when '3' then 'Cartao de credito'
+        when '4' then 'Saldo'
+		when '7' then 'Deposito em conta'
+		when '8' then 'Cartao de debito'
+		when '9' then 'Debito automatico em conta'
+        when '11' then 'Pix'
         else 'VALIDAR'
         end as produto
         , Upper(instituicao_financeira) as bandeira
@@ -270,20 +278,25 @@ with cte_numrv as (
     	, estabelecimento::text
         , codigo_autorizacao
         , nsu
-        , null -- nsu novo
-        , codigo_transacao        
+        , (cartao_bin) || (nsu) ||(numero_serie_leitor)
+        , fin_pgs_financeiro.codigo_transacao        
         , valor_original_transacao
         , taxa_intermediacao
         , quantidade_parcela
         , valor_parcela
-        , null --numero_serie_leitor
+        , cte_num_serie.numero_serie_leitor 
         , cartao_bin
         , cartao_holder
         , case meio_pagamento 
-        when '2' then '2'
-        when '3' then '3'
-        when '4' then '4'
-        when '8' then '8'
+    	when '0' then 'Operacao conta pagseguro'
+		when '1' then 'Debito online'
+        when '2' then 'Boleto'
+        when '3' then 'Cartao de credito'
+        when '4' then 'Saldo'
+		when '7' then 'Deposito em conta'
+		when '8' then 'Cartao de debito'
+		when '9' then 'Debito automatico em conta'
+        when '11' then 'Pix'
         else 'VALIDAR'
         end as produto
         , Upper(instituicao_financeira) as bandeira
@@ -303,6 +316,8 @@ with cte_numrv as (
         , 'fin_pgs_financeiro' as table_origin
         , py_timestamp::datetime
     from {{ref('fin_pgs_financeiro')}}
+	left join cte_num_serie
+	on fin_pgs_financeiro.codigo_transacao = cte_num_serie.codigo_transacao
     where 1=1
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_pgs_financeiro')
