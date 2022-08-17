@@ -19,9 +19,9 @@ select
 	end::date as data_envio
 	, nome_do_prestador
 	, pix
-	, "código_do_evento" as codigo_evento
-	, "evento/place"  as evento_or_place
-	, "cliente/organização" as organizacao
+	, codigo_do_evento as codigo_evento
+	, evento_place  as evento_or_place
+	, cliente_organizacao as organizacao
 	, produto
 	, polo
 	, case
@@ -32,10 +32,10 @@ select
 		else {{ normalize_null_values('data_evento', '') }}
 	end::date as data_evento
 	, nullif(replace(replace(upper(hr_de_chegada), 'X', ''), 'NULL', ''), '') as hr_de_chegada
-	, nullif(replace(replace(upper("hr_de_saída"), 'X', ''), 'NULL', ''), '') as "hr_de_saida"
+	, nullif(replace(replace(upper(hr_de_saida), 'X', ''), 'NULL', ''), '') as hr_de_saida
 	, nullif(replace(replace(upper(ttl_de_horas), 'X', ''), 'NULL', ''), '') as ttl_de_horas
 	, categoria_despesa
-	, "descrição" as descricao
+	, descricao as descricao
 	, nullif(replace(pagador, 'null', ''), '') as pagador
 	, {{normalize_null_values('valor', 'float') }} as valor
 	, ano
