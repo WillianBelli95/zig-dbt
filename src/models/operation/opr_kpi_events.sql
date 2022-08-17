@@ -76,7 +76,7 @@ with z_events as (
 )
 ,total_events as (
 	select
-		polo
+		trim(polo) as polo
 		,organization_id
 		,upper(organization_name) as organization_name
 		,place_id
