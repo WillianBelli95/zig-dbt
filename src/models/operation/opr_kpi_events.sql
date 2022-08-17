@@ -18,7 +18,7 @@ with z_events as (
 		,rfd_events.name as event_name
 		,(rfd_events.beginat - interval '3 hours')::date as beginat
 		,'PRODUTO Z' as system_origin
-		,coalesce((select 1 from {{ref('rfd_transactions')}} where rfd_transactions.eventid = rfd_events.id and "source" = 'cashless' limit 1) = 1, false) is_cashless -- true
+		,coalesce((select 1 from {{ref('rfd_transactions')}} where rfd_transactions.eventid = rfd_events.id and "source" in ('cashless', 'zigQrcode') limit 1) = 1, false) is_cashless -- true
 		,coalesce((select 1 from {{ref('rfd_transactions')}} where rfd_transactions.eventid = rfd_events.id and "source" = 'ficha' limit 1) = 1, false) is_ficha -- true
 	from {{ref('rfd_organizations')}}
 	join {{ref('rfd_places')}} on rfd_organizations.id = rfd_places.organizationid
@@ -35,7 +35,7 @@ with z_events as (
 		and rfd_events.transactionscount > 0
 		and rfd_events.beginat >= '2022-01-01'::date + interval '3 hours'
 		and upper(rfd_countries.name) in ('BRAZIL')
-		and rfd_organizations.id not in ('df73bf55-50cf-48fe-8665-c2fc29acd810'))
+		and rfd_organizations.id not in ('df73bf55-50cf-48fe-8665-c2fc29acd810', '2c615500-3b67-4d46-bc06-9ee4ca520136', '6eac49c1-89ec-4b4e-a5f9-75fd2fdf8cd9'))
 ,transacoes_prep as (
 	select
 		codigoevento
@@ -96,6 +96,7 @@ with z_events as (
 ,seller_list as (
 	select rfd_employees.id as employee_id
 		, rfd_employees."name"
+		, rfd_employees."role"
 		, coalesce(rfd_employee_roles."permissions", rfd_employees."permissions") as "permissions"
 	from {{ref('rfd_employees')}}
 	left join {{ref('rfd_employee_roles')}} on rfd_employees."role" = rfd_employee_roles.id
@@ -105,6 +106,7 @@ with z_events as (
 		case
 			when seller_list."permissions" ilike '%deliveryproduct%' and seller_list."permissions" ilike '%sellproduct%' then 'barman'
 			when seller_list."permissions" ilike '%sellproduct%' then 'waiter'
+			when seller_list."role" ilike '%vipwaiter%' then 'both'
 		end as "type",
 		count(distinct seller_list.employee_id) as num_seller
 	from seller_list
@@ -122,32 +124,29 @@ with z_events as (
 	group by 1
 	union all
 	select
-		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
-		,count(distinct terminal)
-	from {{ref('rfd_transacao')}}
+		transacoes_prep.event_id
+		,count(distinct rfd.rfd_transacao.terminal)
+	from transacoes_prep
+	join {{ref('rfd_transacao')}} on transacoes_prep.codigoevento = rfd_transacao.codigoevento 
 	group by 1
 )
-,waiter_count as (
+,consumption_count as (
 	select
 		eventid
 		,num_seller as "count"
 	from seller_count
-	where "type" = 'waiter'
+	where "type" in ('waiter', 'barman')
 	union all
 	select
-		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
-		,count(distinct operador)
-	from {{ref('rfd_transacao')}}
-	where operacao in ('Compra Ficha', 'Consumo Cashless') and tipo_operacao = 'Operacional'
+		transacoes_prep.event_id
+		,count(distinct rfd.rfd_transacao.operador)
+	from transacoes_prep
+	join {{ref('rfd_transacao')}} on transacoes_prep.codigoevento = rfd_transacao.codigoevento 
+	where rfd_transacao.operacao in ('Compra Ficha', 'Consumo Cashless') and rfd.rfd_transacao.tipo_operacao = 'Operacional'
 	group by 1--> barman // garçom
 )
-,cashier_count as (
-	-- contagem caixa produto z
+,cashier_count_z as (
 	select
-		eventid
-		,sum("count") as "count"
-	from(
-		select
 			eventid
 			,count(distinct authorid)
 		from {{ref('rfd_recharges')}}
@@ -160,28 +159,49 @@ with z_events as (
 		from {{ref('rfd_post_payments')}}
 		where payments_method not in ('Bonus')
 		group by 1-- pós pago
-	)
-	group by 1
-	union all
+)
+,cashier_sum_z as (
 	select
-		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
-		,count(distinct operador)
-	from {{ref('rfd_transacao')}}
-	where operacao in ('Recarga', 'Ativação + Recarga')
+		eventid
+		,sum("count") as "count"
+	from cashier_count_z
 	group by 1
 )
-,bar_count as (
+,tickets_count_z as (
+	select
+		eventid
+		,count(distinct sellerid)
+	from {{ref('rfd_transactions')}} where type = 'Entrance'
+	group by 1
+)
+,cashier_count as (
+select
+		cashier_sum_z.eventid
+		,cashier_sum_z."count" - tickets_count_z."count" as "count"
+	from cashier_sum_z
+	join tickets_count_z on cashier_sum_z.eventid = tickets_count_z.eventid
+	union all
+	select
+		transacoes_prep.event_id
+		,count(distinct rfd.rfd_transacao.operador)
+	from transacoes_prep
+	join {{ref('rfd_transacao')}} on transacoes_prep.codigoevento = rfd_transacao.codigoevento 
+	where rfd_transacao.operacao in ('Recarga', 'Ativação + Recarga')
+	group by 1
+)	
+,both_count as (
 	select
 		eventid
 		,num_seller as "count"
 	from seller_count
-	where "type" = 'barman'
+	where "type" = 'both'
 	union all
 	select
-		md5(codigoevento || case when date_part('hour', rfd_transacao.data_realizacao) < 8 then rfd_transacao.data_realizacao::date - interval '1 days' else rfd_transacao.data_realizacao::date end::text) as eventid
-		,count(distinct pontovenda_id)
-	from {{ref('rfd_transacao')}}
-	where operacao in ('Compra Ficha', 'Consumo Cashless')
+		transacoes_prep.event_id
+		,0 as "count"
+	from transacoes_prep
+	join {{ref('rfd_transacao')}} on transacoes_prep.codigoevento = rfd_transacao.codigoevento
+	where rfd_transacao.operacao in ('Compra Ficha', 'Consumo Cashless')
 	group by 1
 )
 select
@@ -193,11 +213,11 @@ select
 	  when device_count.qtd between 201 and 600 then 'G'
 	  when device_count.qtd >= 601 then 'MEGA'
 	end "Tamanho_Evento"
-	,coalesce(waiter_count."count", 0) as "Garçons"
+	,coalesce(consumption_count."count", 0) as "Consumo"
 	,coalesce(cashier_count."count", 0) as "Caixas"
-	,coalesce(bar_count."count", 0) as "Bares"
+	,coalesce(both_count."count", 0) as "Ambos"
 from total_events
 left join device_count on total_events.event_id = device_count.eventid
-left join waiter_count on total_events.event_id = waiter_count.eventid
+left join consumption_count on total_events.event_id = consumption_count.eventid
 left join cashier_count on total_events.event_id = cashier_count.eventid
-left join bar_count on total_events.event_id = bar_count.eventid  
+left join both_count on total_events.event_id = both_count.eventid
