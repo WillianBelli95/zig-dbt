@@ -15,6 +15,8 @@ select
 			then right('20' || split_part(data_envio, '/', 3), 4) || '-' || right('0' || split_part(data_envio, '/', 2), 2) || '-' || right('0' || split_part(data_envio, '/', 1), 2)
 		when position('.' in data_envio) > 0
 			then null
+		when data_envio ilike '%null%'
+			then null
 		else {{ normalize_null_values('data_envio', '') }}
 	end::date as data_envio
 	, nome_do_prestador
@@ -28,6 +30,8 @@ select
 		when position('/' in data_evento) > 0
 			then right('20' || split_part(data_evento, '/', 3), 4) || '-' || right('0' || split_part(data_evento, '/', 2), 2) || '-' || right('0' || split_part(data_evento, '/', 1), 2)
 		when position('.' in data_evento) > 0
+			then null
+		when data_evento ilike '%null%'
 			then null
 		else {{ normalize_null_values('data_evento', '') }}
 	end::date as data_evento
