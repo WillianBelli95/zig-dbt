@@ -53,6 +53,7 @@ select id
     , createdby
     , case isdeleted when 'true' then true else false end as isdeleted
     , "name"
+    , countryid
     , dms_timestamp
 {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
