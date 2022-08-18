@@ -1,3 +1,9 @@
+{{
+  config(
+    tags=["daily"]
+  )
+}}
+
 with cte_integration as (
 	select nsu, dt_transacao::date as dt_transacao, produto, valor_transacao, acquirer, cod_terminal, chave_concil
 	from {{ ref('data_int__acquirer_integration_union') }}
@@ -13,7 +19,6 @@ cte_transaction as (
 	where 1=1
 		and data_int__acquirer_transaction_union.nsu is not null
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
-		and eventid = '7ccd079e-df64-4617-b9bd-acfe3f02fd48'
 		and hassucceded
 	group by 1, 2, 3, 4, 5, 6, 7, 8
 )
@@ -41,7 +46,7 @@ full outer join cte_integration
 	on cte_transaction.nsu = cte_integration.nsu
 	and (
 		cte_transaction."date" >= cte_integration.dt_transacao - interval '1 days'
-		and cte_transaction."date" <= cte_integration.dt_transacao + interval '1 days'
+		and cte_transaction."date" <= cte_inteation gration.dt_transacao + interval '1 days'
 	)
 where 1=1
     and cte_transaction."date" >= '2022-05-01'::date
