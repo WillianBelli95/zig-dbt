@@ -8,6 +8,10 @@ select
 	rfd_organizations."name" as client_name,
 	rfd_places."name"  as place_name,
 	case when rfd_place_configs.ishouse then 'Casa' else 'Evento' end as place_type,
+	upper(trim(case
+		when split_part(rfd_zig_locations."name", '-', 1) ilike '%Ribeirão%Preto%' then 'RAO'
+	 	else split_part(rfd_zig_locations."name", '-', 2)
+	end)) as polo,
 	rfd_places.createdat as dt_insert_db_createdat,
 	min(rfd_events.beginat) as transaction_min
 from {{ref('rfd_organizations')}}  
@@ -15,7 +19,12 @@ join {{ref('rfd_places')}}  on rfd_organizations.id = rfd_places.organizationid
 join {{ref('rfd_events')}}  on rfd_events.placeid = rfd_places.id
 join {{ref('rfd_place_configs')}}  on rfd_places.id = rfd_place_configs.placeid 
 join {{ref('rfd_countries')}}  on rfd_organizations.countryid  = rfd_countries.id
-group by 1,2,3,4,5,6,7,8,9,10 
+join {{ref('rfd_zig_locations')}} on rfd_places.ziglocationid = rfd_zig_locations.id
+where 1=1
+	and not rfd_organizations.istest
+	and not rfd_organizations.isdeleted
+	and not rfd_places.isdeleted
+group by 1,2,3,4,5,6,7,8,9,10,11
 
 union all
 
@@ -29,6 +38,7 @@ select
 	fin_net_contratos.cliente as client_name,
 	fin_net_contratos.evento as place_name,
 	fin_net_contratos.tipoevento as event_type,
+	upper(trim(fin_net_contratos.ufevento)) as polo,
 	fin_net_contratos.iniciocontrato as dt_insert_db_createdat,	
 	min(rfd_transacao.data_realizacao) as  transaction_min
 from 
@@ -38,4 +48,4 @@ join
 on
 		fin_net_contratos.codevento  = rfd_transacao.codigoevento 
 group by 
-		1,2,3,4,5,6,7,8,9,10
+		1,2,3,4,5,6,7,8,9,10,11
