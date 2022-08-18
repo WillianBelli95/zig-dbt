@@ -88,10 +88,7 @@ select
     , null as card_holder_name
     , rfd_pix_charges.value::float /100 as amount
     , False as is_error
-    , case rfd_pix_payments.op
-    when '1' then 'Venda' 
-    else 'VALIDAR'
-    end as type --tipo as "type"
+    , 'Venda' as type 
     , null as "operacao"
     , rfd_pix_payments.dms_timestamp::datetime
     , 'zig' as system_origin
