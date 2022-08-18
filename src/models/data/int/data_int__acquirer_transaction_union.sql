@@ -86,23 +86,23 @@ select
     , null as terminal_serial_number
     , null as document
     , null as card_holder_name
-    , rfd_pix_charges.value /100::float as amount
+    , rfd_pix_charges.value::float /100 as amount
     , False as is_error
-    , case rfd.rfd_pix_payments.op
+    , case rfd_pix_payments.op
     when '1' then 'Venda' 
     else 'VALIDAR'
     end as type --tipo as "type"
     , null as "operacao"
-    , rfd.rfd_pix_payments.dms_timestamp
+    , rfd_pix_payments.dms_timestamp
     , 'zig' as system_origin
 from {{ ref('rfd_pix_payments') }}
-join rfd_pix_charges 
+join {{ ref('rfd_pix_charges') }} 
     on rfd_pix_payments.pixchargeid  = rfd_pix_charges.id 
 where 1=1
     and rfd_pix_payments.isdeleted = false
     and rfd_pix_charges.paid = true
 {% if is_incremental() %}
-    and dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
+    and rfd_pix_payments.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
 {% endif %}
 
 
