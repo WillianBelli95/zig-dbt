@@ -93,7 +93,7 @@ select
     else 'VALIDAR'
     end as type --tipo as "type"
     , null as "operacao"
-    , rfd_pix_payments.dms_timestamp
+    , rfd_pix_payments.dms_timestamp::datetime
     , 'zig' as system_origin
 from {{ ref('rfd_pix_payments') }}
 join {{ ref('rfd_pix_charges') }} 
