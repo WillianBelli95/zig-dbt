@@ -13,7 +13,11 @@ select
 		, codigo_evento
 		, translate(upper(trim(evento_or_place)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as event_or_place
 		, translate(upper(trim(organizacao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as organization
-		, upper(produto) as produto
+		, case when upper(produto) in ('ZIGPAY', 'PRODUTO Z') then 'PRODUTO Z'
+			   when upper(produto) in ('NETPDV', 'PRODUTO N') then 'PRODUTO N'
+			   when upper(produto) in ('NULL') then null
+			   else 'ERRO PREENCHIMENTO' end as produto
+		, produto as produto_original
 		, case when upper(trim(polo)) in ('AM', 'BA', 'CE', 'DF', 'GO', 'MG', 'PE', 'PR', 'RAO', 'RJ', 'RS', 'SC', 'SP') then upper(trim(polo))
 			  else 'SEM INFO' end as polo
 		, polo as "polo original"
