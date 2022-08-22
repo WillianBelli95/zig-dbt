@@ -1,0 +1,36 @@
+select 
+		translate(upper(trim(regexp_replace(nome_do_prestador, '([^a-Z ()])', '', 1, 'ip'))), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as nome_do_prestador
+		, case when pix ilike '%@%' then pix::text
+			   else regexp_replace(pix, '([^0-9])', '', 1, 'ip')::text
+		  end as "pix"
+		, pix as "pix original"
+		, codigo_evento
+		, translate(upper(trim(evento_or_place)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as event_or_place
+		, translate(upper(trim(organizacao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as organization
+		, upper(produto) as produto
+		, case when upper(trim(polo)) in ('AM', 'BA', 'CE', 'DF', 'GO', 'MG', 'PE', 'PR', 'RAO', 'RJ', 'RS', 'SC', 'SP') then upper(trim(polo))
+			  else 'SEM INFO' end as polo
+		, polo as "polo original"
+		, data_evento
+		, hr_de_chegada
+		, hr_de_saida
+		, ttl_de_horas
+		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO', 'DIARIA TECNICO COM EXTRA',
+'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then 'EQUIPE DE CAMPO'
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('ALIMENTACAO') then 'ALIMENTACAO' 
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('LOGISTICA') then 'LOGISTICA'
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('AJUSTE') then 'AJUSTE'
+				else 'ERRO DE PREENCHIMENTO' end as "CATEGORIA_DESPESA"
+		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO', 'DIARIA TECNICO COM EXTRA',
+'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
+			   else translate(upper(trim(descricao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as "DESCRICAO_DESPESA"
+		, translate(upper(trim(pagador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as pagador
+		, valor
+		, ano
+		, mes
+		, case when semana ilike 'SEMANA%' then upper(semana)
+			   else null
+		  end as "SEMANA"
+		, case when semana in ('CLT') then 'CLT/PJ'
+			   else 'FREELA' end as "Tipo_Contrato"
+from {{ref("opr_xls_pagamento_equipe_campo")}}
