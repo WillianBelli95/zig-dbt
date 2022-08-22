@@ -1,3 +1,9 @@
+{{
+	config(
+		tags=["daily"]
+	)
+}}
+
 select 
 		translate(upper(trim(regexp_replace(nome_do_prestador, '([^a-Z ()])', '', 1, 'ip'))), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as nome_do_prestador
 		, case when pix ilike '%@%' then pix::text
@@ -33,4 +39,4 @@ select
 		  end as "SEMANA"
 		, case when semana in ('CLT') then 'CLT/PJ'
 			   else 'FREELA' end as "Tipo_Contrato"
-from {{ref("opr_xls_pagamento_equipe_campo")}}
+from {{ref('opr_xls_pagamento_equipe_campo')}}
