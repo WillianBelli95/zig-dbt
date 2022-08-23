@@ -46,7 +46,7 @@ full outer join cte_integration
 	on cte_transaction.nsu = cte_integration.nsu
 	and (
 		cte_transaction."date" >= cte_integration.dt_transacao - interval '1 days'
-		and cte_transaction."date" <= cte_inteation gration.dt_transacao + interval '1 days'
+		and cte_transaction."date" <= cte_integration.dt_transacao + interval '1 days'
 	)
 where 1=1
     and cte_transaction."date" >= '2022-05-01'::date
