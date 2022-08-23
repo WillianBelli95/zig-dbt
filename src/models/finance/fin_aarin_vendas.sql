@@ -1,0 +1,40 @@
+
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_csv_aarin_vendas' -%}
+
+with cte_convert as (
+select
+	  *	
+	, cast(replace(valor_retido_aarin, ',', '') as integer) as valor_retido	
+    , row_number () over(partition by id_cobranca order by py_timestamp) as rnk
+ from {{source(source_schema, source_table)}}
+)
+select 
+	cte_convert.tipo_codigo
+	, cte_convert.id_cobranca
+	, nome_pagador
+	, cpf_cnpj
+	,  cast(split_part(split_part(dt_criacao,' ',1),'/',3)
+	|| '-'
+	|| split_part(split_part(dt_criacao,' ',1),'/',2)
+    || '-'
+    || split_part(split_part(dt_criacao,' ',1),'/',1)
+    || ' '
+    || split_part(split_part(dt_criacao,' ',2),'/',1) as timestamp) as "dt_criacao"
+	, cast(split_part(split_part(dt_pagamento,' ',1),'/',3)
+	|| '-'
+	|| split_part(split_part(dt_pagamento,' ',1),'/',2)
+    || '-'
+    || split_part(split_part(dt_pagamento,' ',1),'/',1)
+    || ' '
+    || split_part(split_part(dt_pagamento,' ',2),'/',1) as timestamp) as "dt_pagamento"
+	, id_recebimento
+	, usuario_gerador
+	, cast(quantidades_devolucoes as integer) as quantidades_devolucoes 
+	, cte_convert.valor_retido/100.00
+	, file_name
+	, py_timestamp
+    , rnk
+from cte_convert
+ where 1 = 1
+ and rnk = 1
