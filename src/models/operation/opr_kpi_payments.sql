@@ -5,7 +5,7 @@
 }}
 
 select 
-		translate(upper(trim(regexp_replace(nome_do_prestador, '([^a-Z ()])', '', 1, 'ip'))), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as nome_do_prestador
+		regexp_replace(translate(upper(trim(nome_do_prestador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC'), '([^a-Z ()])', '', 1, 'ip') as nome_do_prestador
 		, case when pix ilike '%@%' then pix::text
 			   else regexp_replace(pix, '([^0-9])', '', 1, 'ip')::text
 		  end as "pix"
