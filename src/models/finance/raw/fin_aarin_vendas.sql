@@ -6,7 +6,7 @@ with cte_convert as (
 select
 	  *	
 	, cast(replace(valor_retido_aarin, ',', '') as integer) as valor_retido	
-    , row_number () over(partition by id_cobranca order by py_timestamp) as rnk
+    , row_number () over(partition by id_cobranca order by py_timestamp desc) as rnk
  from {{source(source_schema, source_table)}}
 )
 select 
