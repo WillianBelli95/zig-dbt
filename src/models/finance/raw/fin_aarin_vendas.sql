@@ -35,7 +35,7 @@ select
 	, id_recebimento
 	, usuario_gerador
 	, cast(quantidades_devolucoes as integer) as quantidades_devolucoes 
-	, cte_convert.valor_retido/100.00
+	, cte_convert.valor_retido/100.00 as valor_retido_aarin
 	, file_name
 	, py_timestamp
     , rnk
