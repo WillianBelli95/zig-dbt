@@ -15,7 +15,7 @@ select
 			then data_envio
 		when position('/' in data_envio) > 0
 			then right('20' || split_part(trim(data_envio), '/', 3), 4) || '-' || right('0' || split_part(trim(data_envio), '/', 2), 2) || '-' || right('0' || split_part(trim(data_envio), '/', 1), 2)
-		when split_part(trim(data_envio), '/', 2)::int > 12
+		when right('0' || split_part(trim(data_envio), '/', 2), 2) not in (01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12)
 			then null
 		else null
 	end::date as data_envio
