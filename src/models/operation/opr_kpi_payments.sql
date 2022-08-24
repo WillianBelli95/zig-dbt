@@ -44,3 +44,5 @@ select
 		, case when semana in ('CLT') then 'CLT/PJ'
 			   else 'FREELA' end as "Tipo_Contrato"
 from {{ref('opr_xls_pagamento_equipe_campo')}}
+where ano >= 2022
+and nome_do_prestador not ilike 'null'
