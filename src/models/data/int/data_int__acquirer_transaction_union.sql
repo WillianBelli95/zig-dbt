@@ -7,10 +7,11 @@
 }}
 
 select acquirertransactionid as id
-    , placeid
+    , data.zig_int__acquirer_transaction_infos.placeid
     , eventid
     , userid
     , acquirer
+    , (rfd.rfd_events.beginat - interval '3 hours')::date as beginat
     , "date"
     , hassucceded
     , nsu
@@ -25,9 +26,11 @@ select acquirertransactionid as id
     , is_error
     , tipo as "type"
     , null as "operacao"
-    , dms_timestamp
+    , data.zig_int__acquirer_transaction_infos.dms_timestamp
     , 'zig' as system_origin
 from {{ ref('zig_int__acquirer_transaction_infos') }}
+left join {{ ref('rfd_events') }}
+on data.zig_int__acquirer_transaction_infos.eventid = rfd_events.id
 where 1=1
 {% if is_incremental() %}
     and dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
@@ -40,6 +43,7 @@ select dbt_id as id
     , md5(codigoevento::text || datareferencia::text) as eventid
     , documento as userid
     , lower(adquirente) as acquirer
+    , datareferencia::date
     , datahorarealizacao as "date"
     , true hassucceded
     , case lower(adquirente)
@@ -56,7 +60,21 @@ select dbt_id as id
     , null as card_holder_name
     , valor as amount
     , false is_error
-    , 'TO-DO' as "type"
+    , case 
+    	when formapagamento = 'CARTAO DEBITO' then 'Debit'
+		when formapagamento = 'CRÉDITO PARCELADO INTEGRADO' then 'Credit'
+		when formapagamento = 'CARTAO CREDITO' then 'Credit'
+		when formapagamento = ' ' then 'SEM INFO'
+		when formapagamento = 'CRÉDITO A VISTA' then 'Credit'
+		when formapagamento = 'PIX' then 'Pix'
+		when formapagamento = 'DÉBITO' then 'Debit'
+		when formapagamento = 'MULTIBANCO / C. CREDITO' then 'Credit'
+		when formapagamento = 'PAYPAL' then 'Paypal'
+		when formapagamento = 'DINHEIRO' then 'Dinheiro'
+		when formapagamento = 'CRÉDITO' then 'Credit'
+		when formapagamento = 'QR ZIGPAY' then 'Qr Zigpay'
+		when formapagamento = 'CARTÃO MIFARE' then 'Mifare'
+    end as "type"
     , Operacao
     , dms_timestamp
     , 'net' as system_origin
@@ -76,6 +94,7 @@ select
     when '$AARIN' then 'Aarin'  --acquirer 
     else 'VALIDAR'
     end as acquirer
+    , (rfd_events.beginat - interval '3 hours')::date as beginat
     , rfd_pix_payments.createdat --"date"
     , True as hassucceded
     , null as nsu
@@ -94,7 +113,9 @@ select
     , 'zig' as system_origin
 from {{ ref('rfd_pix_payments') }}
 join {{ ref('rfd_pix_charges') }} 
-    on rfd_pix_payments.pixchargeid  = rfd_pix_charges.id 
+    on rfd_pix_payments.pixchargeid  = rfd_pix_charges.id
+left join {{ ref('rfd_events') }}
+    on rfd_pix_charges.eventid = rfd_events.id
 where 1=1
     and rfd_pix_payments.isdeleted = false
     and rfd_pix_charges.paid = true
