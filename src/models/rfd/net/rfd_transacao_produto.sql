@@ -28,6 +28,7 @@ with cte_table as (
     from {{source('spectrum','lnd_net_transacao_produto')}}
     where 1=1
     {% if is_incremental() %}
+        and py_timestamp > ( select max(py_timestamp) from {{this}} )
         {% if get_start_run_hour() == 0 %}
         and ((
             partition_0::int = date_part(year, current_date)
