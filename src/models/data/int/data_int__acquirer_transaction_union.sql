@@ -20,6 +20,7 @@ select acquirertransactionid as id
     , card_bin
     , card_last_digits
     , terminal_serial_number
+    , null as terminal_fisico -- terminal fisico
     , document
     , card_holder_name
     , amount
@@ -55,7 +56,8 @@ select dbt_id as id
     , bandeiracartao as brand
     , null as card_bin
     , ultimosdigitoscartao as card_last_digits
-    , terminalfisico as terminal_serial_number
+    , terminallogico as terminal_serial_number
+    , terminalfisico as terminal_fisico
     , documento as document
     , null as card_holder_name
     , valor as amount
