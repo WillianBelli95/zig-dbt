@@ -22,7 +22,7 @@ select
     || '-'
     || split_part(split_part(dt_criacao,' ',1),'/',1)
     || ' '
-    || split_part(split_part(dt_criacao,' ',2),'/',1) as timestamp) as "dt_criacao"
+    || split_part(split_part(dt_criacao,' ',2),'/',1) as timestamp) end as "dt_criacao"
 	, case 
 	    when dt_pagamento = '' then null
 		else cast(split_part(split_part(dt_pagamento,' ',1),'/',3)
@@ -31,7 +31,7 @@ select
     || '-'
     || split_part(split_part(dt_pagamento,' ',1),'/',1)
     || ' '
-    || split_part(split_part(dt_pagamento,' ',2),'/',1) as timestamp) as "dt_pagamento"
+    || split_part(split_part(dt_pagamento,' ',2),'/',1) as timestamp) end as "dt_pagamento"
 	, id_recebimento
 	, usuario_gerador
 	, cast(quantidades_devolucoes as integer) as quantidades_devolucoes 
