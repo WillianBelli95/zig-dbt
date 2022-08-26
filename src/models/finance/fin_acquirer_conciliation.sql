@@ -32,7 +32,7 @@ select
 	, coalesce(cte_transaction.nsu is not null, false) as is_transaction_found
 	, cte_transaction.terminal_serial_number as transaction_terminal
 	, cte_transaction.amount as transaction_value
-	, cte_transaction."date_original" as transaction_date
+	, cte_transaction.date_original as transaction_date
 	, cte_transaction.type as transaction_type
 	, cte_integration.chave_concil
 	, coalesce(cte_integration.nsu is not null, false) as is_integration_found
