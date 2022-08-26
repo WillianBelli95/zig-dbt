@@ -14,7 +14,7 @@ with cte_integration as (
 )
 ,
 cte_transaction as (
-	select id, placeid, eventid, terminal_serial_number, system_origin, nsu, "date"::date as "date", "date" as data_original, "type", sum(amount) as amount
+	select id, placeid, eventid, terminal_serial_number, system_origin, nsu, "date"::date as "date", "date" as date_original, "type", sum(amount) as amount
 	from {{ ref('data_int__acquirer_transaction_union') }}
 	where 1=1
 		and data_int__acquirer_transaction_union.nsu is not null
