@@ -14,7 +14,7 @@ with cte_integration as (
 )
 ,
 cte_transaction as (
-	select id, placeid, eventid, terminal_serial_number, system_origin, nsu, "date"::date as "date", "date" as data_original, "type", sum(amount) as amount
+	select id, placeid, eventid, terminal_serial_number, system_origin, nsu, "date"::date as "date", "date" as date_original, "type", sum(amount) as amount
 	from {{ ref('data_int__acquirer_transaction_union') }}
 	where 1=1
 		and data_int__acquirer_transaction_union.nsu is not null
@@ -32,7 +32,7 @@ select
 	, coalesce(cte_transaction.nsu is not null, false) as is_transaction_found
 	, cte_transaction.terminal_serial_number as transaction_terminal
 	, cte_transaction.amount as transaction_value
-	, cte_transaction."date_original" as transaction_date
+	, cte_transaction.date_original as transaction_date
 	, cte_transaction.type as transaction_type
 	, cte_integration.chave_concil
 	, coalesce(cte_integration.nsu is not null, false) as is_integration_found
