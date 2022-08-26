@@ -7,7 +7,7 @@
 }}
 
 select acquirertransactionid as id
-    , data.zig_int__acquirer_transaction_infos.placeid
+    , zig_int__acquirer_transaction_infos.placeid
     , eventid
     , userid
     , acquirer
@@ -27,14 +27,14 @@ select acquirertransactionid as id
     , is_error
     , tipo as "type"
     , null as "operacao"
-    , data.zig_int__acquirer_transaction_infos.dms_timestamp
+    , zig_int__acquirer_transaction_infos.dms_timestamp
     , 'zig' as system_origin
 from {{ ref('zig_int__acquirer_transaction_infos') }}
 left join {{ ref('rfd_events') }}
-on data.zig_int__acquirer_transaction_infos.eventid = rfd_events.id
+on zig_int__acquirer_transaction_infos.eventid = rfd_events.id
 where 1=1
 {% if is_incremental() %}
-    and dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
+    and zig_int__acquirer_transaction_infos.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
 {% endif %}
 
 union all
