@@ -86,6 +86,9 @@ select dms_id
     , modulocontrato
     , PeriodicidadeFaturamento
     , produto
+    , DataCriacaoProposta
+    , DataUltimaAlteracaoProposta
+    , DataContratoAssinadoBackoffice
     , dms_timestamp
 from cte_table
 where rnk = 1
