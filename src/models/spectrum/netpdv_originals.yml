@@ -8,5 +8,10 @@ sources:
       - name: lnd_net_pessoa_sessao
       - name: lnd_net_pessoa
       - name: lnd_net_pessoaoptin
+      - name: lnd_net_abt_historicoenvio
+      - name: lnd_net_abt_zigfaturamentodiario
+      - name: lnd_net_abt_zigfinancialadjust
+      - name: lnd_net_abt_zigfinancialadjust_category
+      - name: lnd_net_abt_zigfinancialclosing
       
           
