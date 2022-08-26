@@ -104,8 +104,8 @@ select
     , null as brand
     , null as card_bin
     , null as card_last_digits
+    , null as terminal_serial_number -- terminal_fisico
     , null as terminal_fisico
-    , null as terminal_serial_number
     , null as document
     , null as card_holder_name
     , rfd_pix_charges.value::float /100 as amount
