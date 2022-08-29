@@ -5,13 +5,15 @@
 }}
 
 select 
-		regexp_replace(translate(upper(trim(nome_do_prestador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC'), '([^a-Z ()])', '', 1, 'ip') as nome_do_prestador
+				regexp_replace(translate(upper(trim(nome_do_prestador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC'), '([^a-Z ()])', '', 1, 'ip') as nome_do_prestador
 		, case when pix ilike '%@%' then pix::text
 			   else regexp_replace(pix, '([^0-9])', '', 1, 'ip')::text
 		  end as "pix"
 		, pix as "pix original"
-		, codigo_evento
-		, translate(upper(trim(evento_or_place)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as event_or_place
+		, case when upper(produto) in ('ESCRITORIO') then upper(produto) ||' '|| upper(mes)
+			   else codigo_evento end as codigo_evento
+		, case when translate(upper(trim(evento_or_place)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('ESCRITORIO') then translate(upper(trim(evento_or_place)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') ||' '|| upper(mes)
+				else translate(upper(trim(evento_or_place)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as event_or_place
 		, translate(upper(trim(organizacao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as organization
 		, case when upper(produto) in ('ZIGPAY', 'PRODUTO Z') then 'PRODUTO Z'
 			   when upper(produto) in ('NETPDV', 'PRODUTO N') then 'PRODUTO N'
