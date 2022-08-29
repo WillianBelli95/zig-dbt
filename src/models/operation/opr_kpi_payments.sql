@@ -15,6 +15,7 @@ select
 		, translate(upper(trim(organizacao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as organization
 		, case when upper(produto) in ('ZIGPAY', 'PRODUTO Z') then 'PRODUTO Z'
 			   when upper(produto) in ('NETPDV', 'PRODUTO N') then 'PRODUTO N'
+			   when upper(produto) in ('ESCRITORIO') then 'SETUP'
 			   when upper(produto) in ('NULL') then null
 			   else 'ERRO PREENCHIMENTO' end as produto
 		, produto as produto_original
@@ -34,7 +35,18 @@ select
 		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO', 'DIARIA TECNICO COM EXTRA',
 'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 			   else translate(upper(trim(descricao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as "DESCRICAO_DESPESA"
-		, translate(upper(trim(pagador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as pagador
+		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO COM EXTRA') then 'DIARIAS EXTRAS'
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA TECNICO',
+'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then translate(upper(trim(categoria_despesa))
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('ALIMENTACAO') then 'ALIMENTACAO' 
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('LOGISTICA') then 'LOGISTICA'
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('AJUSTE') then 'AJUSTE'
+				else 'ERRO DE PREENCHIMENTO' end as "SUB_CATEGORIA"
+		,case when translate(upper(trim(pagador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('NET+ZIG', 'ZIG+NET', 'ZIG') then 'ZIG'
+			  when translate(upper(trim(pagador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('CLIENTE') then 'CLIENTE'
+			  when translate(upper(trim(pagador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') is null then 'SEM INFO'
+			  else 'OUTROS' end as pagador
+		, translate(upper(trim(pagador)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') as pagador_original
 		, valor
 		, ano
 		, mes
