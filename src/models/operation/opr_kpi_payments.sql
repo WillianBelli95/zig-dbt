@@ -37,7 +37,7 @@ select
 			   else translate(upper(trim(descricao)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') end as "DESCRICAO_DESPESA"
 		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO COM EXTRA') then 'DIARIAS EXTRAS'
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA TECNICO',
-'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then translate(upper(trim(categoria_despesa))
+'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('ALIMENTACAO') then 'ALIMENTACAO' 
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('LOGISTICA') then 'LOGISTICA'
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('AJUSTE') then 'AJUSTE'
