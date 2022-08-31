@@ -7,7 +7,7 @@ with cte_integration as (
 		acquirer, 
 		cod_terminal, 
 		chave_concil
-	from data.data_int__acquirer_integration_union
+	from {{ref('data_int__acquirer_integration_union')}}
 	where 1=1
 		and data_int__acquirer_integration_union.nsu is not null
 		and data_int__acquirer_integration_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
@@ -29,7 +29,7 @@ cte_transaction as (
 		sum(amount) as amount , 
 		beginat ,
 		acquirer
-	from data.data_int__acquirer_transaction_union
+	from {{ref('data_int__acquirer_transaction_union')}}
 	where 1=1
 		and data_int__acquirer_transaction_union.nsu is not null
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
