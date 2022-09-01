@@ -52,11 +52,13 @@ select
 		, valor
 		, ano
 		, mes
-		, case when semana ilike 'SEMANA%' then upper(semana)
+		, case when opr_xls_pagamento_equipe_campo.semana ilike 'SEMANA%' then upper(opr_xls_pagamento_equipe_campo.semana)
+			   when opr_xls_pagamento_equipe_campo.semana ilike 'CLT%' then 'SEMANA'||' '||calendario.semana
 			   else null
 		  end as "SEMANA"
-		, case when semana in ('CLT') then 'CLT/PJ'
+		, case when opr_xls_pagamento_equipe_campo.semana in ('CLT') then 'CLT/PJ'
 			   else 'FREELA' end as "Tipo_Contrato"
 from {{ref('opr_xls_pagamento_equipe_campo')}}
+join {{ref('calendario')}} on calendario.date = opr_xls_pagamento_equipe_campo.data_evento
 where ano >= 2022
 and nome_do_prestador not ilike 'null'
