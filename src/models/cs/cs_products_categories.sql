@@ -9,7 +9,7 @@ with cte_table_cor as (select rfd_transaction_products.productid
 		,rfd_places.id as placeid
 		,rfd_organizations.id as organizationid
 		,rfd_organizations.name as organization
-		,rfd_transaction_products.transacationid
+		,rfd_transaction_products.transactionid
 
 
  from {{ref('rfd_transaction_products')}} 
@@ -28,7 +28,7 @@ with cte_table_cor as (select rfd_transaction_products.productid
  		,place
 		,placeid
 		,organizationid
-		,transacationid
+		,transactionid
 		,count
  		,(count * value ) as value 
  		,beginat
