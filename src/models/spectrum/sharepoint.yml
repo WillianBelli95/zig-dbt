@@ -22,4 +22,5 @@ sources:
       - name: lnd_xls_pagamento_equipe_campo
       - name: lnd_csv_aarin_devolucoes
       - name: lnd_csv_aarin_vendas
+      - name: lnd_xls_consolidado_receitas
       

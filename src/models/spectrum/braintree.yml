@@ -7,4 +7,5 @@ sources:
       - name: lnd_btr_disbursement_summary
       - name: lnd_btr_disbursement_transaction
       - name: lnd_btr_transaction_level_fee_report
+      - name: lnd_btr_disputes
       
