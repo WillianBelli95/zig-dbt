@@ -13,7 +13,6 @@ with cte_table_cor as (select rfd_transaction_products.productid
 
 
  from {{ref('rfd_transaction_products')}} 
- 
  join {{ref('rfd_products')}} on rfd_products.id = rfd_transaction_products.productid 
  join {{ref('rfd_categories')}} on rfd_categories.id = rfd_products.categoryid 
  join {{ref('rfd_events')}} on rfd_events.id  = rfd_transaction_products.eventid  
