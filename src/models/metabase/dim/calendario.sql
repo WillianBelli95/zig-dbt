@@ -19,8 +19,8 @@ with cte_numbers as (
 select 
     "date",
     case
-        when dense_rank() over (partition by mes order by ano || mes || replace(segunda_ref, '-', '')) > 5 then 1
-        else dense_rank() over (partition by mes order by ano || mes || replace(segunda_ref, '-', ''))
+        when dense_rank() over (partition by ano || mes order by ano || mes || replace(segunda_ref, '-', '')) > 5 then 1
+        else dense_rank() over (partition by ano || mes order by ano || mes || replace(segunda_ref, '-', ''))
     end as semana
 FROM
     cte_calendar

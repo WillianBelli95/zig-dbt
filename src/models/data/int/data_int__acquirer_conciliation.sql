@@ -58,7 +58,7 @@ cte_transaction as (
 		, cte_integration.produto as integration_type
 		, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
 		, case 
-			when cte_transaction.nsu is not null and cte_transaction.nsu is not null then true
+			when cte_transaction.nsu is not null and cte_integration.nsu is not null then true
 			else false
 		end is_found_both 	
 	from cte_transaction
