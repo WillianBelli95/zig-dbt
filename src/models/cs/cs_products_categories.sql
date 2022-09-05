@@ -12,13 +12,13 @@ with cte_table_cor as (select rfd_transaction_products.productid
 		,rfd_transaction_products.transacationid
 
 
- from {{ref(rfd_transaction_products)}} 
+ from {{ref('rfd_transaction_products')}} 
  
- join {{ref(rfd_products)}} on rfd_products.id = rfd_transaction_products.productid 
- join {{ref(rfd_categories)}} on rfd_categories.id = rfd_products.categoryid 
- join {{ref(rfd_events)}} on rfd_events.id  = rfd_transaction_products.eventid  
- join {{ref(rfd_places)}} on rfd_places.id = rfd_transaction_products.placeid 
- join {{ref(rfd_organizations)}} on rfd_organizations.id = rfd_places.organizationid 
+ join {{ref('rfd_products')}} on rfd_products.id = rfd_transaction_products.productid 
+ join {{ref('rfd_categories')}} on rfd_categories.id = rfd_products.categoryid 
+ join {{ref('rfd_events')}} on rfd_events.id  = rfd_transaction_products.eventid  
+ join {{ref('rfd_places')}} on rfd_places.id = rfd_transaction_products.placeid 
+ join {{ref('rfd_organizations')}} on rfd_organizations.id = rfd_places.organizationid 
  
  where  not rfd_events.isdeleted and not rfd_organizations.istest and rfd_products.name  not like   'Teste%'
  )
