@@ -404,8 +404,8 @@ union all
         , 'Pix' as produto
         , 'Pix'  as bandeira
         , 'Devolucao' as  tipo_evento
-        , dt_criacao --data_inicial_transacao
-        , dt_pagamento -- data_prevista_pagamento
+        , dt_solicitacao --data_inicial_transacao
+        , dt_liquidacao -- data_prevista_pagamento
         , 'Aarin' as acquirer       
         , file_name as table_origin
         , py_timestamp::datetime
@@ -414,9 +414,6 @@ union all
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_devolucoes')
     {%- endif %}
-
-
-
 )
 select *
     , {{ dbt_id }} as dbt_id
