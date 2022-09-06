@@ -356,6 +356,67 @@ with cte_numrv as (
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_btr_activity_report')
     {%- endif %}
+
+union all
+
+    select id_cobranca
+    	, split_part(file_name , '_', 3 ) as file_name  -- cod_ec
+        , null -- codigo_autorizacao
+        , id_recebimento -- nsu
+        , id_recebimento -- (cartao_bin) || (nsu) ||(numero_serie_leitor)
+        , id_cobranca -- codigo_transacao        
+        , valor_cobranca_aarin --valor_original_transacao
+        , valor_retido_aarin -- taxa_intermediacao
+        , null --quantidade_parcela
+        , valor_cobranca_aarin --valor_parcela
+        , null --cte_num_serie.numero_serie_leitor 
+        , null --cartao_bin
+        , null --cartao_holder
+        , 'Pix' as produto
+        , 'Pix'  as bandeira
+        , 'Venda' as  tipo_evento
+        , dt_criacao --data_inicial_transacao
+        , dt_pagamento -- data_prevista_pagamento
+        , 'Aarin' as acquirer       
+        , file_name as table_origin
+        , py_timestamp::datetime
+    from {{ref('fin_aarin_vendas')}}	
+    where 1=1
+    {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_vendas')
+    {%- endif %}
+
+	union all
+
+    select id_cobranca
+    	, split_part(file_name , '_', 3 ) as file_name  -- cod_ec
+        , null -- codigo_autorizacao
+        , id_do_recebimento  -- nsu
+        , id_do_recebimento -- (cartao_bin) || (nsu) ||(numero_serie_leitor)
+        , null -- codigo_transacao        
+        , valor_devolvido --valor_original_transacao
+        , valor_retido_aarin -- taxa_intermediacao
+        , null --quantidade_parcela
+        , valor_devolvido --valor_parcela
+        , null --cte_num_serie.numero_serie_leitor 
+        , null --cartao_bin
+        , null --cartao_holder
+        , 'Pix' as produto
+        , 'Pix'  as bandeira
+        , 'Devolucao' as  tipo_evento
+        , dt_criacao --data_inicial_transacao
+        , dt_pagamento -- data_prevista_pagamento
+        , 'Aarin' as acquirer       
+        , file_name as table_origin
+        , py_timestamp::datetime
+    from {{ref('fin_aarin_devolucoes')}}	
+    where 1=1
+    {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_devolucoes')
+    {%- endif %}
+
+
+
 )
 select *
     , {{ dbt_id }} as dbt_id
