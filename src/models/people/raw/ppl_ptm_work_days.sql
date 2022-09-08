@@ -74,6 +74,7 @@ select *
         when employee_id = 1884756 and "date" in ('2022-07-02') then true                                   --pedido Cantana -> Sabrhina
         when employee_id = 2040443 and "date" < '2022-07-04' then true                                      --pedido Amanda Carreiro -> Henrique Lemos
         when employee_id = 2164220 and "date" < '2022-05-22' then true                                      --pedido Amanda Carreiro -> Adrielly Regina
+        when employee_id = 2100103 and "date" in ('2022-07-06', '2022-07-18') then true                     --pedido Natalia Toledo -> Rhuan
         else false
     end as is_deleted
 from cte_treated_table
