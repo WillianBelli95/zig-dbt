@@ -1,6 +1,6 @@
 with cte_table_cor as (select rfd_transaction_products.productid
 		,rfd_transaction_products.count 
-		,(rfd_transaction_products.value)/100 as value 
+		,(rfd_transaction_products.value * rfd_transaction_products.count - rfd_transaction_products.discountvalue )/100 as value 
 		,rfd_transaction_products.eventid
 		,rfd_categories."name"  as Categories 
 		,rfd_products.name as Products
@@ -28,9 +28,10 @@ with cte_table_cor as (select rfd_transaction_products.productid
  		,place
 		,placeid
 		,organizationid
+		.organization
 		,transactionid
 		,count
- 		,(count * value ) as value 
+ 		,value 
  		,beginat
  		,date_part(week, beginat) as  semana
  		,date_part(month, beginat) as mes 
