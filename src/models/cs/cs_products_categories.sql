@@ -28,7 +28,7 @@ with cte_table_cor as (select rfd_transaction_products.productid
  		,place
 		,placeid
 		,organizationid
-		.organization
+		,organization
 		,transactionid
 		,count
  		,value 
