@@ -43,13 +43,14 @@ select dbt_id as id
     , codigoevento::text as placeid
     , md5(codigoevento::text || datareferencia::text) as eventid
     , documento as userid
-    , lower(adquirente) as acquirer
+    , lower(case when adquirente = 'BRAINTREEPAYPAL' then 'braintree'else adquirente end) as acquirer
     , datareferencia::date
     , datahorarealizacao as "date"
     , true hassucceded
     , case lower(adquirente)
         when 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
         when 'pagseguro' then transacaoadquirente
+        when 'braintreepaypal' then transacaoadquirente
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
@@ -93,7 +94,7 @@ select
     , rfd_pix_charges.eventid --eventid
     , rfd_pix_charges.userid --userid
     , case rfd_pix_payments.createdby
-    when '$AARIN' then 'Aarin'  --acquirer 
+    when '$AARIN' then 'aarin'  --acquirer 
     else 'VALIDAR'
     end as acquirer
     , (rfd_events.beginat - interval '3 hours')::date as beginat
