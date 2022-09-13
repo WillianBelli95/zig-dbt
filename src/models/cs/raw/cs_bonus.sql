@@ -1,4 +1,4 @@
-SELECT    rfd_buyer_pre_payments.transactionid as transactionid,
+with cte_table_inicial (SELECT    rfd_buyer_pre_payments.transactionid as transactionid,
               		    rfd_buyer_pre_payments.value,
                     	rfd_organizations.id as organizationid,
                     	rfd_organizations."name"  as organizationame,
@@ -51,4 +51,50 @@ SELECT    rfd_buyer_pre_payments.transactionid as transactionid,
                 AND value > 0
                 
                 group by 1,2,3,4,5,6,7,8,9,10
+)
+
+ , result_final as 
+        (select 
+            sum(value) as value, 
+            users,
+            cpf,
+            phone,
+            transactionid,
+            data,
+            placeid
+            from cte_table_inicial
+            
+            where 1=1
+
+            group by 2,3,4,5,6,7
+         )
+         
+         , cte_final as ( SELECT
+            SUM(FLOOR(COALESCE(
+                result_final.value *
+                (rfd_transaction_products.value * rfd_transaction_products.count - rfd_transaction_products.discountvalue) /
+                (SELECT sum(value) FROM rfd_buyer_payments where result_final.transactionid = rfd_buyer_payments.transactionid and result_final.placeid = rfd_buyer_payments.placeid AND NOT rfd_buyer_payments.isRelativeToTip)
+            , 0))::float)/100 as bonusValue,
+            rfd_transaction_products.count as quantidade,
+            users,
+            cpf,
+            phone, 
+            rfd_products.name as produto,
+            result_final.transactionid as transacaoid,
+            rfd_products.id as produtoid,
+            result_final.placeid,
+            data
+            
+            
+        FROM result_final
+        INNER JOIN {{ref('rfd_transaction_products')}} ON rfd_transaction_products.transactionid = result_final.transactionid
+        INNER JOIN {{ref('rfd_products')}} ON rfd_transaction_products.productId = rfd_products.id
         
+        where 1=1
+	
+
+        GROUP BY 2,3,4,5,6,7,8,9
+        order by data asc 
+        
+      
+   )
