@@ -216,6 +216,20 @@ select
 	,coalesce(consumption_count."count", 0) as "Consumo"
 	,coalesce(cashier_count."count", 0) as "Caixas"
 	,coalesce(both_count."count", 0) as "Ambos"
+	,date_part('month', total_events.beginat) as index_month
+	,case date_part('month', total_events.beginat) when 1 then 'JANEIRO'
+		when 2 then 'FEVEREIRO'
+		when 3 then 'MARCO'
+		when 4 then 'ABRIL'
+		when 5 then 'MAIO'
+		when 6 then 'JUNHO'
+		when 7 then 'JULHO'
+		when 8 then 'AGOSTO'
+		when 9 then 'SETEMBRO'
+		when 10 then 'OUTUBRO'
+		when 11 then 'NOVEMBRO'
+		when 12 then 'DEZEMBRO'
+		end as mes 
 from total_events
 left join device_count on total_events.event_id = device_count.eventid
 left join consumption_count on total_events.event_id = consumption_count.eventid
