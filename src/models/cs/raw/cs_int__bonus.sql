@@ -1,4 +1,4 @@
-with cte_table_inicial (SELECT    rfd_buyer_pre_payments.transactionid as transactionid,
+with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as transactionid,
               		    rfd_buyer_pre_payments.value,
                     	rfd_organizations.id as organizationid,
                     	rfd_organizations."name"  as organizationame,
