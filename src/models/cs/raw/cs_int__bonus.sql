@@ -95,6 +95,20 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
 
         GROUP BY 2,3,4,5,6,7,8,9
         order by data asc 
-        
-      
-   )
+         )
+
+             , cte_analise as (select 
+ 		cpf,
+ 		count(distinct produtoid) as qtd
+ 		
+ 		from cte_final
+ 		
+ 		group by cpf
+ 		
+ 		)
+   
+   select cte_final.*, 
+            cte_analise.qtd
+ 		
+     from cte_final
+     join cte_analise on cte_analise.cpf = cte_final.cpf 
