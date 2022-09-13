@@ -89,6 +89,7 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
         FROM result_final
         INNER JOIN {{ref('rfd_transaction_products')}} ON rfd_transaction_products.transactionid = result_final.transactionid
         INNER JOIN {{ref('rfd_products')}} ON rfd_transaction_products.productId = rfd_products.id
+        inner join {{ref('rfd_buyer_payments')}} on rfd_buyer_payments.transactionid = result_final.transactionid
         
         where 1=1
 	
