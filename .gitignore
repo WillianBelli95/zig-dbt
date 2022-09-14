@@ -7,3 +7,4 @@ src/logs/
 src/profile_dev/
 src/target/
 .vscode
+src/dbt_packages
