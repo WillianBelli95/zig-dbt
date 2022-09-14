@@ -35,7 +35,7 @@ cte_transaction as (
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-05-01'::date       
-	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 )
 	select
 		coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
