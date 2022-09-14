@@ -41,7 +41,7 @@ cte_transaction as (
 		coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
 		, coalesce (cte_integration.acquirer, cte_transaction.acquirer ) as acquirer
 		, cte_transaction.system_origin
-		--, cte_transaction.id as acquirer_transaction_id
+		, cte_transaction.id as acquirer_transaction_id
 		, cte_transaction.placeid as place_id
 		, cte_transaction.eventid as event_id
 		, cte_transaction.beginat as beginat 
