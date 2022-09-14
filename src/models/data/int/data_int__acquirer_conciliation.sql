@@ -17,7 +17,7 @@ with cte_integration as (
 )
 ,
 cte_transaction as (
-	select --id, 
+	select id, 
 		placeid,
 		eventid, 
 		terminal_serial_number, 
