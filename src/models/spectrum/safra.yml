@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_saf_file_type_ro
+      - name: lnd_saf_file_type_cv
+      

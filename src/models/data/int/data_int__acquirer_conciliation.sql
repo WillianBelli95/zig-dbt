@@ -17,7 +17,7 @@ with cte_integration as (
 )
 ,
 cte_transaction as (
-	select --id, 
+	select id, 
 		placeid,
 		eventid, 
 		terminal_serial_number, 
@@ -35,32 +35,34 @@ cte_transaction as (
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-05-01'::date       
-	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 )
 	select
 		coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
 		, coalesce (cte_integration.acquirer, cte_transaction.acquirer ) as acquirer
 		, cte_transaction.system_origin
-		--, cte_transaction.id as acquirer_transaction_id
+		, cte_transaction.id as acquirer_transaction_id
 		, cte_transaction.placeid as place_id
 		, cte_transaction.eventid as event_id
 		, cte_transaction.beginat as beginat 
-		, coalesce(cte_transaction.nsu is not null, false) as is_transaction_found
+		--, coalesce(cte_transaction.nsu is not null, false) as is_transaction_found
 		, cte_transaction.terminal_serial_number as transaction_terminal
 		, cte_transaction.amount as transaction_value
 		, cte_transaction.date_original as transaction_date
 		, upper(cte_transaction.type) as transaction_type
 		, cte_integration.chave_concil
-		, coalesce(cte_integration.nsu is not null, false) as is_integration_found
+		--, coalesce(cte_integration.nsu is not null, false) as is_integration_found
 		, cte_integration.cod_terminal as integration_terminal
 		, cte_integration.valor_transacao as integration_value
 		, cte_integration.dt_transacao_original as integration_date
 		, cte_integration.produto as integration_type
 		, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
 		, case 
-			when cte_transaction.nsu is not null and cte_integration.nsu is not null then true
-			else false
-		end is_found_both 	
+			when cte_transaction.nsu is not null and cte_integration.nsu is not null then 'Conciliado'
+			when cte_transaction.nsu is null and cte_integration.nsu is not null then 'Não conciliado interno '
+		    when cte_transaction.nsu is not null and cte_integration.nsu is null then 'Não conciliado adquirente'		
+			else 'Verificar'
+		end Status	 	
 	from cte_transaction
 	full outer join cte_integration
 		on cte_transaction.nsu = cte_integration.nsu
