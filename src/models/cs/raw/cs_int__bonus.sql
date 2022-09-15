@@ -7,7 +7,8 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
                     	rfd_users.name as users,
                     	rfd_users.cpf as cpf,
                     	rfd_users.phone as phone,
-                    	rfd_places.id as placeid
+                    	rfd_places.id as placeid,
+                        rfd_users.id as userid
              
             	FROM {{ref('rfd_buyer_pre_payments')}} 
             INNER JOIN {{ref('rfd_transactions')}}  ON rfd_buyer_pre_payments.transactionid  = rfd_transactions.id 
@@ -35,7 +36,8 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
                     	rfd_users.name as users,
                     	rfd_users.cpf as cpf,
                     	rfd_users.phone as phone,
-                    	rfd_places.id as placeid
+                    	rfd_places.id as placeid,
+                        rfd_users.id as userid
             FROM {{ref('rfd_buyer_post_payments')}}
             INNER JOIN {{ref('rfd_transactions')}}  ON rfd_buyer_post_payments.transactionid  = rfd_transactions.id 
             inner join {{ref('rfd_places')}}  on rfd_buyer_post_payments.placeid = rfd_places.id 
@@ -56,6 +58,7 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
  , result_final as 
         (select 
             sum(value) as value, 
+            userid,
             users,
             cpf,
             phone,
@@ -66,16 +69,17 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
             
             where 1=1
 
-            group by 2,3,4,5,6,7
+            group by 2,3,4,5,6,7,8
          )
          
          , cte_final as ( SELECT
             SUM(FLOOR(COALESCE(
                 result_final.value *
                 (rfd_transaction_products.value * rfd_transaction_products.count - rfd_transaction_products.discountvalue) /
-                (SELECT sum(value) FROM rfd_buyer_payments where result_final.transactionid = rfd_buyer_payments.transactionid and result_final.placeid = rfd_buyer_payments.placeid AND NOT rfd_buyer_payments.isRelativeToTip)
+                (SELECT sum(value) FROM {{ref('rfd_buyer_payments')}} where result_final.transactionid = rfd_buyer_payments.transactionid and result_final.placeid = rfd_buyer_payments.placeid AND NOT rfd_buyer_payments.isRelativeToTip)
             , 0))::float)/100 as bonusValue,
             rfd_transaction_products.count as quantidade,
+            userid,
             users,
             cpf,
             phone, 
@@ -89,12 +93,12 @@ with cte_table_inicial as (SELECT    rfd_buyer_pre_payments.transactionid as tra
         FROM result_final
         INNER JOIN {{ref('rfd_transaction_products')}} ON rfd_transaction_products.transactionid = result_final.transactionid
         INNER JOIN {{ref('rfd_products')}} ON rfd_transaction_products.productId = rfd_products.id
-        inner join {{ref('rfd_buyer_payments')}} on rfd_buyer_payments.transactionid = result_final.transactionid
+      
         
         where 1=1
 	
 
-        GROUP BY 2,3,4,5,6,7,8,9
+        GROUP BY 2,3,4,5,6,7,8,9,10,11
         order by data asc 
          )
 
