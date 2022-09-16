@@ -12,7 +12,7 @@ select
       nsu_host_transacao,
       cast(substring(data_transacao_aj, 1,4)||'-' || substring (data_transacao_aj, 5,2)||'-'||substring (data_transacao_aj, 7,2)
       ||' '||substring(horario_transacao, 1,2)||':' ||substring(horario_transacao, 3,2)||':' ||substring(horario_transacao, 5,2)as timestamp) as data_transacao_aj,     
-      "tipo_lancamento",      
+      tipo_lancamento,      
       cast(substring(data_lancamento, 1,4)||'-' || substring (data_lancamento, 5,2)||'-'||substring (data_lancamento, 7,2)as date) as data_lancamento,
       meio_de_captura,
       tipo_ajuste,
