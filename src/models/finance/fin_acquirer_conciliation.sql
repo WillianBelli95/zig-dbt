@@ -3,6 +3,7 @@
     tags=["daily"]
   )
 }}
+
 with cte_integration as (
 	select nsu, 
 		dt_transacao::date as dt_transacao,
