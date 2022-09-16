@@ -326,11 +326,11 @@ with cte_numrv as (
     union all
 
     select 
-        record_id
+        record_id 
     	, null-- cod_ec
         , null
         , null
-        , order_id
+        , record_id
         , null -- nsu novo
         , presentment_amount
         , total_fee_amount
@@ -348,7 +348,7 @@ with cte_numrv as (
         end::text as tipo_evento   	
         , effective_date
         , projected_disbursement_date
-        , 'braintree' as acquirer        
+        , 'paypal' as acquirer        
         ,'fin_btr_activity_report' as table_origin
         , py_timestamp::datetime
     from {{ ref('fin_btr_activity_report') }}
@@ -377,7 +377,7 @@ union all
         , 'Venda' as  tipo_evento
         , dt_criacao --data_inicial_transacao
         , dt_pagamento -- data_prevista_pagamento
-        , 'Aarin' as acquirer       
+        , 'aarin' as acquirer       
         , file_name as table_origin
         , py_timestamp::datetime
     from {{ref('fin_aarin_vendas')}}	
@@ -406,7 +406,7 @@ union all
         , 'Devolucao' as  tipo_evento
         , dt_solicitacao --data_inicial_transacao
         , dt_liquidacao -- data_prevista_pagamento
-        , 'Aarin' as acquirer       
+        , 'aarin' as acquirer       
         , file_name as table_origin
         , py_timestamp::datetime
     from {{ref('fin_aarin_devolucoes')}}	
