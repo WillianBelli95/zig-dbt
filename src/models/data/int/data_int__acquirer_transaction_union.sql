@@ -51,6 +51,8 @@ select dbt_id as id
         when 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
         when 'pagseguro' then transacaoadquirente
         when 'braintreepaypal' then transacaoadquirente
+        when 'paypal' then transacaoadquirente
+        when 'aarin' then codigoautorizacao
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
