@@ -36,6 +36,7 @@ with cte_table as (
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
+			and dms_timestamp >= getdate() - interval '5 hours'
         {%- endif %}
     {%- endif %}
 )

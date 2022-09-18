@@ -56,6 +56,28 @@ with cte_table as (
 		, (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date as dt_ref
 		, row_number() over(partition by {{ table_id }} order by (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date desc) rnk
 	from {{source('spectrum','lnd_get_file_type_2')}}
+	where 1=1
+	{%- if is_incremental() %}
+        {%- if get_start_run_hour() == 0 %}
+        and ((
+            partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ) or (
+            partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        ))
+        {%- else %}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {%- endif %}
+    {%- endif %}
 )
 select *
 from cte_table

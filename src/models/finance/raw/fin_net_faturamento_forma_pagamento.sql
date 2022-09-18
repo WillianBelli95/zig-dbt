@@ -12,7 +12,6 @@ with cte_table as (
         , rank() over(partition by "datareferencia" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_faturamento_forma_pagamento')}}
     where 1=1
-    /*
     {% if is_incremental() -%}
         {% if get_start_run_hour() == 0 -%}
         and ((
@@ -34,7 +33,6 @@ with cte_table as (
             and partition_2::int = date_part(day, current_date)
         {% endif -%}
     {% endif -%}
-    */
 )
 select dms_id
     , {{ normalize_null_values('CodEvento', 'int') }} as CodEvento
