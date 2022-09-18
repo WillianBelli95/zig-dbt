@@ -72,10 +72,6 @@ models:
       enabled: true
       materialized: table
       schema: people
-    it:
-      enabled: false
-      materialized: table
-      schema: it
     data:
       enabled: true
       materialized: table
@@ -84,10 +80,6 @@ models:
       enabled: true
       materialized: table
       schema: metabase
-    study:
-      enabled: true
-      materialized: table
-      schema: study
 
 on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'data'], 'finance') }}"
