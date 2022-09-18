@@ -5,11 +5,10 @@
     )
 }}
 
-{% set dbt_id = 'md5(checkin_id || user_id)' %}
-
 with cte_checkins as (
-    select   
-		rfd_checkins.id as checkin_id
+    select
+        md5(rfd_checkins.id || rfd_users.id) as dbt_id
+		,rfd_checkins.id as checkin_id
 		,rfd_users.id as user_id 
         ,rfd_users.name as user_name
         ,cpf
@@ -50,8 +49,8 @@ with cte_checkins as (
         1,2
 )
 select
-    {{dbt_id}} as dbt_id
-    , place_name
+    dbt_id
+    ,place_name
     ,cte_checkins.place_id
     ,cte_checkins.organizationid
     ,cte_checkins.user_id
