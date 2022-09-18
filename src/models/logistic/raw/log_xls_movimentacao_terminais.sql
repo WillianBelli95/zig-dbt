@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
         unique_key="id",
-		tags=["daily"]
+		tags=["daily"],
+        enabled=false
 	)
 }}
 

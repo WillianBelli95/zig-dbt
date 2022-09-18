@@ -1,6 +1,7 @@
 {{
 	config(
-		tags=["hourly"]
+		tags=["hourly"],
+		enabled=false
 	)
 }}
 

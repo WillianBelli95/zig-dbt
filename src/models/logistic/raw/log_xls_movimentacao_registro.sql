@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
         unique_key = "id",
-		tags=["hourly"]
+		tags=["hourly"],
+        enabled=false
 	)
 }}
 
