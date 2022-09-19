@@ -1,7 +1,8 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="clickup_id"
+		unique_key="clickup_id",
+        enabled=false
 	)
 }}
 
