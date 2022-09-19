@@ -94,6 +94,7 @@ with cte_numrv as (
         , dt_pagamento
         , 'getnet' as acquirer        
         ,'fin_get_detalhe_cv' as table_origin
+        , True as fl_concil
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}
     join cte_numrv
@@ -212,6 +213,7 @@ with cte_numrv as (
         , dt_pagamento
         , 'getnet' as acquirer             
         , 'fin_get_ajustes' as table_origin
+        , False as fl_concil
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_ajustes') }}     
     join cte_numrv
@@ -265,6 +267,7 @@ with cte_numrv as (
         , data_prevista_pagamento
         , 'pagseguro' as acquirer        
         , 'fin_pgs_transacional' as table_origin
+        , True as fl_concil
         , py_timestamp::datetime
     from {{ ref('fin_pgs_transacional') }}
     where 1=1
@@ -314,7 +317,8 @@ with cte_numrv as (
         , null -- data_prevista_pagamento
         , 'pagseguro' as acquirer       
         , 'fin_pgs_financeiro' as table_origin
-        , py_timestamp::datetime
+        , False as fl_concil
+        , py_timestamp::datetime        
     from {{ref('fin_pgs_financeiro')}}
 	left join cte_num_serie
 	on fin_pgs_financeiro.codigo_transacao = cte_num_serie.codigo_transacao
@@ -350,6 +354,7 @@ with cte_numrv as (
         , projected_disbursement_date
         , 'paypal' as acquirer        
         ,'fin_btr_activity_report' as table_origin
+        , True as fl_concil
         , py_timestamp::datetime
     from {{ ref('fin_btr_activity_report') }}
     where 1=1
@@ -379,6 +384,7 @@ union all
         , dt_pagamento -- data_prevista_pagamento
         , 'aarin' as acquirer       
         , file_name as table_origin
+        , True as fl_concil
         , py_timestamp::datetime
     from {{ref('fin_aarin_vendas')}}	
     where 1=1
@@ -408,6 +414,7 @@ union all
         , dt_liquidacao -- data_prevista_pagamento
         , 'aarin' as acquirer       
         , file_name as table_origin
+        , False as fl_concil
         , py_timestamp::datetime
     from {{ref('fin_aarin_devolucoes')}}	
     where 1=1
