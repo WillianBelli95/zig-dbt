@@ -10,6 +10,7 @@ with cte_table as (
     select *
         , row_number() over(partition by id order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_ckp_task')}}
+    where 1=1
     {% if is_incremental() %}
         {% if get_start_run_hour() == 0 %}
         and ((
