@@ -6,7 +6,7 @@ with cte_convert as (
 select
 	* 	
 	, cast(replace(valor_pix, ',', '') as integer) as valor_p	
-	, cast(replace(valor_devlvido, ',', '') as integer) as valor_d	
+	, cast(replace(valor_devolvido, ',', '') as integer) as valor_d	
 	, cast(replace(valor_retido_aarin, ',', '') as integer) as valor_ra
     , row_number () over(partition by id_cobranca order by py_timestamp desc) as rnk
 from {{source(source_schema, source_table)}}
