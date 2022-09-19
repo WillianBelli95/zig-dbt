@@ -326,7 +326,7 @@ with cte_numrv as (
     union all
 
     select 
-        record_id 
+        order_id 
     	, null-- cod_ec
         , null
         , null

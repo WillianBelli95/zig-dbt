@@ -4,6 +4,41 @@
   )
 }}
 
+with cte_table as (
+select
+	--bloco básico de infos
+	nsu
+	, acquirer
+	, system_origin
+	, case
+		when system_origin is not null and transaction_value is null then 'Apartada'
+		else "status"
+	end as "status"
+	, chave_concil
+	--bloco de infos de adquirente
+	, integration_terminal
+	, integration_value
+	, integration_date
+	, integration_type
+	--bloc de infos transações internas
+	, place_id
+	, event_id
+	, beginat
+	, transaction_terminal
+	, transaction_type
+	, sum(coalesce(transaction_value, 0)) as transaction_value
+	, min(transaction_date) as transaction_date
+from {{ref('data_int__acquirer_conciliation')}}
+group by
+	1,2,3,4,5,6,7,8,9,10,11,12,13,14
+)
+select *
+	, case when round(transaction_value, 2) = round(integration_value, 2) then true else false end as is_same_amount
+from cte_table
+
+
+/*
+backup de processo anterior
 with cte_integration as (
 	select nsu, 
 		dt_transacao::date as dt_transacao,
@@ -76,3 +111,4 @@ cte_transaction as (
 			cte_transaction."date" >= cte_integration.dt_transacao - interval '1 days'
 			and cte_transaction."date" <= cte_integration.dt_transacao + interval '1 days'
 		)
+*/
