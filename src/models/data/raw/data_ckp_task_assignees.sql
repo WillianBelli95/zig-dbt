@@ -12,7 +12,7 @@ with cte_table as (
         , py_timestamp
         , row_number() over(partition by id order by py_timestamp desc) as rnk
     from
-        {{ref('lnd_ckp_task')}} as lnd_ckp_task,
+        {{ref('data_ckp_tasks')}} as lnd_ckp_task,
         (select num from {{ref('data_int__zero_to_n')}} where num <= 15) as data_int__zero_to_n
     where 1=1
         and assignees <> '[]'
