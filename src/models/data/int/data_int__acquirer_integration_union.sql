@@ -263,7 +263,7 @@ with cte_numrv as (
         	when '12' then 'Encerramento Pre-chargeback'
         	else 'VALIDAR'
         end::text as tipo_evento
-        , data_inicial_transacao
+        , data_venda_ajuste
         , data_prevista_pagamento
         , 'pagseguro' as acquirer        
         , 'fin_pgs_transacional' as table_origin
@@ -313,7 +313,7 @@ with cte_numrv as (
         	when '11' then 'Chargeback financeiro'
         	else 'VALIDAR'
         end::text as tipo_evento
-        , data_inicial_transacao
+        , data_venda_ajuste
         , null -- data_prevista_pagamento
         , 'pagseguro' as acquirer       
         , 'fin_pgs_financeiro' as table_origin

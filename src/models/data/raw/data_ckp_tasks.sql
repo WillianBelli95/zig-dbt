@@ -48,7 +48,7 @@ select id
     , case archived when 'True' then true else false end as archived
     , nullif(json_extract_path_text("creator", 'id', true), '') as creator_id
     , nullif(json_extract_path_text("creator", 'username', true), '') as creator_username
-    , nullif(json_extract_path_text("creator", 'profilePicture', true), '') as creator_profile_picture
+    , {{ normalize_null_values('nullif(json_extract_path_text("creator", "profilePicture", true), '')', '') }} as creator_profile_picture
     , assignees
     , watchers
     , checklists
