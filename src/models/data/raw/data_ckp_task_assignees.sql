@@ -48,7 +48,7 @@ select
     , json_extract_path_text(assignees, 'username', true) as assignees_username
     , json_extract_path_text(assignees, 'initials', true) as assignees_initials
     , json_extract_path_text(assignees, 'email', true) as assignees_email
-    , json_extract_path_text({{ normalize_null_values('assignees', '') }}, 'profilePicture', true) as assignees_profile_picture
+    , {{ normalize_null_values("nullif(json_extract_path_text('assignees', 'profilePicture', true), '')", '') }} as assignees_profile_picture
     , py_timestamp
 from cte_table
 where rnk = 1
