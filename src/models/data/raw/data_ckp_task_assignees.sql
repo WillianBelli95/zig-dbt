@@ -8,7 +8,7 @@
 with cte_table as (
     select
         lnd_ckp_task.id as task_id
-        , json_extract_array_element_text(assignees, (data_int__zero_to_n.num+1)::int) as assignees
+        , json_extract_array_element_text(assignees, (data_int__zero_to_n.num)::int) as assignees
         , py_timestamp
         , row_number() over(partition by id order by py_timestamp desc) as rnk
     from
@@ -16,7 +16,7 @@ with cte_table as (
         (select num from {{ref('data_int__zero_to_n')}} where num <= 15) as data_int__zero_to_n
     where 1=1
         and assignees <> '[]'
-        and data_int__zero_to_n.num+1 < JSON_ARRAY_LENGTH(assignees)
+        and data_int__zero_to_n.num < JSON_ARRAY_LENGTH(assignees)
 )
 select
     md5(task_id || json_extract_path_text(assignees, 'id', true)) as dbt_id
