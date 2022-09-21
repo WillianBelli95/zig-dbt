@@ -477,10 +477,10 @@ union all
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_devolucoes')
     {%- endif %}
-/*
+
     union all
 
-    select 
+select 
          system_key_cmm
         , numero_ec_safrapay_submissor
         , codigo_autorizacao
@@ -489,14 +489,23 @@ union all
         , right('000000'||(codigo_autorizacao)::text,6) || right('000000000'||(nsu_host_transacao)::text,12) as chave_concil
         , valor_bruto_venda
         , valor_desconto
-        , numero_total_parcelas
+        , cast(numero_total_parcelas as integer)
         , valor_bruto_parcela
         , numero_terminal
         , left(numero_cartao, 6) as cartao_bin
         , right(numero_cartao, 4) as cartao_holder
-        , tipo_do_produto
-        , codigo_bandeira_arranjo 
-        , 'venda' as tipo_evento
+        , case 
+        	when tipo_do_produto = 'C' then 'Credit'
+        	when tipo_do_produto = 'D' then 'Debit'
+        end as Produto        
+        , case 
+        	when codigo_bandeira_arranjo = 'AMEX' then 'AMEX'
+        	when codigo_bandeira_arranjo = 'ELO' then 'ELO'
+        	when codigo_bandeira_arranjo = 'MICRD' then 'Mastercard'
+        	when codigo_bandeira_arranjo = 'VISA' then 'Visa'
+        	when codigo_bandeira_arranjo = 'HIPR' then 'HIPERCARD'
+        end as Bandeira 
+        , 'venda' as tipo_evento 
         , data_transacao
         , dt_original_previsao_pagamento
         , 'safra' as acquirer
@@ -504,7 +513,7 @@ union all
         , True as fl_concil
         , min(dms_timestamp::datetime)     
     from {{ref('fin_safra_cv')}}
-    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21*/
+    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
 )
 select *
     , {{ dbt_id }} as dbt_id
