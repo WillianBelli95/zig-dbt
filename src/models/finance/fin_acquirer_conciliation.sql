@@ -15,7 +15,7 @@ select
 		else "status"
 	end as "status"
 	, chave_concil
-	, operacao -- apenas vem da net e zig
+	, operacao -- apenas vem da net e nao temos zig ainda. 
 	--bloco de infos de adquirente
 	, integration_terminal
 	, integration_value
