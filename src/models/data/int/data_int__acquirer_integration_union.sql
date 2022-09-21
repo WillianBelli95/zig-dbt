@@ -94,7 +94,10 @@ with cte_numrv as (
         , dt_pagamento
         , 'getnet' as acquirer        
         ,'fin_get_detalhe_cv' as table_origin
-        , True as fl_concil
+        , case 
+        when status_transacao = 'c' then True 
+        when status_transacao = 'x' then False
+        end as fl_concil
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}
     join cte_numrv
@@ -195,8 +198,8 @@ with cte_numrv as (
         	when '09-' then 'Débito Carga e Recarga Cartão Pré Pago'
         	when '10+' then 'Crédito Manutenção de Cartão'
         	when '10-' then 'Débito Manutenção de Cartão'
-        	when '11+' then 'Crédito Venda de Cartão '
-        	when '11-' then 'Débito Venda de Cartão '
+        	when '11+' then 'Crédito Venda de Cartão'
+        	when '11-' then 'Débito Venda de Cartão'
         	when '12+' then 'Crédito Cancelamento com motivo de Estorno'
         	when '12-' then 'Débito Cancelamento com motivo de Estorno'
         	when '13+' then 'Crédito Recarga com cartão'
@@ -213,7 +216,40 @@ with cte_numrv as (
         , dt_pagamento
         , 'getnet' as acquirer             
         , 'fin_get_ajustes' as table_origin
-        , False as fl_concil
+        , case motivo_ajuste || sinal_ajuste  
+        	when '01+' then False
+        	when '01-' then False
+        	when '02+' then False
+        	when '02-' then False
+        	when '03+' then False
+        	when '03-' then False
+        	when '04+' then False
+        	when '04-' then False
+        	when '05+' then False
+        	when '05-' then False
+        	when '06+' then False
+        	when '06-' then False
+        	when '07+' then False
+        	when '07-' then False
+        	when '08+' then False
+        	when '08-' then False
+        	when '09+' then False
+        	when '09-' then False
+        	when '10+' then False
+        	when '10-' then False
+        	when '11+' then False
+        	when '11-' then False
+        	when '12+' then False
+        	when '12-' then False
+        	when '13+' then False
+        	when '13-' then False
+        	when '14+' then False
+        	when '14-' then False
+        	when '15+' then False
+        	when '15-' then False
+        	when '16+' then False
+        	when '16-' then False 
+            end  as fl_concil 
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_ajustes') }}     
     join cte_numrv
@@ -267,7 +303,16 @@ with cte_numrv as (
         , data_prevista_pagamento
         , 'pagseguro' as acquirer        
         , 'fin_pgs_transacional' as table_origin
-        , True as fl_concil
+        , case tipo_evento
+            when '1' then True
+        	when '2' then False
+        	when '3' then False
+        	when '4' then False
+        	when '5' then False
+        	when '6' then False
+        	when '11' then False
+        	when '12' then False 
+            end as fl_concil
         , py_timestamp::datetime
     from {{ ref('fin_pgs_transacional') }}
     where 1=1
@@ -317,7 +362,15 @@ with cte_numrv as (
         , null -- data_prevista_pagamento
         , 'pagseguro' as acquirer       
         , 'fin_pgs_financeiro' as table_origin
-        , False as fl_concil
+        , case tipo_evento
+        	when '1' then False
+        	when '2' then False
+        	when '3' then False
+        	when '4' then False
+        	when '5' then False
+        	when '6' then False
+        	when '11' then False
+        	end as fl_concil
         , py_timestamp::datetime        
     from {{ref('fin_pgs_financeiro')}}
 	left join cte_num_serie
@@ -354,7 +407,10 @@ with cte_numrv as (
         , projected_disbursement_date
         , 'paypal' as acquirer        
         ,'fin_btr_activity_report' as table_origin
-        , True as fl_concil
+        , case record_type 
+        	when 'sale' then True
+        	when 'refund' then False
+        	end as fl_concil
         , py_timestamp::datetime
     from {{ ref('fin_btr_activity_report') }}
     where 1=1
@@ -421,6 +477,34 @@ union all
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_devolucoes')
     {%- endif %}
+/*
+    union all
+
+    select 
+         system_key_cmm
+        , numero_ec_safrapay_submissor
+        , codigo_autorizacao
+        , nsu_host_transacao
+        , right('000000'||(codigo_autorizacao)::text,6) || right('000000000'||(nsu_host_transacao)::text,12) as nsu
+        , right('000000'||(codigo_autorizacao)::text,6) || right('000000000'||(nsu_host_transacao)::text,12) as chave_concil
+        , valor_bruto_venda
+        , valor_desconto
+        , numero_total_parcelas
+        , valor_bruto_parcela
+        , numero_terminal
+        , left(numero_cartao, 6) as cartao_bin
+        , right(numero_cartao, 4) as cartao_holder
+        , tipo_do_produto
+        , codigo_bandeira_arranjo 
+        , 'venda' as tipo_evento
+        , data_transacao
+        , dt_original_previsao_pagamento
+        , 'safra' as acquirer
+        , 'fin_safra_cv' as table_origin
+        , True as fl_concil
+        , min(dms_timestamp::datetime)     
+    from {{ref('fin_safra_cv')}}
+    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21*/
 )
 select *
     , {{ dbt_id }} as dbt_id
