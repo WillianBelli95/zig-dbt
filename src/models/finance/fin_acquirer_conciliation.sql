@@ -15,6 +15,7 @@ select
 		else "status"
 	end as "status"
 	, chave_concil
+	, operacao -- apenas vem da net e zig
 	--bloco de infos de adquirente
 	, integration_terminal
 	, integration_value
@@ -25,7 +26,7 @@ select
 	, event_id
 	, beginat
 	, transaction_terminal
-	, transaction_type
+	, transaction_type	
 	, sum(coalesce(transaction_value, 0)) as transaction_value
 	, min(transaction_date) as transaction_date
 from {{ref('data_int__acquirer_conciliation')}}

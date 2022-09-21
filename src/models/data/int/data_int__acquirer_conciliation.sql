@@ -13,7 +13,7 @@ cte_integration as (
 		and data_int__acquirer_integration_union.nsu is not null
 		and data_int__acquirer_integration_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and data_int__acquirer_integration_union.produto <> 'Saldo'	
-	    and data_int__acquirer_integration_union.dt_transacao >= '2022-04-20'::date   
+	    and data_int__acquirer_integration_union.dt_transacao >= '2022-01-01'::date   
 		and data_int__acquirer_integration_union.fl_concil = True
 	group by 1, 2, 3, 4, 5, 6, 7,8
 )
@@ -35,7 +35,7 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu is not null
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
-		and data_int__acquirer_transaction_union."date" >= '2022-05-01'::date       
+		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date       
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 )
 select
