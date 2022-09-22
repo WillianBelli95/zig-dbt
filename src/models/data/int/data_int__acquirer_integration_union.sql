@@ -95,8 +95,8 @@ with cte_numrv as (
         , 'getnet' as acquirer        
         ,'fin_get_detalhe_cv' as table_origin
         , case 
-        when status_transacao = 'c' then True 
-        when status_transacao = 'x' then False
+        when status_transacao = 'C' then True 
+        when status_transacao = 'X' then False
         end as fl_concil
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}

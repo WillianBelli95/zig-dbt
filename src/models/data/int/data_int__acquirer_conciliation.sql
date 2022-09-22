@@ -29,6 +29,7 @@ cte_integration as (
 		"type", 		 
 		beginat ,
 		acquirer,
+		operacao, 
 		sum(amount) as amount 
 	from {{ref('data_int__acquirer_transaction_union')}}
 	where 1=1
@@ -36,7 +37,7 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date       
-	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12
 )
 select
 	coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
@@ -82,6 +83,7 @@ select
 	, cte_integration.dt_transacao_original as integration_date
 	, cte_integration.produto as integration_type
 	, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
+	, cte_transaction.operacao as operacao
 	, case 
 		when cte_transaction.nsu is not null and cte_integration.nsu is not null then 'Conciliado'
 		when cte_transaction.nsu is null and cte_integration.nsu is not null then 'Não conciliado interno'

@@ -15,7 +15,7 @@ select
 		else "status"
 	end as "status"
 	, chave_concil
-	, operacao -- apenas vem da net e zig
+	, operacao -- apenas vem da net e nao temos zig ainda. 
 	--bloco de infos de adquirente
 	, integration_terminal
 	, integration_value
@@ -31,7 +31,7 @@ select
 	, min(transaction_date) as transaction_date
 from {{ref('data_int__acquirer_conciliation')}}
 group by
-	1,2,3,4,5,6,7,8,9,10,11,12,13,14
+	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
 )
 select *
 	, case when round(transaction_value, 2) = round(integration_value, 2) then true else false end as is_same_amount
