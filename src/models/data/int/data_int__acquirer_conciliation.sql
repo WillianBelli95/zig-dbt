@@ -1,7 +1,7 @@
 with
 cte_integration as (
 	select nsu, 
-		dt_transacao::date as dt_transacao,
+		(case when date_trunc('hour', dt_transacao) < 8 then dt_transacao - interval '1 days' else dt_transacao end)::date as dt_transacao,
 		dt_transacao as dt_transacao_original,  
 		produto, 
 		valor_transacao, 
@@ -37,7 +37,8 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu is not null
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
-		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date       
+		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
+		and acquirer <> 'paypal' -- Requisitado por Gabriel Rocha em 22/09/22
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12
 )
 select
