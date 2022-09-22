@@ -2,7 +2,7 @@
     config(
         materialized="incremental",
         unique_key="dbt_id",
-        enabled=false
+        enabled=true
     )
 }}
 
