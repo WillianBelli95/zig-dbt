@@ -47,13 +47,13 @@ select dbt_id as id
     , datareferencia::date
     , datahorarealizacao as "date"
     , true hassucceded
-    , case lower(adquirente)
-        when 'getnet' and nsu = '' then transacaoadquirente
-        when 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
-        when 'pagseguro' then transacaoadquirente
-        when 'braintreepaypal' then paymentid
-        when 'paypal' then paymentid
-        when 'aarin' then codigoautorizacao
+    , case
+        when lower(adquirente) = 'getnet' and nsu = '' then transacaoadquirente
+        when lower(adquirente) = 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
+        when lower(adquirente) = 'pagseguro' then transacaoadquirente
+        when lower(adquirente) = 'braintreepaypal' then paymentid
+        when lower(adquirente) = 'paypal' then paymentid
+        when lower(adquirente) = 'aarin' then codigoautorizacao
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
