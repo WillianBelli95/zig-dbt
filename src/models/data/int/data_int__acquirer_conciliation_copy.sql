@@ -1,3 +1,9 @@
+{{
+	config(
+		enabled=false
+	)
+}}
+
 with
 cte_integration as (
 	select nsu, 
