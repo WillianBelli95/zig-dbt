@@ -5,6 +5,7 @@ cte_integration as (
 		dt_transacao as dt_transacao_original,  
 		produto, 
 		valor_transacao, 
+		valor_comissao_venda, 
 		acquirer, 
 		cod_terminal, 
 		chave_concil
@@ -15,7 +16,7 @@ cte_integration as (
 		and data_int__acquirer_integration_union.produto <> 'Saldo'	
 	    and data_int__acquirer_integration_union.dt_transacao >= '2022-01-01'::date   
 		and data_int__acquirer_integration_union.fl_concil = True
-	group by 1, 2, 3, 4, 5, 6, 7,8
+	group by 1, 2, 3, 4, 5, 6, 7,8,9
 )
 , cte_transaction as (
 	select id, 
@@ -80,6 +81,7 @@ select
 	--, coalesce(cte_integration.nsu is not null, false) as is_integration_found
 	, cte_integration.cod_terminal as integration_terminal
 	, cte_integration.valor_transacao as integration_value
+	, cte_integration.valor_comissao_venda as integration_comissao_venda
 	, cte_integration.dt_transacao_original as integration_date
 	, cte_integration.produto as integration_type
 	, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount

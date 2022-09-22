@@ -19,6 +19,7 @@ select
 	--bloco de infos de adquirente
 	, integration_terminal
 	, integration_value
+	, integration_comissao_venda
 	, integration_date
 	, integration_type
 	--bloc de infos transações internas
