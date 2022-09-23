@@ -15,16 +15,22 @@ with cte_filter as (
 )
 {% endif %}
 select
-    md5(userid || eventid || paymenttype || transactiontype || case isrelativetotip when true then 'true' else 'false' end) as dbt_id
-    , userid
-    , placeid
-    , eventid
-    , paymenttype
-    , transactiontype
-    , isrelativetotip
-    , max(dms_timestamp) as dms_timestamp
-    , sum(paid) as paid
-    , sum(not_paid) as not_paid
+    md5(
+        data_int__transaction_payments.userid ||
+        data_int__transaction_payments.eventid ||
+        data_int__transaction_payments.paymenttype ||
+        data_int__transaction_payments.transactiontype || 
+        case data_int__transaction_payments.isrelativetotip when true then 'true' else 'false' end
+    ) as dbt_id
+    , data_int__transaction_payments.userid
+    , data_int__transaction_payments.placeid
+    , data_int__transaction_payments.eventid
+    , data_int__transaction_payments.paymenttype
+    , data_int__transaction_payments.transactiontype
+    , data_int__transaction_payments.isrelativetotip
+    , max(data_int__transaction_payments.dms_timestamp) as dms_timestamp
+    , sum(data_int__transaction_payments.paid) as paid
+    , sum(data_int__transaction_payments.not_paid) as not_paid
 from
     {{ ref('data_int__transaction_payments') }} as data_int__transaction_payments
 {% if is_incremental() %}
