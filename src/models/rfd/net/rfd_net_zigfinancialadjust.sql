@@ -18,7 +18,7 @@ with cte_table as (
         , competency::datetime as competency
         , event_name
         , tnyservico::float::int as tnyservico
-        , {{ normalizae_null_values('dtmregistro', 'datetime') }} as dtmregistro
+        , {{ normalize_null_values('dtmregistro', 'datetime') }} as dtmregistro
         , dtmreferencia::datetime as dtmreferencia
         , tnystatusenvio::int as tnystatusenvio
         , zigfinancialadjust_id::int as zigfinancialadjust_id
