@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
         unique_key="dbt_id",
-		tags=["hourly"],
+		tags=["hourly", "concil"],
         enabled=true
 	)
 }}

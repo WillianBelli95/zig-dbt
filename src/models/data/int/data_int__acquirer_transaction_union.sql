@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="id",
-        enabled=true
+        enabled=true,
+        tags=["concil"]
 	)
 }}
 

@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="dbt_id",
-        enabled=true
+        enabled=true,
+        tags=["concil"]
 	)
 }}
 

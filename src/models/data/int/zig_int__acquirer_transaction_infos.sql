@@ -1,7 +1,8 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="acquirertransactionid"
+		unique_key="acquirertransactionid",
+        tags=["concil"]
 	)
 }}
 
