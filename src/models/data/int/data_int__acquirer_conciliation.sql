@@ -7,7 +7,7 @@
 with
 cte_integration as (
 	select nsu, 
-		(case when date_trunc('hour', dt_transacao) < 8 then dt_transacao - interval '1 days' else dt_transacao end)::date as dt_transacao,
+		(case when date_part('hour', dt_transacao) < 8 then dt_transacao - interval '1 days' else dt_transacao end)::date as dt_transacao,
 		dt_transacao as dt_transacao_original,  
 		produto, 
 		valor_transacao, 
