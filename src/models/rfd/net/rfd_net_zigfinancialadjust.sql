@@ -1,30 +1,30 @@
 {{
 	config(
-		materialized="table"
+		materialized="table",
+        tags=['daily']
 	)
 }}
 
 {% set source_schema = 'spectrum' %}
-{% set source_table = 'lnd_net_abt_zigfinancialadjust' %}
+{% set source_table = 'lnd_py_zigfinancialadjust' %}
 
 with cte_table as (
     select
         obs
-        , valor
-        , paydate
+        , valor::float as valor
+        , paydate::datetime as paydate
         , dtmenvio::datetime as dtmenvio
-        , event_id
-        , competency
+        , event_id::int as event_id
+        , competency::datetime as competency
         , event_name
-        , tnyservico
-        , dtmregistro::datetime as dtmregistro
+        , tnyservico::float::int as tnyservico
+        , {{ normalizae_null_values('dtmregistro', 'datetime') }} as dtmregistro
         , dtmreferencia::datetime as dtmreferencia
-        , tnystatusenvio
-        , zigfinancialadjust_id
-        , zigfinancialadjust_category_id
-        , _airbyte_ab_id
-        , _airbyte_emitted_at
-        , rank() over(partition by "_airbyte_emitted_at") as rnk
+        , tnystatusenvio::int as tnystatusenvio
+        , zigfinancialadjust_id::int as zigfinancialadjust_id
+        , zigfinancialadjust_category_id::int as zigfinancialadjust_category_id
+        , py_timestamp
+        , rank() over(partition by "py_timestamp") as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
         and partition_0::int = date_part(year, current_date)
