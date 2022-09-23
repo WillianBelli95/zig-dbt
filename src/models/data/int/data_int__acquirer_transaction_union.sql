@@ -48,7 +48,7 @@ select dbt_id as id
     , datahorarealizacao as "date"
     , true hassucceded
     , case
-        when lower(adquirente) = 'getnet' and nsu = '' then transacaoadquirente
+        when lower(adquirente) = 'getnet' and nsu = '' and terminalfisico = '' then transacaoadquirente
         when lower(adquirente) = 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
         when lower(adquirente) = 'pagseguro' then transacaoadquirente
         when lower(adquirente) = 'braintreepaypal' then paymentid
@@ -91,6 +91,7 @@ where 1=1
 {% endif %}
 
 union all
+
 select
     rfd_pix_payments.id -- id
     , rfd_pix_charges.placeid --placeid
@@ -103,7 +104,7 @@ select
     , (rfd_events.beginat - interval '3 hours')::date as beginat
     , rfd_pix_payments.createdat --"date"
     , True as hassucceded
-    , null as nsu
+    , rfd_pix_payments.e2eid as nsu
     , null as authorization_code
     , null as brand
     , null as card_bin

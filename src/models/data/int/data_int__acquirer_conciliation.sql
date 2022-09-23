@@ -1,3 +1,9 @@
+{{
+	config(
+		tags=["hourly"]
+	)
+}}
+
 with
 cte_integration as (
 	select nsu, 
@@ -8,7 +14,12 @@ cte_integration as (
 		valor_comissao_venda, 
 		acquirer, 
 		cod_terminal, 
-		chave_concil
+		chave_concil,
+		cod_ec,
+		bandeira,
+		cod_autorizacao,
+		cartao_bin,
+		cartao_holder
 	from {{ref('data_int__acquirer_integration_union')}}
 	where 1=1
 		and data_int__acquirer_integration_union.nsu is not null
@@ -16,7 +27,7 @@ cte_integration as (
 		and data_int__acquirer_integration_union.produto <> 'Saldo'	
 	    and data_int__acquirer_integration_union.dt_transacao >= '2022-01-01'::date   
 		and data_int__acquirer_integration_union.fl_concil = True
-	group by 1, 2, 3, 4, 5, 6, 7,8,9
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 , cte_transaction as (
 	select id, 
@@ -85,6 +96,11 @@ select
 	, cte_integration.valor_comissao_venda as integration_comissao_venda
 	, cte_integration.dt_transacao_original as integration_date
 	, cte_integration.produto as integration_type
+	, cte_integration.cod_ec as integration_cod_ec
+	, cte_integration.bandeira as integration_bandeira
+	, cte_integration.cod_autorizacao as integration_cod_autorizacao
+	, cte_integration.cartao_holder as integration_cartao_holder
+	, cte_integration.cartao_bin as integration_cartao_bin
 	, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
 	, cte_transaction.operacao as operacao
 	, case 
