@@ -523,7 +523,7 @@ select
             , numero_ec_safrapay_submissor
             , null -- cod_autoriazacao
             , nsu_host_transacao_original            
-            , right('000000'||(left(num_cartao_transacao_original, 6))::text,6) ||right('000000'||(right(num_cartao_transacao_original, 4))::text,6) || right('000000000'||(nsu_host_transacao_original)::text,12 ) ass nsu
+            , right('000000'||(left(num_cartao_transacao_original, 6))::text,6) ||right('000000'||(right(num_cartao_transacao_original, 4))::text,6) || right('000000000'||(nsu_host_transacao_original)::text,12 ) as nsu
             , right('000000'||(left(num_cartao_transacao_original, 6))::text,6) ||right('000000'||(right(num_cartao_transacao_original, 4))::text,6) || right('000000000'||(nsu_host_transacao_original)::text,12 ) as chave_concil
             , valor_bruto
             , valor_desconto_comissao
