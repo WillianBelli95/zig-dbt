@@ -105,7 +105,7 @@ with cte_numrv as (
         on fin_get_detalhe_cv.num_rv  = cte_numrv.numero_rv 
     where 1=1
     {%- if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_detalhe_cv')
+        and dt_ref::date >= (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_detalhe_cv')::date
     {%- endif %}
 
     union all
