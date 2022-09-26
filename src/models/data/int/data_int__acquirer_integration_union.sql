@@ -515,6 +515,49 @@ select
         , min(dms_timestamp::datetime)     
     from {{ref('fin_safra_cv')}}
     group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+
+    	union all
+
+    select 
+            system_key_cmm
+            , numero_ec_safrapay_submissor
+            , null -- cod_autoriazacao
+            , nsu_host_transacao_original            
+            , right('000000'||(left(num_cartao_transacao_original, 6))::text,6) ||right('000000'||(right(num_cartao_transacao_original, 4))::text,6) || right('000000000'||(nsu_host_transacao_original)::text,12 ) ass nsu
+            , right('000000'||(left(num_cartao_transacao_original, 6))::text,6) ||right('000000'||(right(num_cartao_transacao_original, 4))::text,6) || right('000000000'||(nsu_host_transacao_original)::text,12 ) as chave_concil
+            , valor_bruto
+            , valor_desconto_comissao
+            , cast(numero_total_parcelas as integer)
+            , null --valor_bruto_parcela
+            , numero_terminal
+            , left(num_cartao_transacao_original, 6) as cartao_bin
+            , right(num_cartao_transacao_original, 4) as cartao_holder
+            , case 
+                when modalidade_venda = 'CRAV' then 'Credit'
+                when modalidade_venda = 'CRED' then 'Credit'
+                when modalidade_venda = 'DBAV' then 'Debit'
+            end as Produto        
+            , case 
+                when codigo_bandeira = 'AMEX' then 'AMEX'
+                when codigo_bandeira = 'ELO'   then 'ELO'
+                when codigo_bandeira = 'MICRD' then 'Mastercard'
+                when codigo_bandeira = 'VISA' then 'Visa'
+                when codigo_bandeira = 'HIPR' then 'HIPERCARD'
+            end as Bandeira 
+            , case 
+                when tipo_ajuste = '1' then 'Ajuste a credito'
+                when tipo_ajuste = '2' then 'Ajuste a debito'
+                when tipo_ajuste = '7' then 'Ajuste informativo credito'
+                when tipo_ajuste = '8' then 'Ajuste informativo debito'
+            end as tipo_evento
+            , data_transacao_original
+            , dt_original_previsao_pagamento
+            , 'safra' as acquirer
+            , 'fin_safra_aj' as table_origin
+            , False as fl_concil
+           -- , min(dms_timestamp::datetime)     
+        from {{ref('fin_safra_aj')}}
+        group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
 )
 select *
     , {{ dbt_id }} as dbt_id
