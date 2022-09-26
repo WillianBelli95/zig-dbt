@@ -18,7 +18,7 @@ select sntcodigooperadora::int as sntcodigooperadora
     , sntcodigoproduto::int as sntcodigoproduto
     , vchnomereduzido
     , vchnomeexpandido
-    , vchmensagemhabilitaca
+    , vchmensagemhabilitacao
     , intvalidade::int as intvalidade
     , case bitprecovariavel when 'True' then true else false end as bitprecovariavel
     , numprecoface::float as numprecoface
