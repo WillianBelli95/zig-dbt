@@ -555,9 +555,9 @@ select
             , 'safra' as acquirer
             , 'fin_safra_aj' as table_origin
             , False as fl_concil
-           -- , min(dms_timestamp::datetime)     
+            , null    
         from {{ref('fin_safra_aj')}}
-        group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20
+        group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20, 21
 )
 select *
     , {{ dbt_id }} as dbt_id
