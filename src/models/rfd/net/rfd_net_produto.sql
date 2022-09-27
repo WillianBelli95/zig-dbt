@@ -9,30 +9,30 @@ with cte_file as (
     select max(py_timestamp) as py_timestamp
     from {{source('spectrum', 'lnd_py_produto')}}
     where 1=1
-        and partition_0 = date_part(year, current_date)
+        /*and partition_0 = date_part(year, current_date)
         and partition_1 = date_part(month, current_date)
-        and partition_2 = date_part(day, current_date)
+        and partition_2 = date_part(day, current_date)*/
 )
 
-select sntcodigooperadora::int as sntcodigooperadora
-    , sntcodigoproduto::int as sntcodigoproduto
+select {{ normalize_null_values('sntcodigooperadora','int') }} as sntcodigooperadora
+    , {{ normalize_null_values('sntcodigoproduto','int') }} as sntcodigoproduto
     , vchnomereduzido
     , vchnomeexpandido
     , vchmensagemhabilitacao
-    , intvalidade::int as intvalidade
+    , {{ normalize_null_values('intvalidade','int') }} as intvalidade
     , case bitprecovariavel when 'True' then true else false end as bitprecovariavel
-    , numprecoface::float as numprecoface
-    , numvalorbonus::float as numvalorbonus
+    , {{ normalize_null_values('numprecoface','float') }} as numprecoface
+    , {{ normalize_null_values('numvalorbonus','float') }} as numvalorbonus
     , case bitativo when 'True' then true else false end as bitativo
-    , tnydiasestoqueideal::int as tnydiasestoqueideal
-    , tipoproduto_id::int as tipoproduto_id
-    , sntordemexibicao::float as sntordemexibicao
+    , {{ normalize_null_values('tnydiasestoqueideal','int') }} as tnydiasestoqueideal
+    , {{ normalize_null_values('tipoproduto_id','int') }} as tipoproduto_id
+    , {{ normalize_null_values('sntordemexibicao','float') }} as sntordemexibicao
     , {{ normalize_null_values('vchcodigoprodutofornecedor', '')}} as vchcodigoprodutofornecedor
-    , numvalormin::float as numvalormin
-    , numvalormax::float as numvalormax
+    , {{ normalize_null_values('numvalormin','float') }} as numvalormin
+    , {{ normalize_null_values('numvalormax','float') }} as numvalormax
     , case bitonline when 'True' then true else false end as bitonline
     , {{ normalize_null_values('vchlegendacodigo', '') }} as vchlegendacodigo
-    , tnydiaspontoressuprimento::int as tnydiaspontoressuprimento
+    , {{ normalize_null_values('tnydiaspontoressuprimento','int') }} as tnydiaspontoressuprimento
     , case bitregional when 'True' then true else false end as bitregional
     , case bitnaorequertelefone when 'True' then true else false end as bitnaorequertelefone
     , {{ normalize_null_values('vchchavese', '') }} as vchchavese
@@ -50,7 +50,7 @@ select sntcodigooperadora::int as sntcodigooperadora
     , case bitdebito when 'True' then true else false end as bitdebito
     , {{ normalize_null_values('vchbin', '') }} as vchbin
     , case bitcartaocredito when 'True' then true else false end as bitcartaocredito
-    , sntcodigoprodutousuario::int as sntcodigoprodutousuario
+    , {{ normalize_null_values('sntcodigoprodutousuario','int') }} as sntcodigoprodutousuario
     , {{ normalize_null_values('vchmensagemproduto', '') }} as vchmensagemproduto
     , {{ normalize_null_values('numvalorcompra', 'float') }} as numvalorcompra
     , {{ normalize_null_values('intunidade', 'int') }} as intunidade
@@ -64,7 +64,7 @@ select sntcodigooperadora::int as sntcodigooperadora
     , py_timestamp
 from {{source('spectrum', 'lnd_py_produto')}}
 where 1=1
-    and partition_0 = date_part(year, current_date)
+    /*and partition_0 = date_part(year, current_date)
     and partition_1 = date_part(month, current_date)
-    and partition_2 = date_part(day, current_date)
+    and partition_2 = date_part(day, current_date)*/
     and py_timestamp = (select py_timestamp from cte_file)
