@@ -11,12 +11,9 @@ select
 	, acquirer
 	, system_origin
 	, case
-		when 
-			system_origin is not null 
-			and transaction_value is null
-			and integration_terminal not like 'TF%' 
-			and integration_terminal not like 'EC%'
-		then  'Apartada'			
+		when integration_terminal like 'TF%' then "status"
+		when integration_terminal like 'EC%' then "status"
+		when system_origin is not null and transaction_value is null then  'Apartada'			
 		else "status"
 	end as "status"
 	, chave_concil
