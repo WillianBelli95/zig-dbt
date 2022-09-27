@@ -55,6 +55,7 @@ select dbt_id as id
         when lower(adquirente) = 'braintreepaypal' then paymentid
         when lower(adquirente) = 'paypal' then paymentid
         when lower(adquirente) = 'aarin' then codigoautorizacao
+        when lower(adquirente) = 'safra' then  right('000000'||(codigoautorizacao)::text,6) || right('000000000000'||(nsu)::text,12)      
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
