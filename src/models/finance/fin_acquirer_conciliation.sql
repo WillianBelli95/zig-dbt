@@ -16,7 +16,7 @@ select
 		when system_origin is not null and transaction_value is null then  'Apartada'			
 		else "status"
 	end as "status"
-	, coalesce(integration_date::date, transaction_date::date) as date_concil
+	, coalesce(transaction_date,integration_date) as date_concil
 	, chave_concil
 	, operacao -- apenas vem da net e nao temos zig ainda. 
 	--bloco de infos de adquirente
