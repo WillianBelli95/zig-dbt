@@ -25,9 +25,12 @@ with cte_table as (
         , rank() over(partition by "py_timestamp") as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
-        and partition_0::int = date_part(year, current_date)
-        and partition_1::int = date_part(month, current_date)
-        and partition_2::int = date_part(day, current_date)
+        and partition_0 = right('0000' || date_part(year, current_date)::text, 4)
+        and partition_1 = right('00' || date_part(month, current_date)::text, 2)
+        and (
+                right('00' || partition_2 = date_part(day, current_date)::text, 2)
+                or right('00' || partition_2 = date_part(day, current_date - interval '1 days')::text, 2)
+            )
 )
 select *
 from cte_table
