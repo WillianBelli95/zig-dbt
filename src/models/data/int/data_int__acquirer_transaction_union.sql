@@ -27,6 +27,7 @@ select acquirertransactionid as id
     , amount
     , is_error
     , tipo as "type"
+    , null as "tipo_operacao" -- Solicitacao Gabriel R. 28-09-22 inf complementar
     , null as "operacao"
     , zig_int__acquirer_transaction_infos.dms_timestamp
     , 'zig' as system_origin
@@ -83,6 +84,7 @@ select dbt_id as id
 		when formapagamento = 'QR ZIGPAY' then 'Qr Zigpay'
 		when formapagamento = 'CARTÃO MIFARE' then 'Mifare'
     end as "type"
+    , tipo
     , Operacao
     , dms_timestamp
     , 'net' as system_origin
@@ -118,6 +120,7 @@ select
     , rfd_pix_charges.value::float /100 as amount
     , False as is_error
     , 'Venda' as type 
+    , null as "tipo_operacao"
     , null as "operacao"
     , rfd_pix_payments.dms_timestamp::datetime
     , 'zig' as system_origin
