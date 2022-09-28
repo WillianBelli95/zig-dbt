@@ -1,6 +1,6 @@
 {{
 	config(
-		tags=["concil"]
+		tags=["concil", "daily"]
 	)
 }}
 
