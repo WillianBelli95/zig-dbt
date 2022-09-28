@@ -1,3 +1,9 @@
+{{
+	config(
+		tags=["daily"]
+	)
+}}
+
 select
     userid
 	, eventid
