@@ -33,7 +33,10 @@ cte_integration as (
 	select id, 
 		placeid,
 		eventid, 
-		terminal_serial_number, 
+		case 
+			when system_origin = 'net' then terminal_fisico		
+			else terminal_serial_number --Zig o terminal_fisico é null
+			end as terminal_serial_number,
 		system_origin, 
 		nsu, 
 		"date"::date as "date", 
