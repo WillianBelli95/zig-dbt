@@ -47,6 +47,8 @@ select {{ dbt_id }} as dbt_id
     , json_extract_path_text( deal_stage, 'nickname', true) as deal_stage_nickname
     , json_extract_path_text( "user", 'id', true) as user_id
     , json_extract_path_text( "user", 'name', true) as user_name
+    , json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'emails',true),0),'email',true)  as email
+    , json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'phones',true),0),'phone',true)  as phone
     , dms_timestamp
 from cte_table
 where rnk = 1
