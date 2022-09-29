@@ -440,7 +440,7 @@ union all
         , dt_criacao --data_inicial_transacao
         , dt_pagamento -- data_prevista_pagamento
         , 'aarin' as acquirer       
-        , file_name as table_origin
+        , 'fin_aarin_vendas' as table_origin
         , True as fl_concil
         , py_timestamp::datetime
     from {{ref('fin_aarin_vendas')}}	
@@ -470,7 +470,7 @@ union all
         , dt_solicitacao --data_inicial_transacao
         , dt_liquidacao -- data_prevista_pagamento
         , 'aarin' as acquirer       
-        , file_name as table_origin
+        , 'fin_aarin_devolucoes' as table_origin
         , False as fl_concil
         , py_timestamp::datetime
     from {{ref('fin_aarin_devolucoes')}}	

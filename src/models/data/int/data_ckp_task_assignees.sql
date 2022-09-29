@@ -1,6 +1,6 @@
 {{
     config(
-        enabled=true,
+        enabled=false,
         tags=["daily"]
     )
 }}
