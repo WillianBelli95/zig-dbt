@@ -33,7 +33,11 @@ cte_integration as (
 	select id, 
 		placeid,
 		eventid, 
-		terminal_serial_number, 
+		case 
+			when system_origin = 'net' and acquirer 'getnet' then terminal_serial_number
+			when system_origin = 'net' then terminal_fisico					
+			else terminal_serial_number --Zig o terminal_fisico é null
+			end as terminal_serial_number,
 		system_origin, 
 		nsu, 
 		"date"::date as "date", 
@@ -41,6 +45,7 @@ cte_integration as (
 		"type", 		 
 		beginat ,
 		acquirer,
+		tipo_operacao,
 		operacao, 
 		sum(amount) as amount 
 	from {{ref('data_int__acquirer_transaction_union')}}
@@ -50,7 +55,7 @@ cte_integration as (
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
 		and acquirer <> 'paypal' -- Requisitado por Gabriel Rocha em 22/09/22
-	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12, 13
 )
 select
 	coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
@@ -126,6 +131,7 @@ select
 	, cte_integration.cartao_holder as integration_cartao_holder
 	, cte_integration.cartao_bin as integration_cartao_bin
 	, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
+	, cte_transaction.tipo_operacao as tp_operacao
 	, cte_transaction.operacao as operacao
 	, case 
 		when cte_transaction.nsu is not null and cte_integration.nsu is not null then 'Conciliado'
