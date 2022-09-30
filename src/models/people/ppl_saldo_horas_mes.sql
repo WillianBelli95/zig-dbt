@@ -47,9 +47,18 @@ select conveniaid
 		when trim(split_part(saldo, ':', 1))::int < 0 then trim(split_part(saldo, ':', 1))::int * 3600 - trim(split_part(saldo, ':', 2))::int * 60 - trim(split_part(saldo, ':', 3))::int
 		else trim(split_part(saldo, ':', 1))::int * 3600 + trim(split_part(saldo, ':', 2))::int * 60 + trim(split_part(saldo, ':', 3))::int
 	end as saldo_banco_mes
-	, 0 as saldo_extra_mes
+	, case
+		when trim(split_part(extra, ':', 1))::int < 0 then trim(split_part(extra, ':', 1))::int * 3600 - trim(split_part(extra, ':', 2))::int * 60 - trim(split_part(extra, ':', 3))::int
+		else trim(split_part(extra, ':', 1))::int * 3600 + trim(split_part(extra, ':', 2))::int * 60 + trim(split_part(extra, ':', 3))::int
+	end as saldo_extra_mes
 	, 'controle_excel' as "source"
 from {{ ref('ppl_csv_banco_horas_legado') }}
 join {{ ref('ppl_con_employee_info') }} on ppl_csv_banco_horas_legado.conveniaid = ppl_con_employee_info.id
-where date_ref < '2022-04-01'::date
-	and coalesce(ppl_con_employee_info.dismissal_date, current_date::date) > date_ref
+where 1=1
+	and (
+		date_ref < '2022-04-01'::date
+		and coalesce(ppl_con_employee_info.dismissal_date, current_date::date) > date_ref
+	)
+	or (
+		ppl_con_employee_info.id = '77a6f1a7-0a1a-4b52-bfac-f5bdba837344' -- adicionada Mayara Gueiros Cheles Andrade
+	)

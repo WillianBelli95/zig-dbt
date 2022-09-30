@@ -13,5 +13,18 @@ sources:
       - name: lnd_net_abt_zigfinancialadjust
       - name: lnd_net_abt_zigfinancialadjust_category
       - name: lnd_net_abt_zigfinancialclosing
-      
+      - name: lnd_py_historicoenvio
+      - name: lnd_py_categoriaproduto
+      - name: lnd_py_concessionaria
+      - name: lnd_py_movimentoambulante
+      - name: lnd_py_movimentoambulanteproduto
+      - name: lnd_py_operadora
+      - name: lnd_py_operadorcliente
+      - name: lnd_py_pontovendaconcessionaria
+      - name: lnd_py_produto
+      - name: lnd_py_tipomovimentoambulante
+      - name: lnd_py_zigfaturamentodiario
+      - name: lnd_py_zigfinancialadjust
+      - name: lnd_py_zigfinancialadjust_category
+      - name: lnd_py_zigfinancialclosing
           

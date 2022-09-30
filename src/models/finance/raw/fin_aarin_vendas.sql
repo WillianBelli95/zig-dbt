@@ -1,3 +1,8 @@
+{{
+	config(
+        tags=["concil"]
+	)
+}}
 
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_csv_aarin_vendas' -%}

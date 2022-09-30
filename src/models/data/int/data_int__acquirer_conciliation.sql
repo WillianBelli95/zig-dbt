@@ -1,13 +1,25 @@
+{{
+	config(
+		tags=["concil", "daily"]
+	)
+}}
+
 with
 cte_integration as (
 	select nsu, 
-		dt_transacao::date as dt_transacao,
+		(case when date_part('hour', dt_transacao) < 8 then dt_transacao - interval '1 days' else dt_transacao end)::date as dt_transacao,
 		dt_transacao as dt_transacao_original,  
 		produto, 
 		valor_transacao, 
+		valor_comissao_venda, 
 		acquirer, 
 		cod_terminal, 
-		chave_concil
+		chave_concil,
+		cod_ec,
+		bandeira,
+		cod_autorizacao,
+		cartao_bin,
+		cartao_holder
 	from {{ref('data_int__acquirer_integration_union')}}
 	where 1=1
 		and data_int__acquirer_integration_union.nsu is not null
@@ -15,7 +27,7 @@ cte_integration as (
 		and data_int__acquirer_integration_union.produto <> 'Saldo'	
 	    and data_int__acquirer_integration_union.dt_transacao >= '2022-01-01'::date   
 		and data_int__acquirer_integration_union.fl_concil = True
-	group by 1, 2, 3, 4, 5, 6, 7,8
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 , cte_transaction as (
 	select id, 
@@ -36,41 +48,66 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu is not null
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
-		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date       
+		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
+		and acquirer <> 'paypal' -- Requisitado por Gabriel Rocha em 22/09/22
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12
 )
 select
 	coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
 	, coalesce (cte_integration.acquirer, cte_transaction.acquirer) as acquirer
-	, coalesce(
-		cte_transaction.system_origin,
-		last_value(cte_transaction.system_origin ignore nulls) over(
-			partition by cte_integration.cod_terminal, cte_integration.dt_transacao_original
-			order by cte_transaction.date_original asc rows unbounded preceding
-		)
-	) as system_origin
+	, case
+		when cte_integration.cod_terminal like 'TF%' then null
+		when cte_integration.cod_terminal like 'EC%'then null
+		else
+			coalesce(
+				cte_transaction.system_origin,
+				last_value(cte_transaction.system_origin ignore nulls) over(
+					partition by cte_integration.cod_terminal, cte_integration.dt_transacao
+					order by cte_transaction.date_original asc rows unbounded preceding
+				)
+			)
+	end as system_origin
 	, cte_transaction.id as acquirer_transaction_id
-	, coalesce(
-		cte_transaction.placeid,
-		last_value(cte_transaction.placeid ignore nulls) over(
-			partition by cte_integration.cod_terminal, cte_integration.dt_transacao_original
-			order by cte_transaction.date_original asc rows unbounded preceding
-		)
-	) as place_id
-	, coalesce(
-		cte_transaction.eventid,
-		last_value(cte_transaction.eventid ignore nulls) over(
-			partition by cte_integration.cod_terminal, cte_integration.dt_transacao_original
-			order by cte_transaction.date_original asc rows unbounded preceding
-		)
-	) as event_id
-	, coalesce(
-		cte_transaction.beginat,
-		last_value(cte_transaction.beginat ignore nulls) over(
-			partition by cte_integration.cod_terminal, cte_integration.dt_transacao_original
-			order by cte_transaction.date_original asc rows unbounded preceding
-		)
-	) as beginat 
+	, case
+		when cte_integration.cod_terminal = 10931616 then '16151e0c-30df-4da8-b548-03b7c2a6844f'
+		when cte_integration.cod_terminal = 11582693 then 'a961c0db-6efb-4500-a51f-51d71c161661'
+		when cte_integration.cod_terminal = 11659517 then 'f97b2598-ec3e-4199-9e48-86c346e1f8f1'
+		when cte_integration.cod_terminal = 11796226 then '4b0133fd-8210-4154-aada-1031c4484434'
+		when cte_integration.cod_terminal like 'TF%' then null
+		when cte_integration.cod_terminal like 'EC%'then null
+		else
+			coalesce(
+				cte_transaction.placeid,
+				last_value(cte_transaction.placeid ignore nulls) over(
+					partition by cte_integration.cod_terminal, cte_integration.dt_transacao
+					order by cte_transaction.date_original asc rows unbounded preceding
+				)
+			)
+	end as place_id
+	, case
+		when cte_integration.cod_terminal like 'TF%' then null
+		when cte_integration.cod_terminal like 'EC%'then null
+		else
+			coalesce(
+				cte_transaction.eventid,
+				last_value(cte_transaction.eventid ignore nulls) over(
+					partition by cte_integration.cod_terminal, cte_integration.dt_transacao
+					order by cte_transaction.date_original asc rows unbounded preceding
+				)
+			)
+	end as event_id
+	, case
+		when cte_integration.cod_terminal like 'TF%' then null
+		when cte_integration.cod_terminal  like 'EC%'then null
+		else
+			coalesce(
+				cte_transaction.beginat,
+				last_value(cte_transaction.beginat ignore nulls) over(
+					partition by cte_integration.cod_terminal, cte_integration.dt_transacao
+					order by cte_transaction.date_original asc rows unbounded preceding
+				)
+			)
+	end as beginat 
 	--, coalesce(cte_transaction.nsu is not null, false) as is_transaction_found
 	, cte_transaction.terminal_serial_number as transaction_terminal
 	, cte_transaction.amount as transaction_value
@@ -80,8 +117,14 @@ select
 	--, coalesce(cte_integration.nsu is not null, false) as is_integration_found
 	, cte_integration.cod_terminal as integration_terminal
 	, cte_integration.valor_transacao as integration_value
+	, cte_integration.valor_comissao_venda as integration_comissao_venda
 	, cte_integration.dt_transacao_original as integration_date
 	, cte_integration.produto as integration_type
+	, cte_integration.cod_ec as integration_cod_ec
+	, cte_integration.bandeira as integration_bandeira
+	, cte_integration.cod_autorizacao as integration_cod_autorizacao
+	, cte_integration.cartao_holder as integration_cartao_holder
+	, cte_integration.cartao_bin as integration_cartao_bin
 	, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
 	, cte_transaction.operacao as operacao
 	, case 

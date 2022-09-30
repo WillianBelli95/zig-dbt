@@ -67,7 +67,7 @@ with cte_table as (
 )
 select *
     , case
-        when employee_id = 1884783 and "date" < '2022-05-02' then true                                      --pedido Cantana -> Wellington
+        when employee_id = 1884783 and "date" < '2022-05-02' then true                                      --pedido Cantana -> Wellington Vieira
         when employee_id = 2039738 and "date" in ('2022-06-25', '2022-07-02', '2022-07-03') then true       --pedido Cantana -> Guilherme Andrade Cavalcante
         when employee_id = 1884745 and "date" in ('2022-07-09', '2022-07-10') then true                     --pedido Cantana -> Fabrizzio Barbieri Pedretti
         when employee_id = 2039753 and "date" in ('2022-07-09') then true                                   --pedido Cantana -> Leandro Pereira Rebelo
@@ -76,6 +76,7 @@ select *
         when employee_id = 2164220 and "date" < '2022-05-22' then true                                      --pedido Amanda Carreiro -> Adrielly Regina
         when employee_id = 2100103 and "date" in ('2022-07-06', '2022-07-18') then true                     --pedido Natalia Toledo -> Rhuan
         when employee_id = 2040447 and "date" >= '2022-08-01' then true                                     --pedido Natalia Toledo -> Patricia Abrantes
+        when employee_id = 2352842 and "date" < '2022-07-21' then true                                     --pedido Natalia Toledo -> Mayara Gueiros Cheles Andrade
         else false
     end as is_deleted
 from cte_treated_table

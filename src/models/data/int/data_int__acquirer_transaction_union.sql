@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="id",
-        enabled=true
+        enabled=true,
+        tags=["concil"]
 	)
 }}
 
@@ -10,7 +11,7 @@ select acquirertransactionid as id
     , zig_int__acquirer_transaction_infos.placeid
     , eventid
     , userid
-    , case when acquirer = 'braintree' then 'paypal' else acquirer end as acquirer     
+    , acquirer     
     , (rfd.rfd_events.beginat - interval '3 hours')::date as beginat
     , "date"
     , hassucceded
@@ -43,16 +44,18 @@ select dbt_id as id
     , codigoevento::text as placeid
     , md5(codigoevento::text || datareferencia::text) as eventid
     , documento as userid
-    , lower(case when adquirente = 'BRAINTREEPAYPAL' then 'paypal'else adquirente end) as acquirer
+    , lower(case when adquirente = 'BRAINTREEPAYPAL' then 'braintree'else adquirente end) as acquirer
     , datareferencia::date
     , datahorarealizacao as "date"
     , true hassucceded
-    , case lower(adquirente)
-        when 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
-        when 'pagseguro' then transacaoadquirente
-        when 'braintreepaypal' then paymentid
-        when 'paypal' then paymentid
-        when 'aarin' then codigoautorizacao
+    , case
+        when lower(adquirente) = 'getnet' and nsu = '' and terminalfisico = '' then transacaoadquirente
+        when lower(adquirente) = 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
+        when lower(adquirente) = 'pagseguro' then transacaoadquirente
+        when lower(adquirente) = 'braintreepaypal' then paymentid
+        when lower(adquirente) = 'paypal' then paymentid
+        when lower(adquirente) = 'aarin' then codigoautorizacao
+        when lower(adquirente) = 'safra' then  right('000000'||(codigoautorizacao)::text,6) || right('000000000000'||(nsu)::text,12)      
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
@@ -90,6 +93,7 @@ where 1=1
 {% endif %}
 
 union all
+
 select
     rfd_pix_payments.id -- id
     , rfd_pix_charges.placeid --placeid
@@ -102,7 +106,7 @@ select
     , (rfd_events.beginat - interval '3 hours')::date as beginat
     , rfd_pix_payments.createdat --"date"
     , True as hassucceded
-    , null as nsu
+    , rfd_pix_payments.e2eid as nsu
     , null as authorization_code
     , null as brand
     , null as card_bin

@@ -72,6 +72,7 @@ select id
     , devicefingerprints
     , case isapproved when 'true' then true else false end as isapproved
     , case isactive when 'true' then true else false end as isactive
+    , zigoffice
     , dms_timestamp
 {% if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op

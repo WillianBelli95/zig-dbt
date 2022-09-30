@@ -1,12 +1,44 @@
+{{
+    config(
+        materialized="incremental",
+        unique_key="dbt_id",
+        tags=["concil"]
+    )
+}}
+
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_saf_file_type_cv' -%} 
 
 with cte_table as (
     select *
         , rank() over(partition by file_name order by dms_timestmp desc) rnk
+        , row_number() over(partition by system_key_cmm order by dms_timestmp desc) as rnk_id
     from {{source(source_schema, source_table)}}
+    where 1=1
+    {%- if is_incremental() %}
+        {%- if get_start_run_hour() == 0 %}
+        and ((
+            partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ) or (
+            partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        ))
+        {%- else %}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {%- endif %}
+    {%- endif %}
 )
 select
+    md5(system_key_cmm) as dbt_id,
     tipo_registro,
     identificacao_loja,
     nsu_host_transacao,       
@@ -60,3 +92,4 @@ select
     dms_timestmp as dms_timestamp
 from cte_table
 where rnk = 1
+    and rnk_id = 1

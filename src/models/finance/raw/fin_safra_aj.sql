@@ -43,5 +43,6 @@ select
       numero_ec_safrapay_pagamento,
       numero_ro,
       tipo_conta,
-      conta_pagamento     
+      conta_pagamento,
+      dms_timestmp as dms_timestamp
 from {{source(source_schema, source_table)}}

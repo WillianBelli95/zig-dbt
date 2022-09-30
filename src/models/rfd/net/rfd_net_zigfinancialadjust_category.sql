@@ -1,19 +1,19 @@
 {{
 	config(
-		materialized="table"
+		materialized="table",
+        tags=['daily']
 	)
 }}
 
 {% set source_schema = 'spectrum' %}
-{% set source_table = 'lnd_net_abt_zigfinancialadjust_category' %}
+{% set source_table = 'lnd_py_zigfinancialadjust_category' %}
 
 with cte_table as (
     select
-        description
-        , zigfinancialadjust_category_id
-        , _airbyte_ab_id
-        , _airbyte_emitted_at
-        , rank() over(partition by "_airbyte_emitted_at") as rnk
+        "description"
+        , zigfinancialadjust_category_id::int as zigfinancialadjust_category_id
+        , py_timestamp
+        , rank() over(partition by "py_timestamp") as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
         and partition_0::int = date_part(year, current_date)
