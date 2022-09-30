@@ -14,5 +14,7 @@ select
         ,sum(rfd_transaction_products."count" * rfd_transaction_products.value - rfd_transaction_products.discountvalue)::float /100 as total_value
         ,sum(rfd_transaction_products.discountvalue)::float / 100 as total_discount
 from {{ref('rfd_transaction_products')}}
-where value > 0 and not isrefunded
+where value > 0 and not isrefunded 
+
+
 group by 1,2,3,4,5
