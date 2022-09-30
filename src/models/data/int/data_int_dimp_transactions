@@ -5,46 +5,46 @@
 }}
 
 with cte_conciliation as (
-select  finance.fin_acquirer_conciliation.transaction_date as datetime
-        , cast(finance.fin_acquirer_conciliation.transaction_date as date) as date
-        , cast(finance.fin_acquirer_conciliation.transaction_date as time) as time
-        , finance.fin_acquirer_conciliation.transaction_value as value
-        , finance.fin_acquirer_conciliation.place_Id as place_Id
-        , finance.fin_acquirer_conciliation.acquirer as acquirer
-        , finance.fin_acquirer_conciliation.transaction_type as transaction_type
-        , finance.fin_acquirer_conciliation.integration_cod_autorizacao as cod_autorizacao
-        , finance.fin_acquirer_conciliation.NSU as NSU
-        , finance.fin_acquirer_conciliation.integration_bandeira as bandeira
-        , finance.fin_acquirer_conciliation.integration_terminal as terminal
-        , finance.fin_acquirer_conciliation.system_origin as sistema
-        , finance.fin_acquirer_conciliation.status as status
+select  fin_acquirer_conciliation.transaction_date as datetime
+        , cast(fin_acquirer_conciliation.transaction_date as date) as date
+        , cast(fin_acquirer_conciliation.transaction_date as time) as time
+        , fin_acquirer_conciliation.transaction_value as value
+        , fin_acquirer_conciliation.place_Id as place_Id
+        , fin_acquirer_conciliation.acquirer as acquirer
+        , fin_acquirer_conciliation.transaction_type as transaction_type
+        , fin_acquirer_conciliation.integration_cod_autorizacao as cod_autorizacao
+        , fin_acquirer_conciliation.NSU as NSU
+        , fin_acquirer_conciliation.integration_bandeira as bandeira
+        , fin_acquirer_conciliation.integration_terminal as terminal
+        , fin_acquirer_conciliation.system_origin as sistema
+        , fin_acquirer_conciliation.status as status
         , case
-            when left(finance.fin_acquirer_conciliation.integration_terminal,2) = 'TF' then '2'
-            when finance.fin_acquirer_conciliation.integration_terminal in ('netPDV_ZigPay','netpdvBRL') then '4'
+            when left(fin_acquirer_conciliation.integration_terminal,2) = 'TF' then '2'
+            when fin_acquirer_conciliation.integration_terminal in ('netPDV_ZigPay','netpdvBRL') then '4'
             else '3' end as machine_type
         , case
-            when finance.fin_acquirer_conciliation.acquirer = 'getnet' then '10440482000154'
-            when finance.fin_acquirer_conciliation.acquirer = 'auttar' then '10440482000154'
-            when finance.fin_acquirer_conciliation.acquirer = 'pagseguro' then '08561701000101'
-            when finance.fin_acquirer_conciliation.acquirer = 'paypal' then '10878448000166'
-            when finance.fin_acquirer_conciliation.acquirer = 'safra' then '32270608000122'        
+            when fin_acquirer_conciliation.acquirer = 'getnet' then '10440482000154'
+            when fin_acquirer_conciliation.acquirer = 'auttar' then '10440482000154'
+            when fin_acquirer_conciliation.acquirer = 'pagseguro' then '08561701000101'
+            when fin_acquirer_conciliation.acquirer = 'paypal' then '10878448000166'
+            when fin_acquirer_conciliation.acquirer = 'safra' then '32270608000122'        
             else '0' end as acquirer_id
         , case
-            when finance.fin_acquirer_conciliation.transaction_type in ('Credit','APP') then '1'
-            when finance.fin_acquirer_conciliation.transaction_type in ('Debit') then '2'
+            when fin_acquirer_conciliation.transaction_type in ('Credit','APP') then '1'
+            when fin_acquirer_conciliation.transaction_type in ('Debit') then '2'
             else '9' end as transaction_type_id
         ,case
-            when finance.fin_acquirer_conciliation.integration_bandeira in ('VISA ELECTRON','Visa Electron','VISA ELECTRON','VISA','Visa') then '1'
-            when finance.fin_acquirer_conciliation.integration_bandeira in ('MAESTRO','MASTERCARD','MASTERCARD','Mastercard') then '2'
-            when finance.fin_acquirer_conciliation.integration_bandeira in ('AMEX','AMERICAN EXPRESS','AMEX') then '3'
-            when finance.fin_acquirer_conciliation.integration_bandeira in ('BANRICOMPRAS','ELO','HIPERCARD','ELO DEBITO','ELO CREDITO','BRAND','SOROCRED CREDITO','ELO','HIPERCARD','CABAL','Cabal','cabal') then '99'
-            when finance.fin_acquirer_conciliation.integration_bandeira in ('PIX','Pix','pix') then '9'
+            when fin_acquirer_conciliation.integration_bandeira in ('VISA ELECTRON','Visa Electron','VISA ELECTRON','VISA','Visa') then '1'
+            when fin_acquirer_conciliation.integration_bandeira in ('MAESTRO','MASTERCARD','MASTERCARD','Mastercard') then '2'
+            when fin_acquirer_conciliation.integration_bandeira in ('AMEX','AMERICAN EXPRESS','AMEX') then '3'
+            when fin_acquirer_conciliation.integration_bandeira in ('BANRICOMPRAS','ELO','HIPERCARD','ELO DEBITO','ELO CREDITO','BRAND','SOROCRED CREDITO','ELO','HIPERCARD','CABAL','Cabal','cabal') then '99'
+            when fin_acquirer_conciliation.integration_bandeira in ('PIX','Pix','pix') then '9'
             else '0' end as bandeira_id
-from {{ref('finance.fin_acquirer_conciliation')}}  
-where finance.fin_acquirer_conciliation.transaction_date::date between '2022-09-01' and '2022-09-30'
-        --and finance.fin_acquirer_conciliation.acquirer not in ('aarin')
-        and finance.fin_acquirer_conciliation.transaction_value > 0
-        and finance.fin_acquirer_conciliation.status not in ('Não conciliado adquirente')
+from {{ref('fin_acquirer_conciliation')}}  
+where fin_acquirer_conciliation.transaction_date::date between '2022-09-01' and '2022-09-30'
+        and fin_acquirer_conciliation.acquirer not in ('aarin')
+        and fin_acquirer_conciliation.transaction_value > 0
+        and fin_acquirer_conciliation.status not in ('Não conciliado adquirente')
 order by 1,2,3,5
 )
 
@@ -72,7 +72,7 @@ select  cte_conciliation.datetime
         ,cte_conciliation.status
 from cte_conciliation
 join {{ref('metabase.clientes')}} on clientes.place_id =  cte_conciliation.place_id
-where clientes.place_name not in ('Mercadinho Zig')
+where place_name not in ('Mercadinho Zig')
       and transaction_type not in ('SEM INFO')
 order by 1,2,3,5
 
