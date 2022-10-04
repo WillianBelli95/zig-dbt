@@ -28,6 +28,9 @@ seeds:
     cs:
       enabled: true
       schema: cs
+    data:
+      enabled: true
+      schema: data
 
 models:
   default:
