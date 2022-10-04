@@ -24,7 +24,10 @@ with cte_numrv as (
         , fin_get_detalhe_cv.cod_autorizacao
         , fin_get_detalhe_cv.nsu_adquirente
         , right('000000'||(fin_get_detalhe_cv.cod_autorizacao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) as nsu
-        , left(right('000000'||(fin_get_detalhe_cv.numero_cartao)::text,4),4) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) || right('00000000'||(fin_get_detalhe_cv.cod_terminal)::text,8) as chave_concil      
+        , case
+            when cod_terminal like 'EC%' then tid 
+            else left(right('000000'||(fin_get_detalhe_cv.numero_cartao)::text,4),4) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) || right('00000000'||(fin_get_detalhe_cv.cod_terminal)::text,8)
+        end as chave_concil      
         , valor_transacao
         , valor_comissao_venda
         , numero_parcelas
@@ -96,8 +99,8 @@ with cte_numrv as (
         , 'getnet' as acquirer        
         ,'fin_get_detalhe_cv' as table_origin
         , case 
-        when status_transacao = 'C' then True 
-        when status_transacao = 'X' then False
+            when status_transacao = 'C' then True 
+            when status_transacao = 'X' then False
         end as fl_concil
         , coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp
     from {{ ref('fin_get_detalhe_cv') }}
