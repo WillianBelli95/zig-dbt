@@ -22,4 +22,4 @@ select id as user_id
 		 else 7 
 		 end as classification
 
-from {{ref('rfd.rfd_users')}}
+from {{ref('rfd_users')}}
