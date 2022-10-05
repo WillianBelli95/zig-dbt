@@ -1,4 +1,5 @@
 select id as user_id
+	,name
 	,cpf
 	,email
 	,phone
