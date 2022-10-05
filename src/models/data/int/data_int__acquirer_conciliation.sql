@@ -34,7 +34,7 @@ cte_integration as (
 		placeid,
 		eventid, 
 		case 
-			when system_origin = 'net' and acquirer 'getnet' then terminal_serial_number
+			when system_origin = 'net' and acquirer = 'getnet' then terminal_serial_number
 			when system_origin = 'net' then terminal_fisico					
 			else terminal_serial_number --Zig o terminal_fisico é null
 			end as terminal_serial_number,
