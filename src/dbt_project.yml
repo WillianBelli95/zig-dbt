@@ -28,9 +28,15 @@ seeds:
     cs:
       enabled: true
       schema: cs
+<<<<<<< HEAD
+    operation:
+      enabled: true
+      schema: operation
+=======
     data:
       enabled: true
       schema: data
+>>>>>>> a2799c2753aa547f551de7daa95f45d9c2521337
 
 models:
   default:
