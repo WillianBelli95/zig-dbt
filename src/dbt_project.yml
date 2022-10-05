@@ -28,6 +28,9 @@ seeds:
     cs:
       enabled: true
       schema: cs
+    operation:
+      enabled: true
+      schema: operation
 
 models:
   default:
