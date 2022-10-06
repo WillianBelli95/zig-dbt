@@ -29,7 +29,8 @@ create user johnathan_oliveira with password 'Zigpay123';
 create user igor_paim with password 'Zigpay123';
 
 create user jonathan_oliveira with password 'Zigpay123';
-drop user johnathan_oliveira
+
+drop user johnathan_oliveira;
 
 create user pedro_resende with password 'Zigpay123';
 
@@ -62,3 +63,5 @@ create user vitoria_rodrigues with password 'Zigpay123';
 create user guilherme_oliveira with password 'Zigpay123';
 
 create user gelson_campos with password 'Zigpay123';
+
+create user cayo_froes with password 'Zigpay123';
