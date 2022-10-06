@@ -23,7 +23,10 @@ with cte_numrv as (
     	, fin_get_detalhe_cv.cod_ec::text
         , fin_get_detalhe_cv.cod_autorizacao
         , fin_get_detalhe_cv.nsu_adquirente
-        , right('000000'||(fin_get_detalhe_cv.cod_autorizacao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) as nsu
+        , case 
+            when cod_terminal like 'EC%' then tid 
+            else right('000000'||(fin_get_detalhe_cv.cod_autorizacao)::text,6) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) 
+            end as nsu
         , case
             when cod_terminal like 'EC%' then tid 
             else left(right('000000'||(fin_get_detalhe_cv.numero_cartao)::text,4),4) || right('000000000'||(fin_get_detalhe_cv.nsu_adquirente)::text,9) || right('00000000'||(fin_get_detalhe_cv.cod_terminal)::text,8)
