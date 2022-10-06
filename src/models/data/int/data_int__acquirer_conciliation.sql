@@ -61,8 +61,8 @@ select
 	coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
 	, coalesce (cte_integration.acquirer, cte_transaction.acquirer) as acquirer
 	, case
-		when cte_integration.cod_terminal like 'TF%' then null
-		when cte_integration.cod_terminal like 'EC%'then null
+		when cte_integration.cod_terminal like 'TF%' then cte_transaction.system_origin
+		when cte_integration.cod_terminal like 'EC%'then cte_transaction.system_origin
 		else
 			coalesce(
 				cte_transaction.system_origin,
@@ -78,8 +78,8 @@ select
 		when cte_integration.cod_terminal = 11582693 then 'a961c0db-6efb-4500-a51f-51d71c161661'
 		when cte_integration.cod_terminal = 11659517 then 'f97b2598-ec3e-4199-9e48-86c346e1f8f1'
 		when cte_integration.cod_terminal = 11796226 then '4b0133fd-8210-4154-aada-1031c4484434'
-		when cte_integration.cod_terminal like 'TF%' then null
-		when cte_integration.cod_terminal like 'EC%'then null
+		when cte_integration.cod_terminal like 'TF%' then cte_transaction.placeid
+		when cte_integration.cod_terminal like 'EC%'then cte_transaction.placeid
 		else
 			coalesce(
 				cte_transaction.placeid,
@@ -90,8 +90,8 @@ select
 			)
 	end as place_id
 	, case
-		when cte_integration.cod_terminal like 'TF%' then null
-		when cte_integration.cod_terminal like 'EC%'then null
+		when cte_integration.cod_terminal like 'TF%' then cte_transaction.eventid
+		when cte_integration.cod_terminal like 'EC%'then cte_transaction.eventid
 		else
 			coalesce(
 				cte_transaction.eventid,
@@ -102,8 +102,8 @@ select
 			)
 	end as event_id
 	, case
-		when cte_integration.cod_terminal like 'TF%' then null
-		when cte_integration.cod_terminal  like 'EC%'then null
+		when cte_integration.cod_terminal like 'TF%' then cte_transaction.beginat
+		when cte_integration.cod_terminal  like 'EC%'then cte_transaction.beginat
 		else
 			coalesce(
 				cte_transaction.beginat,
