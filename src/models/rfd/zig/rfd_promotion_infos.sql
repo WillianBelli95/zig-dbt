@@ -82,8 +82,9 @@ select id
     , discountcashdiscount
     , case everybody when 'true' then true else false end as everybody
     , case eventonly when 'true' then true else false end as eventonly
-    , automaticmessages
+    , case automaticmessages when 'true' then true else false end as automaticmessages
     , discountlimit
+    , case whatsup when 'true' then true else false end as whatsup
     , dms_timestamp
 {% if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
