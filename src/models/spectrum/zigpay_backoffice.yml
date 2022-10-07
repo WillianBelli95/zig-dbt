@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_zig_bko_productions
+      - name: lnd_zig_bko_production_products
+      - name: lnd_zig_bko_accounts
+      - name: lnd_zig_bko_bill_plan_category
+      - name: lnd_zig_bko_bill_types
+      - name: lnd_zig_bko_bills
+      - name: lnd_zig_bko_categories
+      - name: lnd_zig_bko_context_product_relations
+      - name: lnd_zig_bko_context_product_storage_rules
+      - name: lnd_zig_bko_context_supplier_relations
+      - name: lnd_zig_bko_cost_centers
+      - name: lnd_zig_bko_imported_invoice_duplicates
+      - name: lnd_zig_bko_imported_invoice_products
+      - name: lnd_zig_bko_imported_invoices
+      - name: lnd_zig_bko_migrations
+      - name: lnd_zig_bko_storage_transfers
+      - name: lnd_zig_bko_production_rule_products
+      - name: lnd_zig_bko_production_rules
+      - name: lnd_zig_bko_storage_products
+      - name: lnd_zig_bko_storages
+      - name: lnd_zig_bko_suppliers

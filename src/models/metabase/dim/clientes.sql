@@ -43,7 +43,7 @@ select
 	min(rfd_transacao.data_realizacao) as  transaction_min
 from 
 		{{ref('fin_net_contratos')}}
-join
+left join
 		{{ref('rfd_transacao')}}
 on
 		fin_net_contratos.codevento  = rfd_transacao.codigoevento 
