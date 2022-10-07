@@ -7,7 +7,7 @@
 }}
 
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_zig_bko_productions' -%}
+{%- set source_table = 'lnd_zig_bko_accounts' -%}
 
 with cte_table as (
     select *
