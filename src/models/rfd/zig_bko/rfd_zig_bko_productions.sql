@@ -50,14 +50,11 @@ with cte_table as (
     {%- endif %}
 )
 select id
-    , case isDeleted when 'true' then true else false end as isdeleted
     , createdat
-    , updatedat
-    , email
-    , "password"
-    , "name"
-    , "permissions"
-    , "role"
+    , case isDeleted when 'true' then true else false end as isdeleted
+    , productionruleid
+    , authorid
+    , "type"
 	, dms_timestamp
 {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op

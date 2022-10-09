@@ -1,19 +1,20 @@
 {{
 	config(
-		materialized="table",
-		tags=["daily"],
-        enabled=false
+		materialized="incremental",
+        unique_key="dbt_id",
+        enabled=true
 	)
 }}
 
 with cte_table as (
-    select origem
-        , max(py_timestamp) as py_timestamp
-    from {{source('spectrum','lnd_xls_movimentacao_estoque')}}
+    select
+        *
+        , rank() over(partition by "file_name" order by py_timestamp desc) as rnk
+    from {{source('spectrum','lnd_xls_movimentacao_registro_quantidade')}}
     where 1=1
     {% if is_incremental() -%}
         {% if get_start_run_hour() == 0 -%}
-        and (
+        and ((
             partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
@@ -25,48 +26,50 @@ with cte_table as (
             partition_0::int = date_part(year, current_date + interval '1 days')
             and partition_1::int = date_part(month, current_date + interval '1 days')
             and partition_2::int = date_part(day, current_date + interval '1 days')
-        )
+        ))
         {% else -%}
             and partition_0::int = date_part(year, current_date)
             and partition_1::int = date_part(month, current_date)
             and partition_2::int = date_part(day, current_date)
         {% endif -%}
     {% endif -%}
-    group by origem
 )
-select original_table.codigo
-    , original_table.origem
-    , original_table.destino
-    , original_table.tipo_movimento
-    , case
-        when original_table.quantidade = 'nan' then null
-        when original_table.quantidade = 'None' then null
-        when original_table.quantidade = 'NaT' then null
-        when original_table.quantidade = 'N/A' then null
-        when original_table.quantidade = '' then null
-        else original_table.quantidade::float end as qtd
-    , case 
-        when original_table.preco_venda = 'nan' then null
-        when original_table.preco_venda = 'None' then null
-        when original_table.preco_venda = 'NaT' then null
-        when original_table.preco_venda = 'N/A' then null
-        when original_table.preco_venda = '' then null
-        else original_table.preco_venda::float end as preco
-    , case 
-        when original_table.data = 'nan' then null::datetime
-        when original_table.data = 'None' then null::datetime
-        when original_table.data = 'NaT' then null::datetime
-        when original_table.data = 'N/A' then null::datetime
-        when original_table.data = '' then null::datetime
-        when position('/' in original_table.data) > 0 then null::datetime
-        else original_table.data::datetime end as data_ref
-    , original_table.source
-    , original_table.py_timestamp
-from {{source('spectrum','lnd_xls_movimentacao_estoque')}} as original_table
-join cte_table
-    on original_table.origem = cte_table.origem
-    and original_table.py_timestamp = cte_table.py_timestamp
-where original_table.codigo is not null
-    and original_table.quantidade is not null
-    and original_table.codigo <> ''
-    
+select
+    {{ normalize_null_values('codigo', '') }} as codigo,
+    coalesce({{ normalize_null_values('qtd', 'int') }}, 1) as quantidade,
+    {{ normalize_null_values('origem', '') }} as origem,
+    {{ normalize_null_values('origem_id', '') }} as origem_id,
+    {{ normalize_null_values('destino', '') }} as destino,
+    {{ normalize_null_values('destino_id', '') }} as destino_id,
+    {{ normalize_null_values('polo', '') }} as polo,
+    {{ normalize_null_values('tipo_local', '') }} as tipo_local,
+    "file_name",
+    date_register,
+    true as unitario,
+    md5(codigo || "file_name") as dbt_id,
+    py_timestamp
+from cte_table as original_table
+where rnk = 1
+    and codigo is not null
+    and codigo <> ''
+
+union all
+
+select
+    {{ normalize_null_values('contavel', '') }} as codigo,
+    {{ normalize_null_values('qtd_contavel', 'int') }} as quantidade,
+    {{ normalize_null_values('origem', '') }} as origem,
+    {{ normalize_null_values('origem_id', '') }} as origem_id,
+    {{ normalize_null_values('destino', '') }} as destino,
+    {{ normalize_null_values('destino_id', '') }} as destino_id,
+    {{ normalize_null_values('polo', '') }} as polo,
+    {{ normalize_null_values('tipo_local', '') }} as tipo_local,
+    "file_name",
+    date_register,
+    false as unitario,
+    md5(codigo || "file_name") as dbt_id,
+    py_timestamp
+from cte_table as original_table
+where rnk = 1
+    and codigo is not null
+    and codigo <> ''

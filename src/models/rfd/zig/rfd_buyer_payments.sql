@@ -39,7 +39,10 @@ LEFT JOIN {{ref('rfd_recharges')}} as recharges
   ON recharges.id = buyer_pre_payments.rechargeid
 WHERE 1=1
 {%- if is_incremental() %}
-  and buyer_pre_payments.dms_timestamp >= (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'pre' and dms_timestamp >= current_date)
+  and buyer_pre_payments.dms_timestamp >= coalesce(
+    (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'pre' and dms_timestamp >= current_date),
+    (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'pre')
+  )
 {%- endif %}
 
 UNION ALL
@@ -67,7 +70,10 @@ INNER JOIN {{ref('rfd_transactions')}} as transactions
   AND buyer_post_payments.eventid = transactions.eventid
 WHERE 1=1
 {%- if is_incremental() %}
-  and buyer_post_payments.dms_timestamp >= (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'post' and dms_timestamp >= current_date)
+  and buyer_post_payments.dms_timestamp >= coalesce(
+    (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'post' and dms_timestamp >= current_date),
+    (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'post')
+  )
 {%- endif %}
 
 UNION ALL
@@ -95,5 +101,8 @@ INNER JOIN {{ref('rfd_transactions')}} as transactions
   AND buyer_ppu_payments.eventid = transactions.eventid
 WHERE 1=1
 {%- if is_incremental() %}
-  and buyer_ppu_payments.dms_timestamp >= (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'ppu' and dms_timestamp >= current_date)
+  and buyer_ppu_payments.dms_timestamp >= coalesce(
+    (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'ppu' and dms_timestamp >= current_date),
+    (select max(dms_timestamp)::date as dms_timestamp from {{ this }} where "type" = 'ppu')
+  )
 {%- endif %}
