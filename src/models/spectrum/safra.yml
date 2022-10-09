@@ -6,5 +6,3 @@ sources:
       - name: lnd_saf_file_type_ro
       - name: lnd_saf_file_type_cv
       - name: lnd_saf_file_type_aj
-
-      
