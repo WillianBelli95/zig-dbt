@@ -19,19 +19,19 @@ with cte_table as (
 )
 select id
     , id_legacy
-    , "group"
+    , {{ normalize_null_values('"group"', '')}} as "group"
     , name_contract
     , "name"
-    , cnpj
+    , {{ normalize_null_values('cnpj', '')}} as cnpj
     , "status"
     , "state"
     , city
-    , "size"
-    , stage
-    , dt_stage
-    , dt_register
-    , industry
-    , salesperson
+    , {{ normalize_null_values('size', '')}} as "size"
+    , {{ normalize_null_values('stage', '')}} as stage
+    , {{ normalize_null_values('dt_stage', 'date')}} as dt_stage
+    , {{ normalize_null_values('dt_register', 'date')}} as dt_register
+    , {{ normalize_null_values('industry', '')}} as industry
+    , {{ normalize_null_values('salesperson', '')}} as salesperson
     , json_extract_path_text(cs, 'id', true) as cs_id
     , json_extract_path_text(cs, 'name', true) as cs_name
     , json_extract_path_text(cs, 'username', true) as cs_username
@@ -42,12 +42,12 @@ select id
     , json_extract_path_text(csm, 'username', true) as csm_username
     , json_extract_path_text(csm, 'email', true) as csm_email
     , json_extract_path_text(csm, 'registered_on', true) as csm_registered_on
-    , sponsor
-    , sponsor_phone
-    , sponsor_email
-    , dt_cancel
-    , cancel_tag
-    , cancel_description
+    , {{ normalize_null_values('sponsor', '')}} as sponsor
+    , {{ normalize_null_values('sponsor_phone', '')}} as sponsor_phone
+    , {{ normalize_null_values('sponsor_email', '')}} as sponsor_email
+    , {{ normalize_null_values('dt_cancel', 'date')}} as dt_cancel
+    , {{ normalize_null_values('cancel_tag', '')}} as cancel_tag
+    , {{ normalize_null_values('cancel_description', '')}} as cancel_description
     , badge
     , created_at
     , updated_at
