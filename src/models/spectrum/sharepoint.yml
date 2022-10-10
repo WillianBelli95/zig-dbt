@@ -23,4 +23,4 @@ sources:
       - name: lnd_csv_aarin_devolucoes
       - name: lnd_csv_aarin_vendas
       - name: lnd_xls_consolidado_receitas
-      
+      - name: lnd_xls_movimentacao_registro_quantidade

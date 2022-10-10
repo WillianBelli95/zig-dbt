@@ -1,7 +1,7 @@
 {{
     config(
         tags=["hourly"],
-        enabled=false
+        enabled=true
     )
 }}
 
@@ -17,15 +17,9 @@ with cte_table as (
         , qtd
         , data_registro
         , file_name
-    from {{ref('log_historico_movimentacao_registro')}}
-    where 
-        (
-            categoria in (
-                'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
-            )
-            or 
-            equipamento in ('PDV')
-        )
+    from {{ref('log_historico_movimentacao')}}
+    where 1=1
+        and unitario
         and rnk = 1
     union all
     select codigo
@@ -39,12 +33,9 @@ with cte_table as (
         , qtd
         , data_registro
         , null
-    from {{ref('log_historico_movimentacao_registro')}}
-    where
-        categoria not in (
-            'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
-        )
-        and equipamento not in ('PDV')
+    from {{ref('log_historico_movimentacao')}}
+    where 1=1
+        and not unitario
     union all
     select codigo
         , modelo
@@ -57,12 +48,10 @@ with cte_table as (
         , -qtd
         , data_registro
         , null
-    from {{ref('log_historico_movimentacao_registro')}}
-    where categoria not in (
-            'POS', 'SMART POS', 'INTEGRADA', 'KIT RASPBERRY', 'PDV', 'TABLET', 'TANCA', 'TOTEM ACRILICO', 'TOTEM METAL', 'SMART'
-        )
-        and equipamento not in ('PDV')
-        and origem <> 'CARGA INICIAL'
+    from {{ref('log_historico_movimentacao')}}
+    where 1=1
+        and not unitario
+        and origem_id not ilike '%carga_inicial%'
 )
 select codigo
     , modelo

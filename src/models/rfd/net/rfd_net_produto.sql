@@ -12,8 +12,8 @@ with cte_file as (
         and partition_0 = right('0000' || date_part(year, current_date)::text, 4)
         and partition_1 = right('00' || date_part(month, current_date)::text, 2)
         and (
-                right('00' || partition_2 = date_part(day, current_date)::text, 2)
-                or right('00' || partition_2 = date_part(day, current_date - interval '1 days')::text, 2)
+                partition_2 = right('00' || date_part(day, current_date)::text, 2)
+                or partition_2 = right('00' || date_part(day, current_date - interval '1 days')::text, 2)
             )
 )
 
@@ -70,7 +70,7 @@ where 1=1
     and partition_0 = right('0000' || date_part(year, current_date)::text, 4)
     and partition_1 = right('00' || date_part(month, current_date)::text, 2)
     and (
-            right('00' || partition_2 = date_part(day, current_date)::text, 2)
-            or right('00' || partition_2 = date_part(day, current_date - interval '1 days')::text, 2)
+            partition_2 = right('00' || date_part(day, current_date)::text, 2)
+            or partition_2 = right('00' || date_part(day, current_date - interval '1 days')::text, 2)
         )
     and py_timestamp = (select py_timestamp from cte_file)

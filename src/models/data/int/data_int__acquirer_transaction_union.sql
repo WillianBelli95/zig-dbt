@@ -50,7 +50,7 @@ select dbt_id as id
     , datahorarealizacao as "date"
     , true hassucceded
     , case
-        when lower(adquirente) = 'getnet' and nsu = '' and terminalfisico = '' then transacaoadquirente
+        when lower(adquirente) = 'getnet' and nsu = '' and terminalfisico = '' then paymentid
         when lower(adquirente) = 'getnet' then right('000000' || codigoautorizacao, 6) || right('000000000' || nsu, 9)
         when lower(adquirente) = 'pagseguro' then transacaoadquirente
         when lower(adquirente) = 'braintreepaypal' then paymentid
