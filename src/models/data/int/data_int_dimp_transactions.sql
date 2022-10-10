@@ -1,11 +1,11 @@
 {{
 	config(
-		materialized="incremental"
+		materialized= "incremental"
 	)
 }}
 
 with cte_conciliation as (
-select  fin_acquirer_conciliation.transaction_date as datetime
+select    fin_acquirer_conciliation.transaction_date as datetime
         , cast(fin_acquirer_conciliation.transaction_date as date) as date
         , cast(fin_acquirer_conciliation.transaction_date as time) as time
         , fin_acquirer_conciliation.transaction_value as value
@@ -13,7 +13,7 @@ select  fin_acquirer_conciliation.transaction_date as datetime
         , fin_acquirer_conciliation.acquirer as acquirer
         , fin_acquirer_conciliation.transaction_type as transaction_type
         , fin_acquirer_conciliation.integration_cod_autorizacao as cod_autorizacao
-        , fin_acquirer_conciliation.NSU as NSU
+        , fin_acquirer_conciliation.nsu as nsu
         , fin_acquirer_conciliation.integration_bandeira as bandeira
         , fin_acquirer_conciliation.integration_terminal as terminal
         , fin_acquirer_conciliation.system_origin as sistema
@@ -41,14 +41,12 @@ select  fin_acquirer_conciliation.transaction_date as datetime
             when fin_acquirer_conciliation.integration_bandeira in ('PIX','Pix','pix') then '9'
             else '0' end as bandeira_id
 from {{ref('fin_acquirer_conciliation')}}  
-where fin_acquirer_conciliation.transaction_date::date between '2022-09-01' and '2022-09-30'
+where fin_acquirer_conciliation.transaction_date::date >= '2022-01-01'
         and fin_acquirer_conciliation.acquirer not in ('aarin')
         and fin_acquirer_conciliation.transaction_value > 0
         and fin_acquirer_conciliation.status not in ('Não conciliado adquirente')
 order by 1,2,3,5
 )
-
-
 ,
 cte_final as (
 
@@ -66,14 +64,14 @@ select  cte_conciliation.datetime
         ,cte_conciliation.terminal
         ,cte_conciliation.machine_type
         ,cte_conciliation.cod_autorizacao
-        ,cte_conciliation.NSU
+        ,cte_conciliation.nsu
         ,cte_conciliation.sistema
         ,cte_conciliation.acquirer_id
         ,cte_conciliation.status
 from cte_conciliation
-join {{ref('metabase.clientes')}} on clientes.place_id =  cte_conciliation.place_id
+join {{ref('clientes')}} on clientes.place_id =  cte_conciliation.place_id
 where place_name not in ('Mercadinho Zig')
-      and transaction_type not in ('SEM INFO')
+      and transaction_type not in ('SEM INFO','PIX')
 order by 1,2,3,5
 
 )
