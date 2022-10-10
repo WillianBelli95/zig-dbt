@@ -33,7 +33,8 @@ with cte_table as (
             and partition_2::int = date_part(day, current_date)
         {% endif -%}
     {% endif -%}
-)
+),
+cte_final as (
 select
     {{ normalize_null_values('codigo', '') }} as codigo,
     coalesce({{ normalize_null_values('qtd', 'int') }}, 1) as quantidade,
@@ -73,3 +74,10 @@ from cte_table as original_table
 where rnk = 1
     and codigo is not null
     and codigo <> ''
+)
+select *
+from cte_final
+where
+    codigo <> ''
+    and codigo is not null
+    and quantidade > 0
