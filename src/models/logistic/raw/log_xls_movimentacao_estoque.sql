@@ -36,7 +36,7 @@ with cte_table as (
 ),
 cte_final as (
 select
-    {{ normalize_null_values('codigo', '') }} as codigo,
+    upper({{ normalize_null_values('codigo', '') }}) as codigo,
     coalesce({{ normalize_null_values('qtd', 'int') }}, 1) as quantidade,
     {{ normalize_null_values('origem', '') }} as origem,
     {{ normalize_null_values('origem_id', '') }} as origem_id,
@@ -57,7 +57,7 @@ where rnk = 1
 union all
 
 select
-    {{ normalize_null_values('contavel', '') }} as codigo,
+    upper({{ normalize_null_values('contavel', '') }}) as codigo,
     {{ normalize_null_values('qtd_contavel', 'int') }} as quantidade,
     {{ normalize_null_values('origem', '') }} as origem,
     {{ normalize_null_values('origem_id', '') }} as origem_id,
