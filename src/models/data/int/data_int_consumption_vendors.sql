@@ -57,4 +57,4 @@ select *
     , md5(begin_at::text || vendor_id) as dbt_id
 from cte_table_2
 where ratio <> 1
-order by place_id, date
+order by place_id, begin_at
