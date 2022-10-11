@@ -1,6 +1,7 @@
 {{
 	config(
-		materialized="incremental"
+		materialized="incremental",
+        unique_key="dbt_id"
 	)
 }}
 
@@ -42,7 +43,7 @@ cte_table_2 as (
          , cte_table.place_id
          , cte_table.place_name
          , cte_table.organization_id
-         , (rfd_events."beginat" - interval '3 hours')::date
+         , (rfd_events."beginat" - interval '3 hours')::date as begin_at
          , cte_table.value
          , sum(value) over (partition by cte_table.place_id,cte_table.event_id)                                  as sum_value
          , value /
@@ -53,6 +54,7 @@ cte_table_2 as (
 )
 
 select *
+    , md5(begin_at::text || vendor_id) as dbt_id
 from cte_table_2
 where ratio <> 1
 order by place_id, date
