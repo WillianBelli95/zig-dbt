@@ -1,6 +1,7 @@
 {{
 	config(
-		materialized= "incremental"
+		materialized= "incremental",
+        unique_key="dbt_id"
 	)
 }}
 
@@ -50,7 +51,7 @@ order by 1,2,3,5
 ,
 cte_final as (
 
-select  cte_conciliation.datetime
+select  cte_conciliation.datetime as concil_datetime
         ,cte_conciliation.date
         ,cte_conciliation.time
         ,cte_conciliation.value
@@ -77,4 +78,5 @@ order by 1,2,3,5
 )
 
 select *
+    , md5(concil_datetime::text || place_id || nsu) as dbt_id
 from cte_final
