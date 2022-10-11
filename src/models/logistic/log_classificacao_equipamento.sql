@@ -29,10 +29,11 @@ with cte_full_category as (
 )
 select
 	-- hardcode to remove 6 first digits from some models (MOVE 5000, LINK2500) -- Diogo Kamikoga
-	case
+	/*case
 		when equipamento in ('MOVE 5000','LINK2500') then right(codigo, 18)
 		else codigo
-	end codigo
+	end as codigo*/
+	codigo
 	, terminal
     , case equipamento
         when '' then 'SEM INFO'
