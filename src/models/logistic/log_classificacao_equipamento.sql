@@ -1,9 +1,8 @@
 {{
 	config(
-		materialized="incremental",
+		materialized="table",
 		tags=["hourly"],
-		enabled=true,
-		unique_key="codigo"
+		enabled=true
 	)
 }}
 
@@ -17,13 +16,8 @@ with cte_full_category as (
 		case upper(trim("desconsiderar?")) when 'SIM' then true else false end as desconsiderar,
 		nullif(regexp_replace(valor_unitário, '[^0-9.]', ''), '') as valor_unitario,
 		py_timestamp
-	from {{ref('log_xls_inventario_equipamentos')}}
+	from {{ ref('log_xls_inventario_equipamentos') }}
 	where 1=1
-	{% if is_incremental() %}
-		and partition_0::int = date_part(year, current_date)
-		and partition_1::int = date_part(month, current_date)
-		and partition_2::int = date_part(day, current_date)
-	{% endif %}
 )
 , cte_category_rnk as (
 	select *
@@ -35,10 +29,11 @@ with cte_full_category as (
 )
 select
 	-- hardcode to remove 6 first digits from some models (MOVE 5000, LINK2500) -- Diogo Kamikoga
-	case
+	/*case
 		when equipamento in ('MOVE 5000','LINK2500') then right(codigo, 18)
 		else codigo
-	end codigo
+	end as codigo*/
+	codigo
 	, terminal
     , case equipamento
         when '' then 'SEM INFO'
@@ -53,5 +48,6 @@ select
         else coalesce(propriedade, 'SEM INFO') end as propriedade
 	, valor_unitario
 	, desconsiderar
+	, py_timestamp
 from cte_category_rnk
 where rnk = 1

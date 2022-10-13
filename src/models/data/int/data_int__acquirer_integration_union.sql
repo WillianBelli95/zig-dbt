@@ -508,7 +508,7 @@ select
         , case 
         	when codigo_bandeira_arranjo = 'AMEX' then 'AMEX'
         	when codigo_bandeira_arranjo = 'ELO' then 'ELO'
-        	when codigo_bandeira_arranjo = 'MICRD' then 'Mastercard'
+        	when codigo_bandeira_arranjo = 'MCRD' then 'Mastercard'
         	when codigo_bandeira_arranjo = 'VISA' then 'Visa'
         	when codigo_bandeira_arranjo = 'HIPR' then 'HIPERCARD'
         end as Bandeira 

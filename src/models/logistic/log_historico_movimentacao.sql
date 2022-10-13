@@ -1,6 +1,6 @@
 {{
 	config(
-		tags=["hourly"],
+        materialized="view",
         enabled=true
 	)
 }}
