@@ -51,8 +51,6 @@ select
     py_timestamp
 from cte_table as original_table
 where rnk = 1
-    and codigo is not null
-    and codigo <> ''
 
 union all
 
@@ -72,8 +70,6 @@ select
     py_timestamp
 from cte_table as original_table
 where rnk = 1
-    and codigo is not null
-    and codigo <> ''
 )
 select *
 from cte_final
