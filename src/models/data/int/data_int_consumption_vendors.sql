@@ -45,7 +45,7 @@ cte_table_2 as (
          , cte_table.organization_id
          , (rfd_events."beginat" - interval '3 hours')::date as begin_at
          , cte_table.value
-         , sum(value) over (partition by cte_table.place_id,cte_table.event_id)                                  as sum_value
+         , sum(value) over (partition by cte_table.place_id,cte_table.event_id) as sum_value
          , value /
                 (sum(value) over (partition by cte_table.place_id,cte_table.event_id))        as ratio
     from cte_table
@@ -54,7 +54,7 @@ cte_table_2 as (
 )
 
 select *
-    , md5(begin_at::text || vendor_id) as dbt_id
+    , md5(begin_at::text || vendor_id || bar_id) as dbt_id
 from cte_table_2
 where ratio <> 1
 order by place_id, begin_at
