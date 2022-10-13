@@ -20,6 +20,7 @@ select
 	, chave_concil
 	, tp_operacao -- apenas vem da net e nao temos zig ainda. 
 	, operacao -- apenas vem da net e nao temos zig ainda. 
+	, isclientec
 	--bloco de infos de adquirente
 	, integration_terminal
 	, integration_value

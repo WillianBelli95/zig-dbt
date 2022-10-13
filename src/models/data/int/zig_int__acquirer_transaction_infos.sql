@@ -128,6 +128,7 @@ with cte_table as (
 		, rfd_credit_authorizations.eventId
 		, rfd_credit_authorizations.userId
 		, 'app' as tipo
+        , null as isclientec
 		, coalesce(rfd_credit_authorizations.value, 0)::float / 100 as value
 	from {{ ref('rfd_credit_authorizations') }} as rfd_credit_authorizations
 	join cte_table on cte_table.acquirertransactionid = rfd_credit_authorizations.acquirertransactionid
@@ -137,6 +138,7 @@ with cte_table as (
 		, rfd_card_machine_transactions.eventId
 		, rfd_card_machine_transactions.userId
 		, rfd_card_machine_transactions."method"
+        , rfd_card_machine_transactions.isclientec
 		, coalesce(rfd_card_machine_transactions.value, 0)::float / 100
 	from {{ ref('rfd_card_machine_transactions') }} as rfd_card_machine_transactions
 	join cte_table on cte_table.acquirertransactionid = rfd_card_machine_transactions.acquirer_internalid
@@ -144,8 +146,9 @@ with cte_table as (
 	select rfd_app_post_payments.acquirertransactionid
 		, rfd_events.placeId	
 		, rfd_app_post_payments.eventid 
-		, rfd_app_post_payments.userId
+		, rfd_app_post_payments.userId        
 		, 'app'
+        , null as isclientec
 		, coalesce(rfd_app_post_payments.value,0)::float / 100 as value
 	from {{ ref('rfd_app_post_payments') }} as rfd_app_post_payments
     join cte_table on cte_table.acquirertransactionid = rfd_app_post_payments.acquirertransactionid
@@ -170,6 +173,7 @@ select cte_table.acquirertransactionid
     , coalesce(cte_transacoes.value, cte_table.amount) as amount
     , case when cte_table.nsu = '000000000000000' then true else false end as is_error
     , coalesce(cte_transacoes.tipo, 'SEM INFO') as tipo
+    , cte_transacoes.isclientec
     , cte_table.dms_timestamp
 from cte_table
 left join cte_transacoes on cte_table.acquirertransactionid = cte_transacoes.acquirertransactionid
