@@ -31,6 +31,7 @@ where 1=1
                                   'ff477b1e-4c5b-4d4b-9709-293e18c21bc4', '7d7ce742-8feb-45ad-9807-7b61727d3fbc',
                                   'e62c1526-7c97-4a57-8a8f-6fff94a32b18','ba7edcf3-c6a2-4fe7-9352-627a258a7c46')
         and not rfd_transaction_products.isrefunded
+        and rfd_transaction_products.transactiontype = 'Normal'
 group by 1,2,3,4,5,6,7,8
 having sum(rfd_transaction_products."count" * rfd_transaction_products."value" - rfd_transaction_products.discountvalue) > 0 
 ),
