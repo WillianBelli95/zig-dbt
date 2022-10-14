@@ -71,7 +71,20 @@ select
 from cte_table as original_table
 where rnk = 1
 )
-select *
+select
+    {{ remove_accents('codigo') }} as codigo,
+    quantidade,
+    origem,
+    origem_id,
+    destino,
+    destino_id,
+    polo,
+    tipo_local,
+    "file_name",
+    date_register,
+    unitario,
+    dbt_id,
+    py_timestamp
 from cte_final
 where
     codigo <> ''

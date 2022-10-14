@@ -451,6 +451,7 @@ union all
         , py_timestamp::datetime
     from {{ref('fin_aarin_vendas')}}	
     where 1=1
+        and cpf_cnpj <> '26356125000142'
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_vendas')
     {%- endif %}
@@ -481,6 +482,7 @@ union all
         , py_timestamp::datetime
     from {{ref('fin_aarin_devolucoes')}}	
     where 1=1
+        and cpf_cnpj <> '26356125000142'
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_devolucoes')
     {%- endif %}
