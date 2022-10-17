@@ -36,6 +36,7 @@ with cte_table as (
     {% endif -%}
 )
 select
+    dbt_id,
     nome,
     {{ normalize_null_values('idvinculado', '') }} as idvinculado,
     {{ normalize_null_values('datahora', 'datetime') }} as datahora,
