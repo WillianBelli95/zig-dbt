@@ -37,7 +37,7 @@ with cte_table as (
 cte_final as (
 select
     upper({{ normalize_null_values('codigo', '') }}) as codigo,
-    coalesce({{ normalize_null_values('qtd', 'int') }}, 1) as quantidade,
+    {{ normalize_null_values('qtd', '') }} as quantidade,
     {{ normalize_null_values('origem', '') }} as origem,
     {{ normalize_null_values('origem_id', '') }} as origem_id,
     {{ normalize_null_values('destino', '') }} as destino,
@@ -56,7 +56,7 @@ union all
 
 select
     upper({{ normalize_null_values('contavel', '') }}) as codigo,
-    {{ normalize_null_values('qtd_contavel', 'int') }} as quantidade,
+    {{ normalize_null_values('qtd_contavel', '') }} as quantidade,
     {{ normalize_null_values('origem', '') }} as origem,
     {{ normalize_null_values('origem_id', '') }} as origem_id,
     {{ normalize_null_values('destino', '') }} as destino,
@@ -73,7 +73,7 @@ where rnk = 1
 )
 select
     {{ remove_accents('codigo') }} as codigo,
-    quantidade,
+    coalesce(regexp_replace(quantidade, '([^0-9])', '', 1, 'ip'), '1')::float::int as quantidade,
     origem,
     origem_id,
     destino,
