@@ -53,7 +53,7 @@ and fnca.operacao = 'VENDA AVULSA'
 group by
 	fnca.codigoevento,
 	fnca.formapagamento,
-    fnca.codsessao	
+    fnca.codsessao,
 	metabase.calendario.ano,
 	metabase.calendario.semana ,
 	fnca.datareferencia ,
