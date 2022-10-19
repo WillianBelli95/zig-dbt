@@ -13,7 +13,10 @@ with cte_full_category as (
 		{{ remove_accents ('equipamento') }} as equipamento,
 		{{ remove_accents ('categoria') }} as categoria,
 		propriedade,
-		case upper(trim("desconsiderar?")) when 'SIM' then true else false end as desconsiderar,
+		case upper(trim("desconsiderar?"))
+			when 'SIM' then true
+			else false
+		end as desconsiderar,
 		nullif(regexp_replace(valor_unitário, '[^0-9.]', ''), '') as valor_unitario,
 		py_timestamp
 	from {{ ref('log_xls_inventario_equipamentos') }}
