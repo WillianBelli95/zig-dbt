@@ -47,6 +47,7 @@ cte_integration as (
 		acquirer,
 		tipo_operacao,
 		operacao, 
+		isclientec,
 		sum(amount) as amount 
 	from {{ref('data_int__acquirer_transaction_union')}}
 	where 1=1
@@ -55,7 +56,7 @@ cte_integration as (
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
 		and acquirer <> 'paypal' -- Requisitado por Gabriel Rocha em 22/09/22
-	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12, 13
+	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12, 13,14
 )
 select
 	coalesce(cte_transaction.nsu, cte_integration.nsu) as nsu
@@ -133,6 +134,7 @@ select
 	, coalesce(round(cte_transaction.amount, 2) = round(cte_integration.valor_transacao, 2), false) as is_same_amount
 	, cte_transaction.tipo_operacao as tp_operacao
 	, cte_transaction.operacao as operacao
+	, cte_transaction.isclientec as isclientec
 	, case 
 		when cte_transaction.nsu is not null and cte_integration.nsu is not null then 'Conciliado'
 		when cte_transaction.nsu is null and cte_integration.nsu is not null then 'Não conciliado interno'

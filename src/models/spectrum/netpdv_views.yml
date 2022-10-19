@@ -17,4 +17,5 @@ sources:
       - name: lnd_net_transacao
       - name: lnd_net_valores_ref_cobranca_sessao
       - name: lnd_net_valores_ref_cobranca
+      - name: lnd_net_extrato_operacoes
       

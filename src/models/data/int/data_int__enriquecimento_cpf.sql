@@ -12,7 +12,7 @@ select
     sexo_porte as sexo,
     renda_faturamento as renda,
     estadocivil_matriz as estado_civil,
-    tipo_logr || ' ' || titulo_logr || ' ' || logradouro as endereco,
+    coalesce(tipo_logr, '') || ' ' || coalesce(titulo_logr, '') || ' ' || coalesce(logradouro, '') as endereco,
     numero,
     complemento,
     bairro,

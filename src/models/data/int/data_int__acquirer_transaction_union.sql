@@ -29,6 +29,7 @@ select acquirertransactionid as id
     , tipo as "type"
     , null as "tipo_operacao" -- Solicitacao Gabriel R. 28-09-22 inf complementar
     , null as "operacao"
+    , isclientec
     , zig_int__acquirer_transaction_infos.dms_timestamp
     , 'zig' as system_origin
 from {{ ref('zig_int__acquirer_transaction_infos') }}
@@ -86,6 +87,7 @@ select dbt_id as id
     end as "type"
     , tipo
     , Operacao
+    , null as isclientec
     , dms_timestamp
     , 'net' as system_origin
 from {{ ref('fin_net_conferencia_adquirencia') }}
@@ -121,6 +123,7 @@ select
     , False as is_error
     , 'Venda' as type 
     , null as "tipo_operacao"
+    , null as isclientec
     , null as "operacao"
     , rfd_pix_payments.dms_timestamp::datetime
     , 'zig' as system_origin
