@@ -35,8 +35,9 @@ select
 	end as codigo*/
 	codigo
 	, terminal
-    , case equipamento
-        when '' then 'SEM INFO'
+    , case
+		when categoria = 'PDV' then ''
+        when equipamento = '' then 'SEM INFO'
         else coalesce(equipamento, 'SEM INFO') end as equipamento
     , case
 		when equipamento = 'PDV' then ''
