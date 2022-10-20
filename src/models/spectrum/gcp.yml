@@ -4,4 +4,5 @@ sources:
   - name: spectrum
     tables:
       - name: lnd_gcp_places_geolocation
+      - name: lnd_gcp_users_geolocation
           

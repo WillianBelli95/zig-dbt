@@ -37,7 +37,7 @@ with cte_table as (
 cte_final as (
     select
         upper({{ normalize_null_values('codigo', '') }}) as codigo,
-        {{ normalize_null_values('qtd', '') }} as quantidade,
+        '1' as quantidade,
         {{ normalize_null_values('origem', '') }} as origem,
         {{ normalize_null_values('origem_id', '') }} as origem_id,
         {{ normalize_null_values('destino', '') }} as destino,

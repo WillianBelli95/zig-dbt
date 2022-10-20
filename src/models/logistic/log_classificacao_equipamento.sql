@@ -18,7 +18,7 @@ with cte_full_category as (
 			else false
 		end as desconsiderar,
 		nullif(regexp_replace(valor_unitário, '[^0-9.]', ''), '') as valor_unitario,
-		py_timestamp
+		py_timesta
 	from {{ ref('log_xls_inventario_equipamentos') }}
 	where 1=1
 )
@@ -39,17 +39,20 @@ select
 	codigo
 	, terminal
     , case
-		when categoria = 'PDV' then ''
+		--when categoria = 'PDV' then ''
         when equipamento = '' then 'SEM INFO'
-        else coalesce(equipamento, 'SEM INFO') end as equipamento
+        else coalesce(equipamento, 'SEM INFO')
+	end as equipamento
     , case
-		when equipamento = 'PDV' then ''
+		--when equipamento = 'PDV' then ''
         when categoria = '' then 'SEM INFO'
-        else coalesce(categoria, 'SEM INFO') end as categoria
+        else coalesce(categoria, 'SEM INFO')
+	end as categoria
 	, case propriedade
 		when '' then 'SEM INFO'
         when 'null' then 'SEM INFO'
-        else coalesce(propriedade, 'SEM INFO') end as propriedade
+        else coalesce(propriedade, 'SEM INFO')
+	end as propriedade
 	, valor_unitario
 	, desconsiderar
 	, py_timestamp
