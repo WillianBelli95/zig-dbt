@@ -91,19 +91,57 @@ select
 		'PIC PAY') then  'Adq Cliente'
 	   
 	    when cte_faturamento.formapagamento in ('Cartao Credito')
+        and tipo_faturamento = 'venda_fat' 
 	    then 'TPV Credito'
 	   
 	    when cte_faturamento.formapagamento in ('Cartao Debito')
+        and tipo_faturamento = 'venda_fat'
 	    then 'TPV Debito'
+
+        /* Descobrir a regra ainda.
+        when cte_faturamento.formapagamento in ()
+        and tipo_faturamento = 'venda_fat'
+	    then 'TPV Aplicativo Zig'
+        */
+
+        when cte_faturamento.formapagamento in ('PIX')
+	    then 'TPV Pix'
+
+        when cte_faturamento.formapagamento in ('Cartao Credito')
+        and tipo_faturamento = 'venda_avulsa' 
+	    then 'Credito avulso'
+
+        when cte_faturamento.formapagamento in ('Cartao Debito')
+        and tipo_faturamento = 'venda_avulsa'
+	    then 'Debito avulso'
+
+        when cte_faturamento.formapagamento in ('PIX')
+        and tipo_faturamento = 'venda_avulsa'
+	    then 'Pix avulso'
 	   
 	     when cte_faturamento.formapagamento in ('Dinheiro' ,'Efectivo')
-	    then 'TPV Dinheiro'
+	    then 'TPV Dinheiro'  
 	   
-	     when cte_faturamento.formapagamento in ('PIX')
-	    then 'TPV Pix'
-	   
-	     when cte_faturamento.formapagamento in ('Voucher', 'Voucher Promotor')
+	    when cte_faturamento.formapagamento in ('Cartão Cred./Deb.',
+            'Cielo Crédito'
+            'Cielo Débito'
+            'Crédito GetNet'
+            'Crédito PagNet'
+            'Débito GetNet'
+            'Débito PagNet'
+            'Na Praia'
+            'Pagamento Online'
+            'Pago no Local com Cartão'
+            'PIC PAY')
+	    then 'Adq Cliente'
+
+        -- Não tem regras ainda para utilizar.  
+        when cte_faturamento.formapagamento in ('Garçom')
+	    then 'Gorjeta,Desconto e Outros' 
+
+         when cte_faturamento.formapagamento in ('Voucher', 'Voucher Promotor')
 	    then 'Voucher'
+
 	    else cte_faturamento.formapagamento
     end  as de_para_netPDV_Agrupamento
 from
