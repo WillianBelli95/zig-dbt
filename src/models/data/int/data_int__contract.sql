@@ -1,4 +1,5 @@
 with cte_revenue as (select distinct finance.fin_net_contratos.codevento,
+data.data_int__revenue.ano_semana,
 finance.fin_net_contratos.codcontrato,
 finance.fin_net_contratos.codcliente,
 data_int__revenue.de_para_netPDV_Agrupamento,
@@ -50,12 +51,10 @@ repasseautomatico,
 modulocontrato,
 periodicidadefaturamento,
 produto,
-data.data_int__revenue.ano_semana,
 sum (data.data_int__revenue.valor) as total	 
 from finance.fin_net_contratos
 left join data.data_int__revenue
 on finance.fin_net_contratos.codevento = data.data_int__revenue.codevento
-where finance.fin_net_contratos.codevento = 12726
 group by
 finance.fin_net_contratos.codevento,
 finance.fin_net_contratos.codcontrato,
@@ -116,12 +115,12 @@ order by cliente, ano_semana )
 select  *
 from (select * from cte_revenue) pivot (
 sum(total) for de_para_netPDV_Agrupamento in 
-    ('TPV Credito', 
-    'TPV Debito', 
-    'TPV Aplicativo Zig' ,
-    'TPV Pix', 
-    'Credito avulso', 
-    'Debito avulso' , 
-    'Pix avulso', 
-    'TPV Dinheiro', 
-    'Adq Cliente'))
+    ('TPV Credito',
+    'TPV Debito',
+    'TPV Pix',
+    'Credito avulso',
+    'Debito avulso',
+    'Pix avulso',
+    'TPV Dinheiro',   
+    'Adq Cliente'
+     ))
