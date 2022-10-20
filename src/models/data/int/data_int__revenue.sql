@@ -66,7 +66,7 @@ group by
 select
     cte_faturamento.codcontrato,
     cte_faturamento.codevento,
-    cte_faturamento.formapagamento,
+    INITCAP(cte_faturamento.formapagamento) AS formapagamento,
     cte_faturamento.codsessao,
     cte_faturamento.origem,
     cte_faturamento.ano_semana,
@@ -90,39 +90,40 @@ select
 		'Pago no Local com Cartão',
 		'PIC PAY') then  'Adq Cliente'
 	   
-	    when cte_faturamento.formapagamento in ('Cartao Credito')
+	    when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito')
         and tipo_faturamento = 'venda_fat' 
 	    then 'TPV Credito'
 	   
-	    when cte_faturamento.formapagamento in ('Cartao Debito')
+	    when INITCAP(cte_faturamento.formapagamento) in ('Cartao Debito')
         and tipo_faturamento = 'venda_fat'
 	    then 'TPV Debito'
 
         /* Descobrir a regra ainda.
-        when cte_faturamento.formapagamento in ()
+        when INITCAP(cte_faturamento.formapagamento) in ()
         and tipo_faturamento = 'venda_fat'
 	    then 'TPV Aplicativo Zig'
         */
 
-        when cte_faturamento.formapagamento in ('PIX')
+        when INITCAP(cte_faturamento.formapagamento) in ('Pix')
+        and tipo_faturamento = 'venda_fat' 
 	    then 'TPV Pix'
 
-        when cte_faturamento.formapagamento in ('Cartao Credito')
+        when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito')
         and tipo_faturamento = 'venda_avulsa' 
 	    then 'Credito avulso'
 
-        when cte_faturamento.formapagamento in ('Cartao Debito')
+        when INITCAP(cte_faturamento.formapagamento) in ('Cartao Debito')
         and tipo_faturamento = 'venda_avulsa'
 	    then 'Debito avulso'
 
-        when cte_faturamento.formapagamento in ('PIX')
+        when INITCAP(cte_faturamento.formapagamento) in ('Pix')
         and tipo_faturamento = 'venda_avulsa'
 	    then 'Pix avulso'
 	   
-	     when cte_faturamento.formapagamento in ('Dinheiro' ,'Efectivo')
+	     when INITCAP(cte_faturamento.formapagamento) in ('Dinheiro' ,'Efectivo')
 	    then 'TPV Dinheiro'  
 	   
-	    when cte_faturamento.formapagamento in ('Cartão Cred./Deb.',
+	    when INITCAP(cte_faturamento.formapagamento) in ('Cartão Cred./Deb.',
             'Cielo Crédito'
             'Cielo Débito'
             'Crédito GetNet'
@@ -136,13 +137,13 @@ select
 	    then 'Adq Cliente'
 
         -- Não tem regras ainda para utilizar.  
-        when cte_faturamento.formapagamento in ('Garçom')
+        when INITCAP(cte_faturamento.formapagamento) in ('Garçom')
 	    then 'Gorjeta,Desconto e Outros' 
 
-         when cte_faturamento.formapagamento in ('Voucher', 'Voucher Promotor')
+         when INITCAP(cte_faturamento.formapagamento) in ('Voucher', 'Voucher Promotor')
 	    then 'Voucher'
 
-	    else cte_faturamento.formapagamento
+	    else INITCAP(cte_faturamento.formapagamento)
     end  as de_para_netPDV_Agrupamento
 from
 		cte_faturamento
