@@ -8,7 +8,13 @@
 
 with cte_table as (
     select
-        *,
+        codigo,
+        equipamento,
+        categoria,
+        propriedade,
+        "desconsiderar?",
+        valor_unitário,
+        py_timestamp,
         row_number() over(partition by codigo order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_xls_inventario_equipamentos')}}
     where 1=1
