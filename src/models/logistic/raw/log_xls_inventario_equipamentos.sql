@@ -15,7 +15,7 @@ with cte_table as (
         "desconsiderar?",
         valor_unitário,
         py_timestamp,
-        row_number() over(partition by codigo order by py_timestamp desc) as rnk
+        row_number() over(partition by codigo order by coalesce(py_timestamp, dms_timestamp) desc) as rnk
     from {{source('spectrum','lnd_xls_inventario_equipamentos')}}
     where 1=1
     {% if is_incremental() -%}
