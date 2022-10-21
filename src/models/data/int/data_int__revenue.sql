@@ -120,7 +120,7 @@ select
         and tipo_faturamento = 'venda_avulsa'
 	    then 'Pix avulso'
 	   
-	     when INITCAP(cte_faturamento.formapagamento) in ('Dinheiro' ,'Efectivo')
+	     when INITCAP(cte_faturamento.formapagamento) in ('Dinheiro' ,'Efectivo' , 'Dinheiro - Ambulante')
 	    then 'TPV Dinheiro'  
 	   
 	    when INITCAP(cte_faturamento.formapagamento) in ('Cartão Cred./Deb.',
@@ -135,11 +135,10 @@ select
             'Pago no Local com Cartão'
             'PIC PAY')
 	    then 'Adq Cliente'
-
-        -- Não tem regras ainda para utilizar.  
+        
         when INITCAP(cte_faturamento.formapagamento) in ('Garçom')
-	    then 'Gorjeta,Desconto e Outros' 
-
+	    then 'Outros' 
+        -- Não tem regras ainda para utilizar.  
          when INITCAP(cte_faturamento.formapagamento) in ('Voucher', 'Voucher Promotor')
 	    then 'Voucher'
 
