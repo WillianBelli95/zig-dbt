@@ -53,7 +53,7 @@ periodicidadefaturamento,
 produto,
 sum (data.data_int__revenue.valor) as total	 
 from finance.fin_net_contratos
-left join data.data_int__revenue
+full join data.data_int__revenue
 on finance.fin_net_contratos.codevento = data.data_int__revenue.codevento
 group by
 finance.fin_net_contratos.codevento,
@@ -122,5 +122,6 @@ sum(total) for de_para_netPDV_Agrupamento in
     'Debito avulso',
     'Pix avulso',
     'TPV Dinheiro',   
-    'Adq Cliente'
+    'Adq Cliente',
+    'Outros'
      ))
