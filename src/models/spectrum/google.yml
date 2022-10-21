@@ -5,4 +5,4 @@ sources:
     tables:
       - name: lnd_gcp_places_geolocation
       - name: lnd_gcp_users_geolocation
-          
+      - name: lnd_gdr_xls_csat

@@ -61,7 +61,7 @@ select id
     , timestamp 'epoch' + substring({{ normalize_null_values('start_date', '') }}, -2, len({{ normalize_null_values('start_date', '') }}))::int * interval '1 second' as "start_date"
     , {{ normalize_null_values('points', 'int') }} as points
     , {{ normalize_null_values('time_estimate', 'int') }} as time_estimate
-    , custom_fields
+    --, custom_fields::varchar(max) as custom_fields
     , dependencies
     , linked_tasks
     , team_id
