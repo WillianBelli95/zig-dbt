@@ -1,11 +1,4 @@
-{{
-	config(
-		materialized="incremental",
-		unique_key="id"
-	)
-}}
-
-{%- set custom_values_array_count = [0, 1, 2, 3, 4, 5] -%}
+{% set custom_values_array_count = [0, 1, 2, 3, 4, 5] -%}
 {% set custom_values_array_keys = [
     ['625eff8c74fc44001739c325', 'previsao', 'text'],
     ['625eb60b489725000cb6d965', 'tipo_negocio', 'text'],
@@ -17,6 +10,7 @@
 
 with cte_table as (
     select *
+        , rank() over(order by dms_timestamp desc) as rnk_1
         {% for col in custom_values_array_keys -%}
         , case
             {% for count in custom_values_array_count -%}
@@ -27,10 +21,6 @@ with cte_table as (
         end as {{ col[1] }}
         {% endfor -%}
     from {{ ref('sal_rds_deals_raw') }} deals
-    where 1=1
-    {% if is_incremental() -%}
-        and dms_timestamp::datetime >= (select max(dms_timestamp::datetime) from {{ this }})
-    {% endif -%}
 )
 select id
     , "name"
@@ -58,14 +48,13 @@ select id
     , {{ normalize_null_values(col[1], col[2]) }} as {{ col[1] }}
     {% endfor -%}
     , case
-            when json_extract_path_text( deal_source, 'name', true) in  ('Referência | zigpay.com.br','Referência | netpdv.com.br','Tráfego Direto','Referência | serpro.gov.br','Desconhecido','Feiras e Eventos','Redes Sociais','Busca Orgânica | Google') then 'Reativo'
-        	    else 'Proativo'
-                    end as tipold
+        when json_extract_path_text( deal_source, 'name', true) in  ('Referência | zigpay.com.br','Referência | netpdv.com.br','Tráfego Direto','Referência | serpro.gov.br','Desconhecido','Feiras e Eventos','Redes Sociais','Busca Orgânica | Google') then 'Reativo'
+        else 'Proativo'
+    end as tipold
     ,case
-            when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
-                else 'BR'
-                end as pais
+        when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
+        else 'BR'
+    end as pais
     , dms_timestamp
-    
 from cte_table
-where rnk = 1
+where rnk_1 = 1
