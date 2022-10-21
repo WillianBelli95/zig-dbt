@@ -58,7 +58,7 @@ select id
     , {{ normalize_null_values(col[1], col[2]) }} as {{ col[1] }}
     {% endfor -%}
     , case
-            when json_extract_path_text( deal_source, 'name', true) in  ('Feiras e Eventos','Desconhecido','Redes Sociais','Tráfego Direto','Busca Orgânica | Bing','Busca Orgânica | Google','Referência | rdstation.com.br','Referência | netpdv.com.br','Referência | serpro.gov.br','Referência | linktr.ee','Referência | zigpay.com.br','Busca Orgânica | Yahoo','Social | Instagram','Busca Paga | Google','Busca Orgânica | DuckDuckGo','Referência | zig.fun','Busca Orgânica | DuckDuckGo','Referência | linktr.ee','Busca Paga | Google','Contato pelo Site','','Referência | linktr.ee','Busca Orgânica | Bing','Referência | rdstation.com.br') then 'Reativo'
+            when json_extract_path_text( deal_source, 'name', true) in  ('Redes Sociais','Tráfego Direto','Busca Orgânica | Bing','Indicação Cliente','Busca Orgânica | Google','Referência | rdstation.com.br','Referência | netpdv.com.br','Referência | serpro.gov.br','Referência | linktr.ee','Referência | zigpay.com.br','Busca Orgânica | Yahoo','Social | Instagram','Busca Paga | Google','Busca Orgânica | DuckDuckGo','Referência | zig.fun','Busca Orgânica | DuckDuckGo','Referência | linktr.ee','Busca Paga | Google','Contato pelo Site','Referência | linktr.ee','Busca Orgânica | Bing','Referência | rdstation.com.br','Google e Outros Buscadores') then 'Reativo'
         	    else 'Proativo'
                     end as tipold
     ,case

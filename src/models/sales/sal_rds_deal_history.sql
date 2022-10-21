@@ -36,7 +36,10 @@ with cte_table as (
             and partition_2::int = date_part(day, current_date)
         {% endif -%}
     {% endif -%}
-)
+),
+
+cte_table_2 as (
+
 select {{ dbt_id }} as dbt_id
     , id as dealid
     , "name"
@@ -47,8 +50,16 @@ select {{ dbt_id }} as dbt_id
     , json_extract_path_text( deal_stage, 'nickname', true) as deal_stage_nickname
     , json_extract_path_text( "user", 'id', true) as user_id
     , json_extract_path_text( "user", 'name', true) as user_name
+
     , json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'emails',true),0),'email',true)  as email
     , json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'phones',true),0),'phone',true)  as phone
     , dms_timestamp
 from cte_table
 where rnk = 1
+)
+
+select *
+,case when user_id in ('632b2e4b504695000c68ba4c','632b370711649f00188ae5fa','632b27769e6520000d5cda56') then 'Inside Sales'
+              when user_id in ('62693d263af76b0028a2641f') then 'Inside Sales - Eventos'
+        else 'Sales' end as areacomercial
+from cte_table_2
