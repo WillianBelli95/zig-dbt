@@ -10,7 +10,6 @@
 
 with cte_table as (
     select *
-        , rank() over(order by dms_timestamp desc) as rnk_1
         {% for col in custom_values_array_keys -%}
         , case
             {% for count in custom_values_array_count -%}
@@ -21,7 +20,13 @@ with cte_table as (
         end as {{ col[1] }}
         {% endfor -%}
     from {{ ref('sal_rds_deals_raw') }} deals
+    where 1=1
+    {% if is_incremental() -%}
+        and dms_timestamp::datetime >= (select max(dms_timestamp::datetime) from {{ this }})
+    {% endif -%}
 )
+,
+cte_table_2 as (
 select id
     , "name"
     , amount_montly::float as amount_montly
@@ -48,13 +53,21 @@ select id
     , {{ normalize_null_values(col[1], col[2]) }} as {{ col[1] }}
     {% endfor -%}
     , case
-        when json_extract_path_text( deal_source, 'name', true) in  ('Referência | zigpay.com.br','Referência | netpdv.com.br','Tráfego Direto','Referência | serpro.gov.br','Desconhecido','Feiras e Eventos','Redes Sociais','Busca Orgânica | Google') then 'Reativo'
-        else 'Proativo'
-    end as tipold
+            when json_extract_path_text( deal_source, 'name', true) in  ('Redes Sociais','Tráfego Direto','Busca Orgânica | Bing','Indicação Cliente','Busca Orgânica | Google','Referência | rdstation.com.br','Referência | netpdv.com.br','Referência | serpro.gov.br','Referência | linktr.ee','Referência | zigpay.com.br','Busca Orgânica | Yahoo','Social | Instagram','Busca Paga | Google','Busca Orgânica | DuckDuckGo','Referência | zig.fun','Busca Orgânica | DuckDuckGo','Referência | linktr.ee','Busca Paga | Google','Contato pelo Site','Referência | linktr.ee','Busca Orgânica | Bing','Referência | rdstation.com.br','Google e Outros Buscadores') then 'Reativo'
+                else 'Proativo'
+                    end as tipold
     ,case
-        when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
-        else 'BR'
-    end as pais
+            when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
+                else 'BR'
+                end as pais
+    ,  json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'emails',true),0),'email',true)  as email
+    ,  json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'phones',true),0),'phone',true)  as phone
     , dms_timestamp
 from cte_table
-where rnk_1 = 1
+where rnk = 1
+)
+select *
+        ,case when user_id in ('632b2e4b504695000c68ba4c','632b370711649f00188ae5fa','632b27769e6520000d5cda56') then 'Inside Sales'
+              when user_id in ('62693d263af76b0028a2641f') then 'Inside Sales - Eventos'
+        else 'Sales' end as areacomercial
+from cte_table_2
