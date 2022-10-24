@@ -7,9 +7,10 @@
 with z_events as (
 	select
 		case
-			when split_part(rfd_zig_locations."name", '-', 1) ilike '%Ribeirão%Preto%' then 'RAO'
-	 		else split_part(rfd_zig_locations."name", '-', 2)
-	 	end as polo
+			when trim(split_part(zigoffice,'-',1)) ilike '%ribeirão%preto%' then 'RAO'
+			when zigoffice ilike '%polo%remoto%' then 'PLR'
+			when zigoffice ilike 'Europa' then 'EUR' 
+		else trim(split_part(zigoffice,'-',2)) end as polo
 		,rfd_organizations.id as organization_id
 		,rfd_organizations.name as organization_name
 		,rfd_places.id as place_id
