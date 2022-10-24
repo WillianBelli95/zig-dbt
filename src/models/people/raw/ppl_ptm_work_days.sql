@@ -78,6 +78,11 @@ select *
         when employee_id = 2040447 and "date" >= '2022-08-01' then true                                     --pedido Natalia Toledo -> Patricia Abrantes
         when employee_id = 2352842 and "date" < '2022-07-21' then true                                      --pedido Natalia Toledo -> Mayara Gueiros Cheles Andrade
         when employee_id = 2352842 and "date" < '2022-09-21' then true                                      --pedido Fabio Cantana -> Mayara Gueiros Cheles Andrade
+        when employee_id = 1884756 and "date" >= '2022-03-21' then true                                     --pedido Natalia Toledo -> Sabrhina
+        when employee_id = 1884756 and "date" <= '2022-04-21' then true                                     --pedido Natalia Toledo -> Sabrhina
+        when employee_id = 1884756 and "date" in (
+            '2022-04-22', '2022-05-19', '2022-07-12', '2022-07-13', '2022-07-14',
+            '2022-07-15', '2022-07-18', '2022-07-19', '2022-07-10') then true                               --pedido Natalia Toledo -> Sabrhina
         else false
     end as is_deleted
 from cte_treated_table
