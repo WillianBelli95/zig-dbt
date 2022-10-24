@@ -64,6 +64,7 @@ select
 	, case
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.system_origin
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.system_origin
+		when cte_integration.acquirer = 'paypal' then cte_transaction.system_origin
 		else
 			coalesce(
 				cte_transaction.system_origin,
@@ -81,6 +82,7 @@ select
 		when cte_integration.cod_terminal = 11796226 then '4b0133fd-8210-4154-aada-1031c4484434'
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.placeid
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.placeid
+		when cte_integration.acquirer = 'paypal' then cte_transaction.placeid
 		else
 			coalesce(
 				cte_transaction.placeid,
@@ -93,6 +95,7 @@ select
 	, case
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.eventid
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.eventid
+		when cte_integration.acquirer = 'paypal' then cte_transaction.eventid
 		else
 			coalesce(
 				cte_transaction.eventid,
@@ -105,6 +108,7 @@ select
 	, case
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.beginat
 		when cte_integration.cod_terminal  like 'EC%'then cte_transaction.beginat
+		when cte_integration.acquirer = 'paypal' then cte_transaction.beginat
 		else
 			coalesce(
 				cte_transaction.beginat,
@@ -143,7 +147,7 @@ select
 	end Status	 	
 from cte_transaction
 full outer join cte_integration
-	on cte_transaction.nsu = cte_integration.nsu
+	on cte_transaction.nsu = coalesce(cte_integration.nsu
 	and (
 		cte_transaction."date" >= cte_integration.dt_transacao - interval '1 days'
 		and cte_transaction."date" <= cte_integration.dt_transacao + interval '1 days'
