@@ -19,7 +19,7 @@ with cte_table as (
     {% endif %}
 )
 select
-    md5(carimbo_de_datahora || place_id) as dbt_id
+    md5(carimbo_de_datahora || place_id) as dbt_id,
     carimbo_de_datahora::datetime as carimbo_de_datahora,
     place_id,
     qual_o_nome_do_estabelecimento_ao_qual_voce_esta_atuando,

@@ -58,7 +58,7 @@ where 1=1
         and (rfd_events.beginat - interval '3 hours')::date >= '2022-01-01'
         and not rfd_organizations.isTest 
         and rfd_countries.name = 'Brazil'
-        and rfd_place_configs.ishouse is true
+        and rfd_place_configs.ishouse is false
 group by 1,2,3,4
 union all
 select (rfd_events.beginat - interval '3 hours')::date
@@ -79,7 +79,7 @@ where 1=1
         and (rfd_events.beginat - interval '3 hours')::date >= '2022-01-01'
         and not rfd_organizations.isTest 
         and rfd_countries.name = 'Brazil'
-        and rfd_place_configs.ishouse is true
+        and rfd_place_configs.ishouse is false
 group by 1,2,3,4
 )
 , tpv_final as (
