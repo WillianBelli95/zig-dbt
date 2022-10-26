@@ -111,7 +111,7 @@ with cte_numrv as (
         on fin_get_detalhe_cv.num_rv  = cte_numrv.numero_rv 
     where 1=1
     {%- if is_incremental() %}
-        and dt_ref::date >= (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_detalhe_cv')::date
+        and dt_ref::date >= (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_get_detalhe_cv')::date
     {%- endif %}
 
     union all
@@ -263,7 +263,7 @@ with cte_numrv as (
         on fin_get_ajustes.num_rv_original  = cte_numrv.numero_rv
     where 1=1
     {%- if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_get_ajustes')
+        and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_get_ajustes')
     {%- endif %}
 
     union all
@@ -324,7 +324,7 @@ with cte_numrv as (
     from {{ ref('fin_pgs_transacional') }}
     where 1=1
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_pgs_transacional')
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_pgs_transacional')
     {%- endif %}
     
     union all
@@ -384,7 +384,7 @@ with cte_numrv as (
 	on fin_pgs_financeiro.codigo_transacao = cte_num_serie.codigo_transacao
     where 1=1
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_pgs_financeiro')
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_pgs_financeiro')
     {%- endif %}
 
     union all
@@ -422,7 +422,7 @@ with cte_numrv as (
     from {{ ref('fin_btr_activity_report') }}
     where 1=1
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_btr_activity_report')
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_btr_activity_report')
     {%- endif %}
 
 union all
@@ -453,7 +453,7 @@ union all
     where 1=1
         and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_vendas')
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_aarin_vendas')
     {%- endif %}
 
 	union all
@@ -484,7 +484,7 @@ union all
     where 1=1
         and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_aarin_devolucoes')
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_aarin_devolucoes')
     {%- endif %}
 
     union all
@@ -524,7 +524,7 @@ select
     from {{ref('fin_safra_cv')}}
     group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
     {%- if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_safra_cv')
+        and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_safra_cv')
     {%- endif %}
 
     	union all
@@ -570,7 +570,7 @@ select
     from {{ref('fin_safra_aj')}}
     group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
     {%- if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }} where table_origin = 'fin_safra_aj')
+        and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_safra_aj')
     {%- endif %}
 )
 select *

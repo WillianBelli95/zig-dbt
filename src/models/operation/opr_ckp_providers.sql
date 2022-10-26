@@ -4,42 +4,21 @@
 	)
 }}
 
-with json_opened as (
+with cte_table as (
 select
-	id,
-	upper(name) as "prestador",
-	custom_fields,
-	1 as teste,
-	json_extract_path_text(json_extract_array_element_text(replace(custom_fields, '{}', '"null"'), (cte_table_2.num)::int), 'name', true)::varchar as column_name,
-	json_extract_path_text(json_extract_array_element_text(replace(custom_fields, '{}', '"null"'), (cte_table_2.num)::int), 'value', true)::varchar as column_value
-from
-	{{ ref('data_ckp_tasks') }},
-	(select * from {{ ref('data_int__zero_to_n') }} where num < 30) as cte_table_2
+	data_ckp_tasks.id,
+	initcap(data_ckp_tasks."name") as prestador,
+	data_ckp_task_custom_fields.custom_field_name,
+	data_ckp_task_custom_fields.custom_field_value
+from {{ ref('data_ckp_tasks') }}
+join {{ ref('data_ckp_task_custom_fields') }}
+	on data_ckp_tasks.id = data_ckp_task_custom_fields.id
 where 1=1
 	and list_id = '193133108'
-	and cte_table_2.num < JSON_ARRAY_LENGTH(custom_fields)
-	and column_name in ('CPF', 'PIX')
+	and custom_field_name in ('CPF', 'PIX')
 )
-, pivot_table as (
-select id, prestador, cpf, pix
-from json_opened
-pivot (
-	max(column_value)
-	for column_name in ('CPF', 'PIX')
-))
-, cte_final as (
-select
-	id
-	, upper(translate(prestador, 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC')) as prestador
-	, regexp_replace(CPF, '([^0-9])', '', 1, 'ip')::varchar  as "CPF"
-	, PIX::varchar
-	, len (CPF)
-from pivot_table
-order by len
-)
-select 
-	prestador
-	, CPF
-	, PIX
-from cte_final
-order by prestador asc
+select *
+from cte_table
+pivot(
+	max(custom_field_value) for custom_field_name in ('CPF', 'PIX')
+) as piv
