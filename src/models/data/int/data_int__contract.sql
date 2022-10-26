@@ -1,4 +1,5 @@
-with cte_revenue as (select distinct finance.fin_net_contratos.codevento,
+with cte_revenue as (
+select distinct finance.fin_net_contratos.codevento,
 data.data_int__revenue.ano_semana,
 finance.fin_net_contratos.codcontrato,
 finance.fin_net_contratos.codcliente,
@@ -110,10 +111,12 @@ produto,
 data.data_int__revenue.ano_semana,
 data.data_int__revenue.formapagamento,
 data_int__revenue.de_para_netPDV_Agrupamento
-order by cliente, ano_semana )
-
-select  *
-from (select * from cte_revenue) pivot (
+order by cliente, ano_semana
+)
+, cte_piv as (
+select *
+from cte_revenue
+pivot (
 sum(total) for de_para_netPDV_Agrupamento in 
     ('TPV Credito',
     'TPV Debito',
@@ -125,3 +128,9 @@ sum(total) for de_para_netPDV_Agrupamento in
     'Adq Cliente',
     'Outros'
      ))
+)
+select *
+from cte_piv
+join data.data_int__revenue_fee
+on cte_piv.codevento = data.data_int__revenue_fee.codevento
+and  cte_piv.codcontrato = data.data_int__revenue_fee.codcontrato
