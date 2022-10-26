@@ -1,4 +1,5 @@
-select fncsc.codevento, 
+with cte_fee as (
+     select fncsc.codevento, 
     fncsc.codcontrato, 
     fncsc.codservico, 
     fncsc.servico, 
@@ -7,7 +8,7 @@ select fncsc.codevento,
     fncsc.valorinicial,
     fncsc.valorfinal,
     fncsc.codservico || fncsc.servico || fncsc.tipocobrancaservico as chave, 
-    case      
+    cast (case      
     when  fncsc.codservico || fncsc.servico || fncsc.tipocobrancaservico in (
         '14AdquirenciaTaxa Antecipacao' ,
         '39Antecipação de recebíveisPercentual' , 
@@ -138,7 +139,7 @@ select fncsc.codevento,
     ) then 'Venda de Cartões'
 
     Else 'VALIDAR'    
-    end as de_para_net_cobranças
+    end as varchar(max)) as de_para_net_cobranças
 from finance.fin_net_configuracoes_servicos_contratados fncsc
 where fncsc.codevento in (select distinct codevento                    
 from finance.fin_net_faturamento_forma_pagamento   
@@ -155,4 +156,33 @@ group by fncsc.codevento,
     fncsc.codservico, 
     fncsc.servico,
     fncsc.tipocobrancaservico
-
+)
+, cte_pivot_fee as (
+select *
+from cte_fee
+pivot(
+	sum(valorreferencia) for de_para_net_cobranças in (
+    'Taxa de Crédito (%)',
+    '% de antecipação',
+    'Taxa de Débito (%)',
+    'Taxa App',    
+    'Taxa Pix (%)',
+    'Fee',
+     -- verificar esses abaixo
+    '% Retido',    
+    'Venda de Cartões',    
+    'Supevisor',
+    'Residuo Retido',    
+    'NF Gerada',
+    'Unidade Por Conta Casshless',
+    'Valor Un.',   
+    'Ativação',
+    'Minimo Garantido',
+    'VALIDAR',
+    'Logistica, Alimentação',
+    'Setup',
+    'NA',
+    'Valor Operador',
+    'Head'
+     )))
+ select * from cte_pivot_fee
