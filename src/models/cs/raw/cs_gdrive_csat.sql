@@ -1,6 +1,6 @@
 {{
     config(
-        enabled=false,
+        enabled=true,
         materialized="incremental",
         unique_id="dbt_id"
     )

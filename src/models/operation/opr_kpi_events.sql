@@ -84,10 +84,11 @@ group by 1,2,3,4
 )
 , tpv_final as (
 select 
-	, codevento
-	, sum(valor)
+	"date"
+	, place_id
+	, sum(valor) as valor
 from tpv_table_1
-group by 1, 2
+group by 1,2
 )
 , z_events as (
 	select
@@ -302,6 +303,7 @@ select
 	,coalesce(consumption_count."count", 0) as "Consumo"
 	,coalesce(cashier_count."count", 0) as "Caixas"
 	,coalesce(both_count."count", 0) as "Ambos"
+	,coalesce(tpv_final.valor, 0) as "TPV"
 	,date_part('month', total_events.beginat) as index_month
 	,case date_part('month', total_events.beginat) when 1 then 'JANEIRO'
 		when 2 then 'FEVEREIRO'
@@ -321,3 +323,4 @@ left join device_count on total_events.event_id = device_count.eventid
 left join consumption_count on total_events.event_id = consumption_count.eventid
 left join cashier_count on total_events.event_id = cashier_count.eventid
 left join both_count on total_events.event_id = both_count.eventid
+left join tpv_final on total_events.place_id = tpv_final.place_id and total_events.beginat::date = tpv_final."date"
