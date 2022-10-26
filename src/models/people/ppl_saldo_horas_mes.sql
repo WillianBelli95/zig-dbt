@@ -64,5 +64,5 @@ where 1=1
 	)
 	or (
 		ppl_con_employee_info.id = '2940c759-fccc-4aee-83d2-e5572aac34b1' --adicionada Sabrhina Dyanne Andrade Lopes
-		and date_ref = '2022-04-01'
+		and (date_ref = '2022-04-01' or date_ref = '2022-05-01')
 	)
