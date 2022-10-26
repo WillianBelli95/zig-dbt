@@ -3,7 +3,6 @@
         enabled=true
     )
 }}
-
 with cte_feriado as
 (
   SELECT 1 as mes, 1 as dia, 1 as feriado_nacional, 'Confraternização Universal' as feriado
@@ -184,7 +183,8 @@ select
     case
         when dense_rank() over (partition by ano || mes order by ano || mes || replace(segunda_ref, '-', '')) > 5 then 1
         else dense_rank() over (partition by ano || mes order by ano || mes || replace(segunda_ref, '-', ''))
-    end as semana
+    end as semana,
+    date_part('week', cte_calendar."date") as semana_financeiro
 FROM
     cte_calendar
 left join

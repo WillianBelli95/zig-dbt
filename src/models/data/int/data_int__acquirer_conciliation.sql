@@ -147,7 +147,7 @@ select
 	end Status	 	
 from cte_transaction
 full outer join cte_integration
-	on cte_transaction.nsu = coalesce(cte_integration.nsu
+	on cte_transaction.nsu = cte_integration.nsu
 	and (
 		cte_transaction."date" >= cte_integration.dt_transacao - interval '1 days'
 		and cte_transaction."date" <= cte_integration.dt_transacao + interval '1 days'
