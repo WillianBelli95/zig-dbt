@@ -46,7 +46,7 @@ select
     {{ normalize_null_values('nomeeventofinanceiroid', 'int') }} as nome_evento_financeiro_id,
     {{ normalize_null_values('nomecliente_x002f_organiza_x00e7', '') }} as nome_cliente_organizacao,
     {{ normalize_null_values('codcontrato', 'int') }} as cod_contrato,
-    {{ normalize_null_values('tipoevento', '') }} as tipo_vento,
+    {{ normalize_null_values('tipoevento', '') }} as tipo_evento,
     {{ normalize_null_values('nomeclienterespons_x00e1_vel', '') }} as nome_cliente_responsavel,
     {{ normalize_null_values('telefonecontato', '') }} as telefone_contato,
     {{ normalize_null_values('e_x002d_mail', '') }} as email,
