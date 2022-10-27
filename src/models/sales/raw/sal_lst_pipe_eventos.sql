@@ -7,12 +7,34 @@
 with cte_table as (
     select
         *,
-        row_number() over(partition by id order by 1) as rnk
+        row_number() over(partition by id order by py_timestamp desc) as rnk
     from {{ source('spectrum', 'lnd_lst_pipe_eventos') }}
     where 1=1
+        and py_timestamp is not null
+    {% if is_incremental() -%}
+        {% if get_start_run_hour() == 0 -%}
+        and (
+            partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ) or (
+            partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        )
+        {% else -%}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {% endif -%}
+    {% endif -%}
 )
 select
-    id,
+    id::int as id,
     {{ normalize_null_values('modified', 'datetime') }} as modified,
     {{ normalize_null_values('created', 'datetime') }} as created,
     {{ normalize_null_values('authorid', 'int') }} as authorid,
@@ -58,6 +80,10 @@ select
     /*{{ normalize_null_values('geoloc', '') }} as geoloc,*/
     {{ normalize_null_values('dispname', '') }} as dispname,
     {{ normalize_null_values('pessoaid', 'int') }} as pessoaid,
-    {{ normalize_null_values('pessoastringid', 'int') }} as pessoastringid
+    {{ normalize_null_values('pessoastringid', 'int') }} as pessoastringid,
+    {{ normalize_null_values('app', '') }} as app,
+    {{ normalize_null_values('tipochipvendido', '') }} as tipochipvendido,
+    {{ normalize_null_values('respons_x00e1_veloperacionalid', 'int') }} as responsaveloperacionalid,
+    {{ normalize_null_values('respons_x00e1_veloperacionalstringid', 'int') }} as responsaveloperacionalstringid
 from cte_table
 where rnk = 1
