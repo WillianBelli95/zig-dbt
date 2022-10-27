@@ -1,3 +1,8 @@
+{{
+    config(
+        enabled=false
+    )
+}}
 with cte_revenue as (
 select distinct finance.fin_net_contratos.codevento,
 data.data_int__revenue.ano_semana,
