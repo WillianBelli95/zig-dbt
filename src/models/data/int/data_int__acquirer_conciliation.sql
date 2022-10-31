@@ -55,7 +55,7 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
-		and acquirer <> 'paypal' -- Requisitado por Gabriel Rocha em 22/09/22
+		and acquirer <> 'braintree' -- Requisitado por Gabriel Rocha em 22/09/22 -- alterado 31/10/22
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12, 13,14
 )
 select
