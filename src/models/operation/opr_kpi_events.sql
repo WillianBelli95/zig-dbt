@@ -318,9 +318,11 @@ select
 		when 11 then 'NOVEMBRO'
 		when 12 then 'DEZEMBRO'
 		end as mes 
+	,'SEM '||calendario.semana as "Semana"
 from total_events
 left join device_count on total_events.event_id = device_count.eventid
 left join consumption_count on total_events.event_id = consumption_count.eventid
 left join cashier_count on total_events.event_id = cashier_count.eventid
 left join both_count on total_events.event_id = both_count.eventid
 left join tpv_final on total_events.place_id = tpv_final.place_id and total_events.beginat::date = tpv_final."date"
+join {{ref('calendario')}} on total_events.beginat::date = calendario."date"::date
