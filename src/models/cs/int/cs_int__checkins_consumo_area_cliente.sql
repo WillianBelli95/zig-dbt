@@ -46,7 +46,7 @@ with cte_checkins as (
         cte_checkins on cte_checkins.eventid = rfd_buyer_payments.eventid
     where
         not rfd_buyer_payments.isrefunded
-        and rfd_buyer_payments.paid
+       
     group by
         1,2,paid 
 )
