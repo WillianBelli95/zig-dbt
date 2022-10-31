@@ -98,7 +98,7 @@ select
         and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'TPV Pix'
 
-        when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito')
+        when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito', 'Cartao Credito')
         and tipo_faturamento = 'venda_avulsa' 
         and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'Credito avulso'
