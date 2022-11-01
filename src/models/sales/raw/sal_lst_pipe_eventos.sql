@@ -7,7 +7,8 @@
 with cte_table as (
     select
         *,
-        row_number() over(partition by id order by py_timestamp desc) as rnk
+        split_part("cidadeufid",'.',1) as cidadeufid2,
+        row_number() over(partition by id order by 1) as rnk
     from {{ source('spectrum', 'lnd_lst_pipe_eventos') }}
     where 1=1
         and py_timestamp is not null
@@ -78,6 +79,7 @@ select
     {{ normalize_null_values('postalcode', '') }} as postalcode,
     {{ normalize_null_values('street', '') }} as street,
     /*{{ normalize_null_values('geoloc', '') }} as geoloc,*/
+    {{ normalize_null_values('cidadeufid2', '') }} as cidadeufid,
     {{ normalize_null_values('dispname', '') }} as dispname,
     {{ normalize_null_values('pessoaid', 'int') }} as pessoaid,
     {{ normalize_null_values('pessoastringid', 'int') }} as pessoastringid,
