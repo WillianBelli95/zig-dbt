@@ -5,7 +5,7 @@ select
        ffp.formapagamento,
        ffp.codsessao,
        ffp.origem,
-       metabase.calendario.ano || ' - ' ||metabase.calendario.mes || ' - ' || metabase.calendario.semana as ano_semana,
+       metabase.calendario.ano || ' - ' ||metabase.calendario.mes || ' - ' || metabase.calendario.semana_financeiro as ano_semana,
        ffp.datareferencia,
        fnc.tipoadquirencia,
        fnc.ufevento,
@@ -27,7 +27,7 @@ group by ffp.codcontrato,
     ffp.datareferencia,
     metabase.calendario.ano,
     metabase.calendario.mes,
-    metabase.calendario.semana,
+    metabase.calendario.semana_financeiro,
     fnc.tipoadquirencia,
     fnc.ufevento,
     fnc.evento
@@ -39,7 +39,7 @@ select
 	fnca.formapagamento,
 	fnca.codsessao,
     null as origem,	
-    metabase.calendario.ano || ' - ' ||metabase.calendario.mes || ' - ' || metabase.calendario.semana as ano_semana,
+    metabase.calendario.ano || ' - ' ||metabase.calendario.mes || ' - ' || metabase.calendario.semana_financeiro as ano_semana,
 	fnca.datareferencia ,
 	null as tipoadquirencia,
     null as ufevento,
@@ -57,7 +57,7 @@ group by
     fnca.codsessao,
 	metabase.calendario.ano,
     metabase.calendario.mes,
-	metabase.calendario.semana ,
+	metabase.calendario.semana_financeiro ,
 	fnca.datareferencia ,
  	fnca.evento
 	)
@@ -76,26 +76,15 @@ select
     cte_faturamento.evento,
     cte_faturamento.tipo_faturamento,    
     cte_faturamento.valor,
-      case
-	    when cte_faturamento.formapagamento in (
-	    'Cartão Cred./Deb.',
-		'Cielo Crédito',
-		'Cielo Débito',
-		'Crédito GetNet',
-		'Crédito PagNet',
-		'Débito GetNet',
-		'Débito PagNet',
-		'Na Praia',
-		'Pagamento Online',
-		'Pago no Local com Cartão',
-		'PIC PAY') then  'Adq Cliente'
-	   
+      case	   
 	    when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito')
         and tipo_faturamento = 'venda_fat' 
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'TPV Credito'
 	   
 	    when INITCAP(cte_faturamento.formapagamento) in ('Cartao Debito')
         and tipo_faturamento = 'venda_fat'
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'TPV Debito'
 
         /* Descobrir a regra ainda.
@@ -106,10 +95,12 @@ select
 
         when INITCAP(cte_faturamento.formapagamento) in ('Pix')
         and tipo_faturamento = 'venda_fat' 
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'TPV Pix'
 
-        when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito')
+        when INITCAP(cte_faturamento.formapagamento) in ('Cartao Credito', 'Cartao Credito')
         and tipo_faturamento = 'venda_avulsa' 
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'Credito avulso'
 
         when INITCAP(cte_faturamento.formapagamento) in ('Cartao Debito')
@@ -118,9 +109,11 @@ select
 
         when INITCAP(cte_faturamento.formapagamento) in ('Pix')
         and tipo_faturamento = 'venda_avulsa'
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'Pix avulso'
 	   
 	     when INITCAP(cte_faturamento.formapagamento) in ('Dinheiro' ,'Efectivo' , 'Dinheiro - Ambulante')
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'TPV Dinheiro'  
 	   
 	    when INITCAP(cte_faturamento.formapagamento) in ('Cartão Cred./Deb.',
@@ -133,13 +126,15 @@ select
             'Na Praia'
             'Pagamento Online'
             'Pago no Local com Cartão'
-            'PIC PAY')
+            'PIC PAY') or tipoadquirencia = 'Adquirência do Cliente'
 	    then 'Adq Cliente'
         
         when INITCAP(cte_faturamento.formapagamento) in ('Garçom')
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'Outros' 
         -- Não tem regras ainda para utilizar.  
-         when INITCAP(cte_faturamento.formapagamento) in ('Voucher', 'Voucher Promotor')
+        when INITCAP(cte_faturamento.formapagamento) in ('Voucher', 'Voucher Promotor')
+        and tipoadquirencia <> 'Adquirência do Cliente'
 	    then 'Voucher'
 
 	    else INITCAP(cte_faturamento.formapagamento)

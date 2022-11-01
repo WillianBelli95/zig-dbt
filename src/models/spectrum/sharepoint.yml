@@ -25,3 +25,5 @@ sources:
       - name: lnd_xls_consolidado_receitas
       - name: lnd_xls_movimentacao_registro_quantidade
       - name: lnd_lst_pipe_eventos
+      - name: lnd_lst_office
+      - name: lnd_lst_users

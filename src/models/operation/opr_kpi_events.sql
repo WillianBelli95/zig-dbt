@@ -4,12 +4,99 @@
 	)
 }}
 
-with z_events as (
+with tpv_table_1 as (
+select fin_net_faturamento_forma_pagamento.datareferencia::date as "Date"
+    ,cast(fin_net_faturamento_forma_pagamento.codevento as varchar(24))
+        ,fin_net_contratos.codevento::text as place_id
+        ,fin_net_contratos.ufevento
+        ,'Produto N' as produto
+        ,sum(fin_net_faturamento_forma_pagamento.valor)::float as valor
+from {{ref('fin_net_faturamento_forma_pagamento')}}
+inner join {{ref('fin_net_contratos')}} on fin_net_contratos.codevento =  fin_net_faturamento_forma_pagamento.codevento
+where 1=1
+      and fin_net_faturamento_forma_pagamento.datareferencia::date >= '2022-01-01'
+      and fin_net_contratos.ufevento <> 'OU' 
+      and fin_net_contratos.ufevento is not null 
+      and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS')
+      and fin_net_faturamento_forma_pagamento.considerafaturamento 
+      and fin_net_contratos.paisevento = 'Brasil'
+group by 1,2,3,4
+union all
+select fin_net_conferencia_adquirencia.datareferencia::date
+        ,cast(fin_net_conferencia_adquirencia.codigoevento as varchar(24))
+        ,fin_net_contratos.codevento::text
+        ,fin_net_contratos.ufevento
+        ,'Produto N'
+        ,sum(fin_net_conferencia_adquirencia.valor)::float
+from {{ref('fin_net_conferencia_adquirencia')}}
+join {{ref('fin_net_contratos')}} on fin_net_contratos.codevento =  fin_net_conferencia_adquirencia.codigoevento
+where 1=1
+      and fin_net_conferencia_adquirencia.datareferencia::date >= '2022-01-01' 
+      and fin_net_contratos.ufevento <> 'OU'
+      and fin_net_contratos.ufevento is not null
+      and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS')
+      and fin_net_conferencia_adquirencia.tipo = 'SITEF AVULSA'
+      and fin_net_contratos.paisevento = 'Brasil' 
+      and fin_net_conferencia_adquirencia.exiberelatorioconferenciaadquirencia
+group by 1,2,3,4
+union all
+select (rfd_events.beginat - interval '3 hours')::date
+        ,rfd_financial_closings.eventid
+        ,rfd_places.id
+        ,rfd_places.zigoffice
+        ,'Produto Z'
+       ,sum(rfd_financial_closings.barIncome + rfd_financial_closings.entranceIncome + rfd_financial_closings.barMinimumConsumption)::float/100
+from {{ref('rfd_financial_closings')}}
+inner join {{ref('rfd_places')}} on rfd_financial_closings.placeId = rfd_places.id
+inner join {{ref('rfd_zig_locations')}} on rfd_places.zigLocationId = rfd_zig_locations.id
+inner join {{ref('rfd_events')}} on rfd_events.id = rfd_financial_closings.eventid
+inner join {{ref('rfd_place_configs')}} on rfd_places.id = rfd_place_configs.placeid
+inner join {{ref('rfd_countries')}} on rfd_zig_locations.countryid = rfd_countries.id
+inner join {{ref('rfd_organizations')}} on rfd_financial_closings.organizationId = rfd_organizations.id
+where 1=1
+        and not rfd_financial_closings.isDeleted 
+        and (rfd_events.beginat - interval '3 hours')::date >= '2022-01-01'
+        and not rfd_organizations.isTest 
+        and rfd_countries.name = 'Brazil'
+        and rfd_place_configs.ishouse is false
+group by 1,2,3,4
+union all
+select (rfd_events.beginat - interval '3 hours')::date
+        ,rfd_financial_closings.eventid
+        ,rfd_places.id
+        ,rfd_places.zigoffice
+        ,'Produto Z'
+       ,sum(rfd_financial_closings.opensalecredit + rfd_financial_closings.opensaledebit + rfd_financial_closings.opensalepix)::float/100
+from {{ref('rfd_financial_closings')}}
+inner join {{ref('rfd_places')}} on rfd_financial_closings.placeId = rfd_places.id
+inner join {{ref('rfd_zig_locations')}} on rfd_places.zigLocationId = rfd_zig_locations.id
+inner join {{ref('rfd_events')}} on rfd_events.id = rfd_financial_closings.eventid
+inner join {{ref('rfd_place_configs')}} on rfd_places.id = rfd_place_configs.placeid
+inner join {{ref('rfd_countries')}} on rfd_zig_locations.countryid = rfd_countries.id
+inner join {{ref('rfd_organizations')}} on rfd_financial_closings.organizationId = rfd_organizations.id
+where 1=1
+        and not rfd_financial_closings.isDeleted 
+        and (rfd_events.beginat - interval '3 hours')::date >= '2022-01-01'
+        and not rfd_organizations.isTest 
+        and rfd_countries.name = 'Brazil'
+        and rfd_place_configs.ishouse is false
+group by 1,2,3,4
+)
+, tpv_final as (
+select 
+	"date"
+	, place_id
+	, sum(valor) as valor
+from tpv_table_1
+group by 1,2
+)
+, z_events as (
 	select
 		case
-			when split_part(rfd_zig_locations."name", '-', 1) ilike '%Ribeirão%Preto%' then 'RAO'
-	 		else split_part(rfd_zig_locations."name", '-', 2)
-	 	end as polo
+			when trim(split_part(zigoffice,'-',1)) ilike '%ribeirão%preto%' then 'RAO'
+			when zigoffice ilike '%polo%remoto%' then 'PLR'
+			when zigoffice ilike 'Europa' then 'EUR' 
+		else trim(split_part(zigoffice,'-',2)) end as polo
 		,rfd_organizations.id as organization_id
 		,rfd_organizations.name as organization_name
 		,rfd_places.id as place_id
@@ -216,6 +303,7 @@ select
 	,coalesce(consumption_count."count", 0) as "Consumo"
 	,coalesce(cashier_count."count", 0) as "Caixas"
 	,coalesce(both_count."count", 0) as "Ambos"
+	,coalesce(tpv_final.valor, 0) as "TPV"
 	,date_part('month', total_events.beginat) as index_month
 	,case date_part('month', total_events.beginat) when 1 then 'JANEIRO'
 		when 2 then 'FEVEREIRO'
@@ -230,8 +318,11 @@ select
 		when 11 then 'NOVEMBRO'
 		when 12 then 'DEZEMBRO'
 		end as mes 
+	,'SEM '||calendario.semana as "Semana"
 from total_events
 left join device_count on total_events.event_id = device_count.eventid
 left join consumption_count on total_events.event_id = consumption_count.eventid
 left join cashier_count on total_events.event_id = cashier_count.eventid
 left join both_count on total_events.event_id = both_count.eventid
+left join tpv_final on total_events.place_id = tpv_final.place_id and total_events.beginat::date = tpv_final."date"
+join {{ref('calendario')}} on total_events.beginat::date = calendario."date"::date

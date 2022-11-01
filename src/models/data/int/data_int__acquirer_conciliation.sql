@@ -55,7 +55,7 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
-		and acquirer <> 'paypal' -- Requisitado por Gabriel Rocha em 22/09/22
+		and acquirer <> 'braintree' -- Requisitado por Gabriel Rocha em 22/09/22 -- alterado 31/10/22
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12, 13,14
 )
 select
@@ -64,6 +64,7 @@ select
 	, case
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.system_origin
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.system_origin
+		when cte_integration.acquirer = 'paypal' then cte_transaction.system_origin
 		else
 			coalesce(
 				cte_transaction.system_origin,
@@ -81,6 +82,7 @@ select
 		when cte_integration.cod_terminal = 11796226 then '4b0133fd-8210-4154-aada-1031c4484434'
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.placeid
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.placeid
+		when cte_integration.acquirer = 'paypal' then cte_transaction.placeid
 		else
 			coalesce(
 				cte_transaction.placeid,
@@ -93,6 +95,7 @@ select
 	, case
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.eventid
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.eventid
+		when cte_integration.acquirer = 'paypal' then cte_transaction.eventid
 		else
 			coalesce(
 				cte_transaction.eventid,
@@ -105,6 +108,7 @@ select
 	, case
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.beginat
 		when cte_integration.cod_terminal  like 'EC%'then cte_transaction.beginat
+		when cte_integration.acquirer = 'paypal' then cte_transaction.beginat
 		else
 			coalesce(
 				cte_transaction.beginat,
@@ -144,7 +148,7 @@ select
 from cte_transaction
 full outer join cte_integration
 	on cte_transaction.nsu = cte_integration.nsu
-	and (
-		cte_transaction."date" >= cte_integration.dt_transacao - interval '1 days'
-		and cte_transaction."date" <= cte_integration.dt_transacao + interval '1 days'
-	)
+	and ( 
+		cte_transaction."date" >= cte_integration.dt_transacao - interval '7 days'
+		and cte_transaction."date" <= cte_integration.dt_transacao + interval '7 days'
+	) -- solicitacao Patricia Silva alteracao de 1 day para 7 days -- 01/11/2022

@@ -11,9 +11,31 @@ with cte_table as (
         row_number() over(partition by id order by 1) as rnk
     from {{ source('spectrum', 'lnd_lst_pipe_eventos') }}
     where 1=1
+        and py_timestamp is not null
+    {% if is_incremental() -%}
+        {% if get_start_run_hour() == 0 -%}
+        and (
+            partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        ) or (
+            partition_0::int = date_part(year, current_date - interval '1 days')
+            and partition_1::int = date_part(month, current_date - interval '1 days')
+            and partition_2::int = date_part(day, current_date - interval '1 days')
+        ) or (
+            partition_0::int = date_part(year, current_date + interval '1 days')
+            and partition_1::int = date_part(month, current_date + interval '1 days')
+            and partition_2::int = date_part(day, current_date + interval '1 days')
+        )
+        {% else -%}
+            and partition_0::int = date_part(year, current_date)
+            and partition_1::int = date_part(month, current_date)
+            and partition_2::int = date_part(day, current_date)
+        {% endif -%}
+    {% endif -%}
 )
 select
-    id,
+    id::int as id,
     {{ normalize_null_values('modified', 'datetime') }} as modified,
     {{ normalize_null_values('created', 'datetime') }} as created,
     {{ normalize_null_values('authorid', 'int') }} as authorid,
@@ -25,7 +47,7 @@ select
     {{ normalize_null_values('nomeeventofinanceiroid', 'int') }} as nome_evento_financeiro_id,
     {{ normalize_null_values('nomecliente_x002f_organiza_x00e7', '') }} as nome_cliente_organizacao,
     {{ normalize_null_values('codcontrato', 'int') }} as cod_contrato,
-    {{ normalize_null_values('tipoevento', '') }} as tipo_vento,
+    {{ normalize_null_values('tipoevento', '') }} as tipo_evento,
     {{ normalize_null_values('nomeclienterespons_x00e1_vel', '') }} as nome_cliente_responsavel,
     {{ normalize_null_values('telefonecontato', '') }} as telefone_contato,
     {{ normalize_null_values('e_x002d_mail', '') }} as email,
@@ -60,6 +82,10 @@ select
     {{ normalize_null_values('cidadeufid2', '') }} as cidadeufid,
     {{ normalize_null_values('dispname', '') }} as dispname,
     {{ normalize_null_values('pessoaid', 'int') }} as pessoaid,
-    {{ normalize_null_values('pessoastringid', 'int') }} as pessoastringid
+    {{ normalize_null_values('pessoastringid', 'int') }} as pessoastringid,
+    {{ normalize_null_values('app', '') }} as app,
+    {{ normalize_null_values('tipochipvendido', '') }} as tipochipvendido,
+    {{ normalize_null_values('respons_x00e1_veloperacionalid', 'int') }} as responsaveloperacionalid,
+    {{ normalize_null_values('respons_x00e1_veloperacionalstringid', 'int') }} as responsaveloperacionalstringid
 from cte_table
 where rnk = 1

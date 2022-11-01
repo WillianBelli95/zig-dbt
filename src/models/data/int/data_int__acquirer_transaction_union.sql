@@ -46,7 +46,10 @@ select dbt_id as id
     , codigoevento::text as placeid
     , md5(codigoevento::text || datareferencia::text) as eventid
     , documento as userid
-    , lower(case when adquirente = 'BRAINTREEPAYPAL' then 'braintree'else adquirente end) as acquirer
+    , lower(case 
+    when codigoevento = '10508' then 'paypal'
+    when adquirente = 'BRAINTREEPAYPAL' then 'braintree'
+    else adquirente end) as acquirer
     , datareferencia::date
     , datahorarealizacao as "date"
     , true hassucceded
