@@ -17,7 +17,11 @@ where 1=1
 	and list_id = '193133108'
 	and custom_field_name in ('CPF', 'PIX')
 )
-select *
+select 
+	id
+	, {{remove_accents('prestador')}} as prestador
+	, regexp_replace(CPF, '([^0-9])','', 1,'ip') as CPF
+	, PIX
 from cte_table
 pivot(
 	max(custom_field_value) for custom_field_name in ('CPF', 'PIX')
