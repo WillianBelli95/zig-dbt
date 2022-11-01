@@ -32,6 +32,8 @@ with cte_table as (
         and dms_timestamp::datetime >= (select max(dms_timestamp::datetime) from {{ this }})
     {% endif -%}
 )
+,
+cte_table_2 as (
 select id
     , "name"
     , amount_montly::float as amount_montly
@@ -65,12 +67,17 @@ select id
             when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
                 else 'BR'
                 end as pais
-    ,case when user_id in ('632b2e4b504695000c68ba4c','632b370711649f00188ae5fa','632b27769e6520000d5cda56') then 'Inside Sales'
-              when user_id in ('62693d263af76b0028a2641f') then 'Inside Sales - Eventos'
-        else 'Sales' end as areacomercial
+    
     ,  json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'emails',true),0),'email',true)  as email
     ,  json_extract_path_text(json_extract_array_element_text(json_extract_path_text(json_extract_array_element_text(contacts, 0),'phones',true),0),'phone',true)  as phone   
     , dms_timestamp
     
 from cte_table
 where rnk = 1
+)
+
+select *
+        ,case when user_id in ('632b2e4b504695000c68ba4c','632b370711649f00188ae5fa','632b27769e6520000d5cda56') then 'Inside Sales'
+              when user_id in ('62693d263af76b0028a2641f') then 'Inside Sales - Eventos'
+        else 'Sales' end as areacomercial
+from cte_table_2
