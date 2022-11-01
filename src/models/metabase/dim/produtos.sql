@@ -6,24 +6,24 @@ with cte_product_z as (
         , rfd_images.url as product_image
         , rfd_categories.id as menu_category_id
         , {{ remove_accents('rfd_categories.name') }} as menu_category_name
-        , rfd.rfd_product_kinds.id as master_category_id
+        , rfd_product_kinds.id as master_category_id
         , {{ remove_accents('rfd_product_kinds.masterkind') }} as master_category_name
         , {{ remove_accents('rfd_product_kinds.name') }} as subcategory
         ,'Z' as System_Origin
     from
-        {{ ref('rfd_products')}}
+        {{ ref('rfd_products') }}
     join
-        {{ref('rfd_product_kinds')}}
+        {{ ref('rfd_product_kinds') }}
     on
-        rfd.rfd_product_kinds.id = rfd.rfd_products.kindid
+        rfd_product_kinds.id = rfd_products.kindid
     join 
-        {{ref('rfd_categories')}}
+        {{ ref('rfd_categories') }}
     on 
-        rfd.rfd_categories.id = rfd.rfd_products.categoryid
+        rfd_categories.id = rfd_products.categoryid
     join 
-        {{ref('rfd_images')}}
+        {{ ref('rfd_images') }}
     On
-        rfd.rfd_images.sha256 = rfd.rfd_products.imageid 
+        rfd_images.sha256 = rfd_products.imageid 
 )
 , cte_produto_N as (
 	Select
@@ -38,13 +38,13 @@ with cte_product_z as (
 		, {{ remove_accents('rfd_net_operadora.vchNome') }} as subcategory
 		, 'N' AS System_Origin
 	From 
-		rfd.rfd_net_produto 
+		{{ ref('rfd_net_produto') }}
 	Join
-		rfd.rfd_net_categoriaproduto
+		{{ ref('rfd_net_categoriaproduto') }}
 	on
 		rfd_net_produto."intCategoriaProduto" = rfd_net_categoriaproduto."intCodigoCategoria"
 	Join
-		rfd.rfd_net_operadora  
+		{{ ref('rfd_net_operadora') }}
 	on	
 		rfd_net_operadora."sntCodigoOperadora" =  rfd_net_produto."sntCodigoOperadora"
 )
