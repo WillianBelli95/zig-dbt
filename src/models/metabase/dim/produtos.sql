@@ -27,8 +27,8 @@ with cte_product_z as (
 )
 , cte_produto_N as (
 	Select
-		right('0000000000' || sntCodigoProduto::text, 10) || right('0000000000' || sntCodigoOperadora::text, 10) as Codigo_produto
-        , sntCodigoProduto::text as product_id
+		right('0000000000' || rfd_net_produto.sntCodigoProduto::text, 10) || right('0000000000' || rfd_net_produto.sntCodigoOperadora::text, 10) as Codigo_produto
+        , rfd_net_produto.sntCodigoProduto::text as product_id
 		, {{ remove_accents('vchNomeExpandido') }} As product_name
 		, ' ' as product_image
 		, rfd_net_produto.sntCodigoOperadora::text as menu_category_id
