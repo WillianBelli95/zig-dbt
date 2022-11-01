@@ -20,7 +20,7 @@
     {% set pivot_columns = [] %}
 {% endif %}
 
-with cte_pivot as  (select rfd_events.placeid as place_id
+with cte_pivot_table as  (select rfd_events.placeid as place_id
 	, (rfd_events.beginat - interval '3 hours')::date as beginat
 	,(rfd_financial_closings.barincome + rfd_financial_closings.entranceincome + rfd_financial_closings.barminimumconsumption)::float/100  as tpv
 	,rfd_places.name as Estabelecimento
@@ -34,7 +34,7 @@ join {{ref('rfd_organizations')}} on rfd.rfd_places.organizationid = rfd.rfd_org
 where tpv > 0 and not rfd_events.isdeleted and not rfd_organizations.istest 
      and beginat between dateadd(day, -7, current_date)::date and dateadd(day, 0, current_date)::date
 )
-select * from cte_pivot
+select * from cte_pivot_table
 
 pivot(
     sum(tpv) for beginat in ({{ pivot_columns }})
