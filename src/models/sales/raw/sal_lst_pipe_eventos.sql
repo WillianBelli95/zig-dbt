@@ -8,7 +8,8 @@ with cte_table as (
     select
         *,
         split_part("cidadeufid",'.',1) as cidadeufid2,
-        row_number() over(partition by id order by 1) as rnk
+        row_number() over(partition by id order by coalesce(py_timestamp, '1900-01-01'::datetime)) as rnk,
+        rank() over(partition by id order by coalesce(py_timestamp, '1900-01-01'::datetime)) as rnk2
     from {{ source('spectrum', 'lnd_lst_pipe_eventos') }}
     where 1=1
         and py_timestamp is not null
@@ -89,6 +90,7 @@ select
     {{ normalize_null_values('app', '') }} as app,
     {{ normalize_null_values('tipochipvendido', '') }} as tipochipvendido,
     {{ normalize_null_values('respons_x00e1_veloperacionalid', 'int') }} as responsaveloperacionalid,
-    {{ normalize_null_values('respons_x00e1_veloperacionalstringid', 'int') }} as responsaveloperacionalstringid
+    {{ normalize_null_values('respons_x00e1_veloperacionalstringid', 'int') }} as responsaveloperacionalstringid,
+    case when rnk2 <> rnk then true else false end as isdeleted
 from cte_table
 where rnk = 1
