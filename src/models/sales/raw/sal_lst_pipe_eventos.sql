@@ -9,7 +9,7 @@ with cte_table as (
         *,
         split_part("cidadeufid",'.',1) as cidadeufid2,
         row_number() over(partition by id order by coalesce(py_timestamp, '1900-01-01'::datetime)) as rnk,
-        rank() over(partition by id order by coalesce(py_timestamp, '1900-01-01'::datetime)) as rnk2
+        rank() over(partition by py_timestamp order by coalesce(py_timestamp, '1900-01-01'::datetime)) as rnk2
     from {{ source('spectrum', 'lnd_lst_pipe_eventos') }}
     where 1=1
         and py_timestamp is not null
