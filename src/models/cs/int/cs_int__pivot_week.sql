@@ -20,7 +20,7 @@
     {% set pivot_columns = [] %}
 {% endif %}
 
-with cte_pivot_table as  (select rfd_events.placeid as place_id
+with cte_tpv as  (select rfd_events.placeid as place_id
 	, (rfd_events.beginat - interval '3 hours')::date as beginat
 	,(rfd_financial_closings.barincome + rfd_financial_closings.entranceincome + rfd_financial_closings.barminimumconsumption)::float/100  as tpv
 	,rfd_places.name as Estabelecimento
