@@ -11,7 +11,9 @@ select acquirertransactionid as id
     , zig_int__acquirer_transaction_infos.placeid
     , eventid
     , userid
-    , acquirer     
+    , case
+    when acquirer = 'braintree' then 'paypal'   
+    else acquirer end as acquirer
     , (rfd.rfd_events.beginat - interval '3 hours')::date as beginat
     , "date"
     , hassucceded
