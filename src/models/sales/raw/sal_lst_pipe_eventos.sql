@@ -1,6 +1,8 @@
 {{
     config(
-        enabled=true
+        enabled=true,
+        materilized="incremental",
+        unique_key="id"
     )
 }}
 
@@ -12,7 +14,6 @@ with cte_table as (
         rank() over(partition by py_timestamp order by coalesce(py_timestamp, '1900-01-01'::datetime)) as rnk2
     from {{ source('spectrum', 'lnd_lst_pipe_eventos') }}
     where 1=1
-        and py_timestamp is not null
     {% if is_incremental() -%}
         {% if get_start_run_hour() == 0 -%}
         and (
