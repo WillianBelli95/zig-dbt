@@ -52,10 +52,6 @@ select {{ dbt_id }} as dbt_id
     , json_extract_path_text( "user", 'name', true) as user_name
      , json_extract_path_text( deal_source, 'id', true) as deal_source_id
     , json_extract_path_text( deal_source, 'name', true) as deal_source_name
-    , case
-            when json_extract_path_text( deal_source, 'name', true) in  ('Redes Sociais','Tráfego Direto','Busca Orgânica | Bing','Indicação Cliente','Busca Orgânica | Google','Referência | rdstation.com.br','Referência | netpdv.com.br','Referência | serpro.gov.br','Referência | linktr.ee','Referência | zigpay.com.br','Busca Orgânica | Yahoo','Social | Instagram','Busca Paga | Google','Busca Orgânica | DuckDuckGo','Referência | zig.fun','Busca Orgânica | DuckDuckGo','Referência | linktr.ee','Busca Paga | Google','Contato pelo Site','Referência | linktr.ee','Busca Orgânica | Bing','Referência | rdstation.com.br','Google e Outros Buscadores') then 'Reativo'
-        	    else 'Proativo'
-                    end as tipold
     ,case
             when json_extract_path_text( "user", 'id', true) in ('628cd5307619f90017805788', '62bc98d8ccb493001853e718', '62bf2e8da841e3002419519b') then 'MX'
                 else 'BR'
@@ -68,9 +64,13 @@ where rnk = 1
 )
 
 select *
-
     
     ,case when user_id in ('632b2e4b504695000c68ba4c','632b370711649f00188ae5fa','632b27769e6520000d5cda56') then 'Inside Sales'
               when user_id in ('62693d263af76b0028a2641f') then 'Inside Sales - Eventos'
         else 'Sales' end as areacomercial
+    , case
+                when tipo_lead is not null then tipo_lead
+                when tipo_lead is null  and  deal_source_name in  ('Busca Orgânica | Bing','Busca Orgânica | DuckDuckGo','Busca Orgânica | Google','Busca Paga | Google','Contato pelo Site','Contato por E-mail','Contato por Telefone','Google e Outros Buscadores','Redes Sociais','Referência | linktr.ee','Referência | netpdv.com.br','Referência | rdstation.com.br','Referência | serpro.gov.br','Referência | zig.fun','Referência | zigpay.com.br','Social | Instagram','Tráfego Direto') then 'Reativo'
+                    else 'Proativo'
+                        end as tipold
 from cte_table_2
