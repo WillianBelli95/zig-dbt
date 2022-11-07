@@ -66,7 +66,7 @@ select *
     end as areacomercial
     , case
                 when deal_source_name in  ('Busca Orgânica | Bing','Busca Orgânica | DuckDuckGo','Busca Orgânica | Google','Busca Paga | Google','Contato pelo Site','Contato por E-mail','Contato por Telefone','Google e Outros Buscadores','Redes Sociais','Referência | linktr.ee','Referência | netpdv.com.br','Referência | rdstation.com.br','Referência | serpro.gov.br','Referência | zig.fun','Referência | zigpay.com.br','Social | Instagram','Tráfego Direto') then 'Reativo'
-                when deal_source_name in ('(85)98535-2425','16-99638-1714','André Bertolucci','Cliente Ativo','Feiras e Eventos','Grupo Solen','Indicação Cliente','Indicação cliente de Itabira','Indicação por Clientes','Indicação por Parceiros','Lista b2bleads','Prospecção Ativa','') then 'Proativo'
+                when deal_source_name in ('(85)98535-2425','16-99638-1714','André Bertolucci','Cliente Ativo','Feiras e Eventos','Grupo Solen','Indicação Cliente','Indicação cliente de Itabira','Indicação por Clientes','Indicação por Parceiros','Lista b2bleads','Prospecção Ativa','','Lista Datahub') then 'Proativo'
                 when deal_source_name in ('Desconhecido') and tipo_lead is not null then tipo_lead
                 else 'Desconhecido'
                         end as tipold
