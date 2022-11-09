@@ -10,7 +10,7 @@ with cte_table as (
 	select *
 		, row_number() over(
 			partition by id
-			order by (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date desc
+			order by coalesce(dms_timestmp, (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date) desc
 		) as rnk
 	from {{source('spectrum','lnd_get_file_type_3')}}
 	where 1=1
@@ -66,6 +66,6 @@ select id::text as id
 --	, brancos_03
 --	, reservado
     , ec::bigint as ec
-    , (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date as dt_ref
+    , coalesce(dms_timestmp, (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date) as dt_ref
 from cte_table
 where rnk = 1
