@@ -86,9 +86,10 @@ select dms_id
     , modulocontrato
     , PeriodicidadeFaturamento
     , produto
-    , DataCriacaoProposta
-    , DataUltimaAlteracaoProposta
-    , DataContratoAssinadoBackoffice
+    , {{ normalize_null_values('DataCriacaoProposta', 'datetime') }} as DataCriacaoProposta
+    , {{ normalize_null_values('DataUltimaAlteracaoProposta', 'datetime') }} as DataUltimaAlteracaoProposta
+    , {{ normalize_null_values('DataContratoAssinadoBackoffice', 'datetime') }} as DataContratoAssinadoBackoffice
+    , {{ normalize_null_values('Polo', '') }} as polo
     , dms_timestamp
 from cte_table
 where rnk = 1
