@@ -22,8 +22,8 @@ select
 	, nome_do_prestador
 	, pix
 	, codigo_do_evento as codigo_evento
-	, evento_place  as evento_or_place
-	, cliente_organizacao as organizacao
+	, eventoplace  as evento_or_place
+	, clienteorganizacao as organizacao
 	, produto
 	, polo
 	, case
