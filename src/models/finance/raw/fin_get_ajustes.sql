@@ -1,7 +1,7 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key = 'id',
+		unique_key = 'id_ajuste',
         enabled=true
 	)
 }}
@@ -9,7 +9,7 @@
 with cte_table as (
 	select *
 		, row_number() over(
-			partition by id
+			partition by id_ajuste
 			order by coalesce(dms_timestmp, (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date) desc
 		) as rnk
 	from {{source('spectrum','lnd_get_file_type_3')}}
