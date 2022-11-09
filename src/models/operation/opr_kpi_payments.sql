@@ -30,9 +30,11 @@ select
 		, hr_de_saida
 		, ttl_de_horas
 		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO', 'DIARIA TECNICO COM EXTRA',
-'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS') then 'EQUIPE DE CAMPO'
+'DIARIA TRAINEE', 'DIARIA VIAGEM', 'HOSTESS', 'MAO_DE_OBRA') then 'EQUIPE DE CAMPO'
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('ALIMENTACAO') then 'ALIMENTACAO' 
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('LOGISTICA') then 'LOGISTICA'
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('TRANSPORTE') then 'TRANSPORTE'
+				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('FRETE') then 'FRETE'
 				when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('AJUSTE') then 'AJUSTE'
 				else 'ERRO DE PREENCHIMENTO' end as "CATEGORIA_DESPESA"
 		, case when translate(upper(trim(categoria_despesa)), 'ÁÉÍÓÚÀÈÌÒÙÄËÏÖÜÂÊÎÔÛÃÕÑÇ', 'AEIOUAEIOUAEIOUAEIOUAONC') in ('DIARIA SETUP', 'DIARIA SUPERVISOR', 'DIARIA SUPERVISOR COM EXTRA', 'DIARIA TECNICO', 'DIARIA TECNICO COM EXTRA',
