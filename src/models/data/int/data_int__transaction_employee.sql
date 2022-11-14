@@ -1,12 +1,12 @@
 Select  rfd_products.id as product_id 
-	    ,rfd_products.name as product  
+	    ,trim(rfd_products.name) as product  
 		,rfd_places.id as place_id
-        ,rfd_places.name as place
+        ,trim(rfd_places.name) as place
         ,rfd_bars.id as bar_id
-		,rfd_bars.name as bar 
-		,rfd_places.name as place_name 
+		,trim(rfd_bars.name) as bar 
+		,trim(rfd_places.name) as place_name 
         ,rfd_transaction_products.deliveredby as employee_id
-		,rfd_employees.name as employee 
+		,trim(rfd_employees.name) as employee 
 		,date_trunc('minute',rfd_transaction_products.deliveredat - interval '3 hours') as data_transaction 
 		,(rfd_events.beginat - interval '3 hours')::date as beginat 
 		,sum(count) as amount 
