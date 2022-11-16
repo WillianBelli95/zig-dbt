@@ -103,6 +103,9 @@ create group financial_products
 alter group financial_products
 add user igor_paim
 
+alter group financial_products
+add user augustho_grone
+
 
 create group sales
 
