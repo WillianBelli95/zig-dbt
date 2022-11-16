@@ -27,3 +27,4 @@ sources:
       - name: lnd_lst_pipe_eventos
       - name: lnd_lst_office
       - name: lnd_lst_users
+      - name: lnd_xls_movimentacao_cs_equipamento
