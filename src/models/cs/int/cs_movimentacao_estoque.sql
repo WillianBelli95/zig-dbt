@@ -68,5 +68,5 @@ join cte_table
     and original_table.py_timestamp = cte_table.py_timestamp
 where original_table.codigo is not null
     and original_table.quantidade is not null
-    and original_table.codigo <> ''
+    and original_table.codigo <> '' 
     
