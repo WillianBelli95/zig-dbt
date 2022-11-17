@@ -121,6 +121,7 @@ select placeid
 	, ubercomission
 	, pixcomission
 	, consumptionobligationfiscal
+	, contractnumber
 	, cearafiscalip
     , dms_timestamp
 {% if is_column_present(source_schema, source_table, 'op') > 0 %}
