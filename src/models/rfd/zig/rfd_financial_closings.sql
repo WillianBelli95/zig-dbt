@@ -208,6 +208,7 @@ select id
 	, openSalePix
 	, generalClientIntegratedMachineCredit
 	, generalClientIntegratedMachineDebit
+	, terminals
 	, dms_timestamp
 {% if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
