@@ -9,13 +9,13 @@
         when '"null"' then null
         when ' ' then null
     {%- if dtype == 'int' %}
-        else {{ column_name }}
+        else nullif(regexp_replace({{ column_name }}, '[^0-9.]', '', 1, 'ip'), '')
     end::float::int
     {%- elif dtype == 'bigint' %}
-        else {{ column_name }}
+        else nullif(regexp_replace({{ column_name }}, '[^0-9.]', '', 1, 'ip'), '')
     end::float::bigint
     {%- elif dtype == 'float' %}
-        else {{ column_name }}
+        else nullif(regexp_replace({{ column_name }}, '[^0-9.]', '', 1, 'ip'), '')
     end::float
     {%- elif dtype == 'date' %}
         else {{ column_name }}

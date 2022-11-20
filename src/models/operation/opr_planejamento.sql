@@ -21,34 +21,34 @@ select
 	,tamanho_evento
 	,sla
 	,solucao
-	,data_inicio_evento
-	,data_fim_evento
-	,data_volta_equipamento
+	,{{ normalize_date_column('data_inicio_evento') }} as data_inicio_evento
+	,{{ normalize_date_column('data_fim_evento') }} as data_fim_evento
+	,{{ normalize_date_column('data_volta_equipamento') }} as data_volta_equipamento
 	,cidade
-	,data_envio_pse
+	,{{ normalize_date_column('data_envio_pse') }} as data_envio_pse
 	,horario_entrega_pse
 	,status
-	,smart_getnet
-	,smart_pagseguro
-	,smart_safra
-	,pdv
-	,positivo_l200
-	,moderninha
-	,totem_zig
-	,totem_pag
-	,carregador_getnet
-	,cartao_net_pdv
-	,cartao_zigpay
-	,cartao_personalizado
-	,bobina_cx
-	,cordao_suporte
-	,capa_smart
-	,power_bank
-	,filtro_de_linha
+	, {{ normalize_null_values('smart_getnet', 'int') }} as smart_getnet
+	, {{ normalize_null_values('smart_pagseguro', 'int') }} as smart_pagseguro
+	, {{ normalize_null_values('smart_safra', 'int') }} as smart_safra
+	, {{ normalize_null_values('pdv', 'int') }} as pdv
+	, {{ normalize_null_values('positivo_l200', 'int') }} as positivo_l200
+	, {{ normalize_null_values('moderninha', 'int') }} as moderninha
+	, {{ normalize_null_values('totem_zig', 'int') }} as totem_zig
+	, {{ normalize_null_values('totem_pag', 'int') }} as totem_pag
+	, {{ normalize_null_values('carregador_getnet', 'int') }} as carregador_getnet
+	, {{ normalize_null_values('cartao_net_pdv', 'int') }} as cartao_net_pdv
+	, {{ normalize_null_values('cartao_zigpay', 'int') }} as cartao_zigpay
+	, {{ normalize_null_values('cartao_personalizado', 'int') }} as cartao_personalizado
+	, {{ normalize_null_values('bobina_cx', 'int') }} as bobina_cx
+	, {{ normalize_null_values('cordao_suporte', 'int') }} as cordao_suporte
+	, {{ normalize_null_values('capa_smart', 'int') }} as capa_smart
+	, {{ normalize_null_values('power_bank', 'int') }} as power_bank
+	, {{ normalize_null_values('filtro_de_linha', 'int') }} as filtro_de_linha
 	,head
 	,lider
-	,supervisor
-	,tecnico
+	, {{ normalize_null_values('supervisor', 'int') }} as supervisor
+	, {{ normalize_null_values('tecnico', 'int') }} as tecnico
 	,dash
 	,place
 from operation.opr_xls_planejamento_operacoes
@@ -110,34 +110,34 @@ select
         when '1' then 'Ficha'
         when '2' then 'Misto'
     end as solucao,
-    (timestamp 'epoch' + left(data_do_evento, 10)::int * interval '1 second')::text as data_do_evento,
-    null as data_fim_do_evento,
-    (timestamp 'epoch' + left(data_prevista_de_retorno, 10)::int * interval '1 second')::text as data_prevista_de_retorno,
+    (timestamp 'epoch' + left(data_do_evento, 10)::int * interval '1 second')::date as data_do_evento,
+    null::date as data_fim_do_evento,
+    (timestamp 'epoch' + left(data_prevista_de_retorno, 10)::int * interval '1 second')::date as data_prevista_de_retorno,
     local_do_evento,
-    null as data_envio_pse,
+    null::date as data_envio_pse,
     null as horario_entrega_pse,
     status,
-    smart_getnet_n910,
-    smart_pag_a930,
-    smart_safra_a910,
-    (pdv_motorola::float + pdv_p2_mini::float + pdv_sony::float)::text as pdv,
-    positivo_l200,
-    moderninha_a50,
-    totem,
-    null,
-    carregadores_v8,
-    cartoes_netpdv__padrao,
-    cartao_zigpay__padrao,
-    (cartao_netpdv__personalizado::float + cartao_zigpay__personalizado::float)::text,
-    bobinas,
-    cordao_pdvmoderninha,
-    capa__smart,
-    power_bank,
-    extensao,
+    {{ normalize_null_values('smart_getnet_n910', 'int') }},
+    {{ normalize_null_values('smart_pag_a930', 'int') }},
+    {{ normalize_null_values('smart_safra_a910', 'int') }},
+    pdv_motorola::float::int + pdv_p2_mini::float::int + pdv_sony::float::int as pdv,
+    {{ normalize_null_values('positivo_l200', 'int') }},
+    {{ normalize_null_values('moderninha_a50', 'int') }},
+    {{ normalize_null_values('totem', 'int') }},
+    null::int,
+    {{ normalize_null_values('carregadores_v8', 'int') }},
+    {{ normalize_null_values('cartoes_netpdv__padrao', 'int') }},
+    {{ normalize_null_values('cartao_zigpay__padrao', 'int') }},
+    cartao_netpdv__personalizado::float::int + cartao_zigpay__personalizado::float::int,
+    {{ normalize_null_values('bobinas', 'int') }},
+    {{ normalize_null_values('cordao_pdvmoderninha', 'int') }},
+    {{ normalize_null_values('capa__smart', 'int') }},
+    {{ normalize_null_values('power_bank', 'int') }},
+    {{ normalize_null_values('extensao', 'int') }},
     responsavel_operacional,
     null,
-    quantidade_de_supervisores,
-    quantidade_de_consultores,
+    {{ normalize_null_values('quantidade_de_supervisores', 'int') }},
+    {{ normalize_null_values('quantidade_de_consultores', 'int') }},
     null,
     id_ou_codigo_place
 
