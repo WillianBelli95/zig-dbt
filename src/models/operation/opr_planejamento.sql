@@ -74,7 +74,7 @@ select
         when '7' then 'Carnaval'
         when '8' then 'Feiras/Exposições'
     end) as tipo,
-    contato_do_cliente as nome_do_responsavel,
+    organizadoracliente as nome_do_responsavel,
     case executivo
         when '0' then 'Nérope Bulgareli'
         when '1' then 'Bruno Lindoso'
