@@ -16,7 +16,7 @@ select
 	min(rfd_events.beginat) as transaction_min
 from {{ref('rfd_organizations')}}  
 join {{ref('rfd_places')}}  on rfd_organizations.id = rfd_places.organizationid 
-join {{ref('rfd_events')}}  on rfd_events.placeid = rfd_places.id
+left join {{ref('rfd_events')}}  on rfd_events.placeid = rfd_places.id
 join {{ref('rfd_place_configs')}}  on rfd_places.id = rfd_place_configs.placeid 
 join {{ref('rfd_countries')}}  on rfd_organizations.countryid  = rfd_countries.id
 join {{ref('rfd_zig_locations')}} on rfd_places.ziglocationid = rfd_zig_locations.id
