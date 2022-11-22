@@ -20,7 +20,7 @@ select
 	,produto
 	, {{ normalize_null_values('tamanho_evento', '') }} as tamanho_evento
 	, {{ normalize_null_values('sla', '') }} as sla
-	, split_part(upper({{ normalize_null_values('solucao', '') }}), ' ', 1) as solucao
+	, upper(split_part(upper({{ normalize_null_values('solucao', '') }}), ' ', 1)) as solucao
 	,{{ normalize_date_column('data_inicio_evento') }} as data_inicio_evento
 	,{{ normalize_date_column('data_fim_evento') }} as data_fim_evento
 	,{{ normalize_date_column('data_volta_equipamento') }} as data_volta_equipamento
