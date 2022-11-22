@@ -20,7 +20,7 @@ select
 	,produto
 	, {{ normalize_null_values('tamanho_evento', '') }} as tamanho_evento
 	, {{ normalize_null_values('sla', '') }} as sla
-	, upper(split_part(upper({{ normalize_null_values('solucao', '') }}), ' ', 1)) as solucao
+	, split_part(upper({{ normalize_null_values('solucao', '') }}), ' ', 1) as solucao
 	,{{ normalize_date_column('data_inicio_evento') }} as data_inicio_evento
 	,{{ normalize_date_column('data_fim_evento') }} as data_fim_evento
 	,{{ normalize_date_column('data_volta_equipamento') }} as data_volta_equipamento
@@ -105,11 +105,11 @@ select
         when '0' then 'DENTRO'
         when '1' then 'FORA'
     end as sla,
-    case solucao
+    upper(case solucao
         when '0' then 'Cashless'
         when '1' then 'Ficha'
         when '2' then 'Misto'
-    end as solucao,
+    end) as solucao,
     (timestamp 'epoch' + left(data_do_evento, 10)::int * interval '1 second')::date as data_do_evento,
     null::date as data_fim_do_evento,
     (timestamp 'epoch' + left(data_prevista_de_retorno, 10)::int * interval '1 second')::date as data_prevista_de_retorno,
