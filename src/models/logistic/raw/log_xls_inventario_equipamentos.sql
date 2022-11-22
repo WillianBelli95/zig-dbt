@@ -14,7 +14,7 @@ with cte_table as (
         propriedade,
         "desconsiderar?",
         valor_unitário,
-        py_timestamp,
+        coalesce(py_timestamp, dms_timestamp) as py_timestamp,
         row_number() over(partition by codigo order by coalesce(py_timestamp, dms_timestamp) desc) as rnk
     from {{source('spectrum','lnd_xls_inventario_equipamentos')}}
     where 1=1
@@ -24,6 +24,13 @@ with cte_table as (
         and partition_2::int = date_part(day, current_date)
     {% endif -%}
 )
+, cte_final as (
+    select
+        *,
+        row_number() over(partition by codigo order by py_timestamp) as rnk2
+    from cte_table
+    where rnk = 1
+)
 select *
-from cte_table
-where rnk = 1
+from cte_final
+where rnk2 = 1
