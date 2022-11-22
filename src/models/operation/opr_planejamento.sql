@@ -1,8 +1,6 @@
 {{
     config(
-        enabled=true,
-        materialized='incremental',
-        unique_key='id'
+        enabled=true
     )
 }}
 
