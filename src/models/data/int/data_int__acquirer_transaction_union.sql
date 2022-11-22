@@ -49,7 +49,7 @@ select dbt_id as id
     , md5(codigoevento::text || datareferencia::text) as eventid
     , documento as userid
     , lower(case 
-    when codigoevento = '10508' then 'paypal'
+    --when codigoevento = '10508' then 'paypal' --Paticia 22/11/2022 solicitou retirar
     when adquirente = 'BRAINTREEPAYPAL' then 'braintree'
     else adquirente end) as acquirer
     , datareferencia::date

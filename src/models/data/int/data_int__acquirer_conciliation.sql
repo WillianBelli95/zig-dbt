@@ -55,7 +55,8 @@ cte_integration as (
 		and data_int__acquirer_transaction_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
 		and hassucceded
 		and data_int__acquirer_transaction_union."date" >= '2022-01-01'::date
-		and acquirer <> 'braintree' -- Requisitado por Gabriel Rocha em 22/09/22 -- alterado 31/10/22
+		-- solicitado Patricia 22/11/2022 retirar o filtro braintree
+		--and acquirer <> 'braintree' -- Requisitado por Gabriel Rocha em 22/09/22 -- alterado 31/10/22
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11 , 12, 13,14
 )
 select
@@ -65,6 +66,7 @@ select
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.system_origin
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.system_origin
 		when cte_integration.acquirer = 'paypal' then cte_transaction.system_origin
+		when cte_integration.acquirer = 'aarin' then cte_transaction.system_origin
 		else
 			coalesce(
 				cte_transaction.system_origin,
@@ -83,6 +85,7 @@ select
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.placeid
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.placeid
 		when cte_integration.acquirer = 'paypal' then cte_transaction.placeid
+		when cte_integration.acquirer = 'aarin' then cte_transaction.placeid
 		else
 			coalesce(
 				cte_transaction.placeid,
@@ -96,6 +99,7 @@ select
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.eventid
 		when cte_integration.cod_terminal like 'EC%'then cte_transaction.eventid
 		when cte_integration.acquirer = 'paypal' then cte_transaction.eventid
+		when cte_integration.acquirer = 'aarin' then cte_transaction.eventid
 		else
 			coalesce(
 				cte_transaction.eventid,
@@ -109,6 +113,7 @@ select
 		when cte_integration.cod_terminal like 'TF%' then cte_transaction.beginat
 		when cte_integration.cod_terminal  like 'EC%'then cte_transaction.beginat
 		when cte_integration.acquirer = 'paypal' then cte_transaction.beginat
+		when cte_integration.acquirer = 'aarin' then cte_transaction.beginat
 		else
 			coalesce(
 				cte_transaction.beginat,
