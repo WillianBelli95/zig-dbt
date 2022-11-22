@@ -11,16 +11,16 @@ select
 	,polo
 	,ano
 	,split_part(mes,'-',2) as "mes"
-	,quantidade
+	, {{ normalize_null_values('quantidade', 'int') }} as quantidade
 	,tipo
 	,nome_do_responsavel
-	,comercial
+	, {{ normalize_null_values('comercial', '') }} as comercial
 	,organizador
 	,evento
 	,produto
-	,tamanho_evento
-	,sla
-	,solucao
+	, {{ normalize_null_values('tamanho_evento', '') }} as tamanho_evento
+	, {{ normalize_null_values('sla', '') }} as sla
+	, split_part(upper({{ normalize_null_values('solucao', '') }}), ' ', 1) as solucao
 	,{{ normalize_date_column('data_inicio_evento') }} as data_inicio_evento
 	,{{ normalize_date_column('data_fim_evento') }} as data_fim_evento
 	,{{ normalize_date_column('data_volta_equipamento') }} as data_volta_equipamento
@@ -45,12 +45,12 @@ select
 	, {{ normalize_null_values('capa_smart', 'int') }} as capa_smart
 	, {{ normalize_null_values('power_bank', 'int') }} as power_bank
 	, {{ normalize_null_values('filtro_de_linha', 'int') }} as filtro_de_linha
-	,head
-	,lider
+	, {{ normalize_null_values('head', '') }} as head
+	, {{ normalize_null_values('lider', '') }} as lider
 	, {{ normalize_null_values('supervisor', 'int') }} as supervisor
 	, {{ normalize_null_values('tecnico', 'int') }} as tecnico
-	,dash
-	,place
+	, {{ normalize_null_values('dash', '') }} as dash
+	, {{ normalize_null_values('place', '') }} as place
 from operation.opr_xls_planejamento_operacoes
 where 1=1
 	and polo <> 'SP'
@@ -62,7 +62,7 @@ select
     'SP' as polo,
     '2022' as ano,
     upper(split_part(lista, ' ', 1)) as mes,
-    '1' as quantidade,
+    1 as quantidade,
     upper(case tipo
         when '0' then 'Evento'
         when '1' then 'Evento Recorrente'
