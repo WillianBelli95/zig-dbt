@@ -12,7 +12,9 @@ select acquirertransactionid as id
     , eventid
     , userid
     , case
-    when acquirer = 'braintree' then 'paypal'   
+        when acquirer = 'braintree' then 'paypal'   
+        when acquirer = 'auttar' then 'getnet' 
+        when acquirer = 'getnet-online' then 'getnet' 
     else acquirer end as acquirer
     , (rfd.rfd_events.beginat - interval '3 hours')::date as beginat
     , "date"
@@ -62,7 +64,8 @@ select dbt_id as id
         when lower(adquirente) = 'braintreepaypal' then paymentid
         when lower(adquirente) = 'paypal' then paymentid
         when lower(adquirente) = 'aarin' then codigoautorizacao
-        when lower(adquirente) = 'safra' then  right('000000'||(codigoautorizacao)::text,6) || right('000000000000'||(nsu)::text,12)      
+        when lower(adquirente) = 'safra' then  right('000000'||(codigoautorizacao)::text,6) || right('000000000000'||(nsu)::text,12)  
+
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
