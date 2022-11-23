@@ -11,8 +11,10 @@ with cte_table as (
         , equipamento
         , categoria
         , propriedade
-        , destino
-        , destino_id
+        , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
+        else "destino" end as destino
+        , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
+        else "destino_id" end as destino_id
         , polo
         , tipo_local
         , qtd
@@ -22,14 +24,17 @@ with cte_table as (
     where 1=1
         and unitario
         and rnk = 1
+ 
     union all
     select codigo
         , modelo
         , equipamento
         , categoria
         , propriedade
-        , destino
-        , destino_id
+        , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
+        else "destino" end as destino
+        , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
+        else "destino_id" end as destino_id
         , polo
         , tipo_local
         , qtd
@@ -44,8 +49,10 @@ with cte_table as (
         , equipamento
         , categoria
         , propriedade
-        , origem
-        , origem_id
+        , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
+        else "origem" end as destino
+        , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
+        else "origem_id" end as destino_id
         , polo
         , tipo_local
         , -qtd
