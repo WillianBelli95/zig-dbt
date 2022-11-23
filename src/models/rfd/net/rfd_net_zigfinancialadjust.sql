@@ -11,18 +11,18 @@
 with cte_table as (
     select
         obs
-        , valor::float as valor
-        , paydate::datetime as paydate
-        , dtmenvio::datetime as dtmenvio
-        , event_id::int as event_id
-        , competency::datetime as competency
+        , {{ normalize_null_values('valor', 'float') }} as valor
+        , {{ normalize_null_values('paydate', 'datetime') }} as paydate
+        , {{ normalize_null_values('dtmenvio', 'datetime') }} as dtmenvio
+        , {{ normalize_null_values('event_id', 'int') }} as event_id
+        , {{ normalize_null_values('competency', 'datetime') }} as competency
         , event_name
-        , tnyservico::float::int as tnyservico
+        , {{ normalize_null_values('tnyservico', 'int') }} as tnyservico
         , {{ normalize_null_values('dtmregistro', 'datetime') }} as dtmregistro
-        , dtmreferencia::datetime as dtmreferencia
-        , tnystatusenvio::int as tnystatusenvio
-        , zigfinancialadjust_id::int as zigfinancialadjust_id
-        , zigfinancialadjust_category_id::int as zigfinancialadjust_category_id
+        , {{ normalize_null_values('dtmreferencia', 'datetime') }} as dtmreferencia
+        , {{ normalize_null_values('tnystatusenvio', 'int') }} as tnystatusenvio
+        , {{ normalize_null_values('zigfinancialadjust_id', 'int') }} as zigfinancialadjust_id
+        , {{ normalize_null_values('zigfinancialadjust_category_id', 'int') }} as zigfinancialadjust_category_id
         , py_timestamp
         , rank() over(partition by "py_timestamp") as rnk
     from {{source(source_schema, source_table)}}
