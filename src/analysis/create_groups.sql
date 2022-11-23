@@ -75,6 +75,10 @@ add user guilherme_oliveira
 alter group finance
 add user gelson_campos
 
+alter group finance
+add user joao_lima
+
+
 create group developers
 
 alter group developers
