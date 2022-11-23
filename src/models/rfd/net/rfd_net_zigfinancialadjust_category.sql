@@ -11,7 +11,7 @@
 with cte_table as (
     select
         "description"
-        , zigfinancialadjust_category_id::int as zigfinancialadjust_category_id
+        , {{ normalize_null_values('zigfinancialadjust_category_id', 'int') }} as zigfinancialadjust_category_id
         , py_timestamp
         , rank() over(partition by "py_timestamp") as rnk
     from {{source(source_schema, source_table)}}
