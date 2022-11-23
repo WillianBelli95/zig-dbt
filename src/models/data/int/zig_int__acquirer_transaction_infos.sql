@@ -107,7 +107,7 @@ with cte_table as (
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'sum_up', true), '')::float
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
             when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'authorizedValue', true), '')::float/100
-            when 'adyen' then nullif(json_extract_path_text(acquirertransaction, 'authorizedAmount', true), '')--::float/100
+            --when 'adyen' then nullif(json_extract_path_text(acquirertransaction, 'authorizedAmount', true), '')--::float/100
             else null
         end as amount
         , case acquirer
