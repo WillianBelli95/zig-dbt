@@ -34,6 +34,21 @@ with cte_table as (
         {% endif -%}
     {% endif -%}
 )
-select *
+select
+    {{ normalize_null_values('dms_id', '') }} as dms_id,
+    {{ normalize_null_values('codevento', 'int') }} as codevento,
+    {{ normalize_null_values('codcontrato', 'int') }} as codcontrato,
+    {{ normalize_null_values('codsessao', 'int') }} as codsessao,
+    {{ normalize_null_values('datareferencia', 'date') }} as datareferencia,
+    {{ normalize_null_values('statusfechamento', '') }} as statusfechamento,
+    {{ normalize_null_values('datafechamento', 'datetime') }} as datafechamento,
+    {{ normalize_null_values('despesa', '') }} as despesa,
+    {{ normalize_null_values('fornecidocliente', '') }} as fornecidocliente,
+    {{ normalize_null_values('pago', '') }} as pago,
+    {{ normalize_null_values('quantidade', 'int') }} as quantidade,
+    {{ normalize_null_values('valorunitario', 'float') }} as valorunitario,
+    {{ normalize_null_values('valortotal', 'float') }} as valortotal,
+    {{ normalize_null_values('categoria', '') }} as categoria,
+    dms_timestamp
 from cte_table
 where rnk = 1
