@@ -12,6 +12,7 @@ with cte_table as (
         , categoria
         , propriedade
         , destino
+        , destino_id
         , polo
         , tipo_local
         , qtd
@@ -28,6 +29,7 @@ with cte_table as (
         , categoria
         , propriedade
         , destino
+        , destino_id
         , polo
         , tipo_local
         , qtd
@@ -43,6 +45,7 @@ with cte_table as (
         , categoria
         , propriedade
         , origem
+        , origem_id
         , polo
         , tipo_local
         , -qtd
@@ -59,10 +62,17 @@ select codigo
     , categoria
     , propriedade
     , destino as "local"
-    , polo
-    , tipo_local
+    , cte_table.polo
+    , case when destino ilike 'estoque%' then 'ESTOQUE'
+           when clientes."system" = 'Produto Z' and clientes.place_type = 'Casa' then 'CASA'
+           when clientes."system" = 'Produto Z' and clientes.place_type = 'Evento' then 'EVENTO'
+           when clientes."system" = 'Produto N' and upper(clientes.place_type) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') then 'EVENTO'
+           when clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') then 'CASA'
+        else upper(tipo_local) end tipo_local
     , sum(qtd) as total
     , max(data_registro) as ultimo_registro
     , max(file_name) as ultimo_arquivo
 from cte_table
+    left join {{ref('clientes')}}
+on cte_table.destino_id = clientes.place_id
 group by 1,2,3,4,5,6,7,8
