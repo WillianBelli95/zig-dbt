@@ -26,7 +26,7 @@ with cte_table as (
             when 'braintree' then json_extract_path_text(acquirertransaction, 'id', true)
             when 'safra' then right('000000'||json_extract_path_text(acquirertransaction, 'aut', true), 6) || right('000000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 12)
             when 'adyen' then coalesce(
-                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'pspReference=', 2), '&', 1), '')
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'pspReference=', 2), '&', 1), ''),
                 nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'transactionReferenceNumber=', 2), '&', 1), '')
             ) 
             else null
