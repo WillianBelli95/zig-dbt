@@ -28,3 +28,4 @@ sources:
       - name: lnd_lst_office
       - name: lnd_lst_users
       - name: lnd_xls_movimentacao_cs_equipamento
+      - name: lnd_lst_advance_principal
