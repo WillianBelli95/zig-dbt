@@ -20,10 +20,13 @@ with cte_table as (
         , qtd
         , data_registro
         , file_name
+        , case when tipo_local = 'TRANSFERÊNCIA POLO' and data_registro::date < '2022-11-01'::date then 'desconsiderar'
+        else 'considerar' end as "filter"
     from {{ref('log_historico_movimentacao')}}
     where 1=1
         and unitario
         and rnk = 1
+      
  
     union all
     select codigo
@@ -40,9 +43,12 @@ with cte_table as (
         , qtd
         , data_registro
         , null
+        , case when tipo_local = 'TRANSFERÊNCIA POLO' and data_registro::date < '2022-11-01'::date then 'desconsiderar'
+       else 'considerar' end as "filter"
     from {{ref('log_historico_movimentacao')}}
     where 1=1
         and not unitario
+       
     union all
     select codigo
         , modelo
@@ -58,10 +64,13 @@ with cte_table as (
         , -qtd
         , data_registro
         , null
+        , case when tipo_local = 'TRANSFERÊNCIA POLO' and data_registro::date < '2022-11-01'::date then 'desconsiderar'
+        else 'considerar' end as "filter"
     from {{ref('log_historico_movimentacao')}}
     where 1=1
         and not unitario
         and origem_id not ilike '%carga_inicial%'
+        
 )
 select codigo
     , modelo
@@ -71,10 +80,11 @@ select codigo
     , destino as "local"
     , cte_table.polo
     , case when destino ilike 'estoque%' then 'ESTOQUE'
-           when clientes."system" = 'Produto Z' and clientes.place_type = 'Casa' then 'CASA'
-           when clientes."system" = 'Produto Z' and clientes.place_type = 'Evento' then 'EVENTO'
-           when clientes."system" = 'Produto N' and upper(clientes.place_type) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') then 'EVENTO'
-           when clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') then 'CASA'
+           when upper(tipo_local) = 'EVENTO FIXO' then upper(tipo_local)
+           when clientes."system" = 'Produto Z' and clientes.place_type = 'Casa' and clientes.transaction_min is not null then 'CASA'
+           when clientes."system" = 'Produto Z' and clientes.place_type = 'Evento' and clientes.transaction_min is not null then 'EVENTO'
+           when clientes."system" = 'Produto N' and upper(clientes.place_type) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') and clientes.transaction_min is not null then 'EVENTO'
+           when clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') and clientes.transaction_min is not null then 'CASA'
         else upper(tipo_local) end tipo_local
     , sum(qtd) as total
     , max(data_registro) as ultimo_registro
@@ -82,4 +92,5 @@ select codigo
 from cte_table
     left join {{ref('clientes')}}
 on cte_table.destino_id = clientes.place_id
+where "filter" = 'considerar'
 group by 1,2,3,4,5,6,7,8
