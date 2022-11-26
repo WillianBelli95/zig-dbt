@@ -36,4 +36,7 @@ where 1=1
 	and not rfd_transaction_products.removedfromdelivery
 	and not rfd_transaction_products.isrefunded
 	and rfd_events.beginat >= '2022-01-01'
+	{% if is_incremental() %}
+	and rfd_events.beginat > (select max(beginat) from {{ this }})
+	{% endif %}
 group by 1,2,3,4,5,6,7,8,9,10,11,12

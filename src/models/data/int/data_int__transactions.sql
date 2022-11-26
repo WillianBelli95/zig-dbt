@@ -9,10 +9,11 @@ select
 		,sum(rfd_transaction_products."count" * rfd_transaction_products.value)::float /100 as potential_value
 		,sum(rfd_transaction_products."count" * rfd_transaction_products.value - rfd_transaction_products.discountvalue)::float /100 as total_value
 		,sum(rfd_transaction_products.discountvalue)::float / 100 as total_discount 
-		
-		
 from {{ref('rfd_transaction_products')}}
-where value > 0 and not isrefunded 
-
-
+where 1=1
+	and value > 0
+	and not isrefunded
+	{% if is incremental() %}
+	and rfd_transaction_products.date >= (select max("data") from {{ this }})
+	{% endif %}
 group by 1,2,3,4,5,6
