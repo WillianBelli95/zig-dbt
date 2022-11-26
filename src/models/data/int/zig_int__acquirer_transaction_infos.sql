@@ -25,10 +25,10 @@ with cte_table as (
             when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'details', 'nsu', true)
             when 'braintree' then json_extract_path_text(acquirertransaction, 'id', true)
             when 'safra' then right('000000'||json_extract_path_text(acquirertransaction, 'aut', true), 6) || right('000000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 12)
-           -- when 'adyen' then coalesce(
-               -- nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'pspReference=', 2), '&', 1), ''),
-                --nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'transactionReferenceNumber=', 2), '&', 1), '')
-            --) 
+            when 'adyen' then coalesce(
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'pspReference=', 2), '&', 1), ''),
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'transactionReferenceNumber=', 2), '&', 1), '')
+            ) 
             else null
         end as nsu
         , case acquirer
@@ -39,10 +39,10 @@ with cte_table as (
             --when 'ingresse' then json_extract_path_text(acquirertransaction, '', true)
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'cardType', true), '')
             when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'brand', true), '')
-            --when 'adyen' then coalesce(
-               -- nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'applicationLabel=', 2), '&', 1), ''),
-                --nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'cardScheme=', 2), '&', 1), '')
-            --) 
+            when 'adyen' then coalesce(
+               nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'applicationLabel=', 2), '&', 1), ''),
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'cardScheme=', 2), '&', 1), '')
+            ) 
             else null
         end as brand
         , case acquirer
@@ -53,7 +53,7 @@ with cte_table as (
             --when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'processorAuthorizationCode', true), '')
             when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'aut', true), '')
-            --when 'ayden' then 
+            when 'ayden' then nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'merchantReference=', 2), '&', 1), '')
             else null
         end as authorization_code
         , case acquirer
