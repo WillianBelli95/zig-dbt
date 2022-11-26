@@ -13,7 +13,7 @@ from {{ref('rfd_transaction_products')}}
 where 1=1
 	and value > 0
 	and not isrefunded
-	{% if is incremental() %}
+	{% if is_incremental() %}
 	and rfd_transaction_products.date >= (select max("data") from {{ this }})
 	{% endif %}
 group by 1,2,3,4,5,6
