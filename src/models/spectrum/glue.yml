@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_glue_horas_a_pagar
+      
