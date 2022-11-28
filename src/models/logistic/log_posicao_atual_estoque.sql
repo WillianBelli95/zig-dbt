@@ -79,12 +79,10 @@ select codigo
     , propriedade
     , destino as "local"
     , cte_table.polo
-    , case when destino ilike 'estoque%' then 'ESTOQUE'
-           when upper(tipo_local) = 'EVENTO FIXO' then upper(tipo_local)
-           when clientes."system" = 'Produto Z' and clientes.place_type = 'Casa' and clientes.transaction_min is not null then 'CASA'
-           when clientes."system" = 'Produto Z' and clientes.place_type = 'Evento' and clientes.transaction_min is not null then 'EVENTO'
-           when clientes."system" = 'Produto N' and upper(clientes.place_type) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') and clientes.transaction_min is not null then 'EVENTO'
-           when clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') and clientes.transaction_min is not null then 'CASA'
+    , case when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto Z' and clientes.place_type = 'Casa' and clientes.transaction_min is not null then 'CASA'
+           when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto Z' and clientes.place_type = 'Evento' and clientes.transaction_min is not null then 'EVENTO'
+           when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto N' and upper(clientes.place_type) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') and clientes.transaction_min is not null then 'EVENTO'
+           when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS') and clientes.transaction_min is not null then 'CASA'
         else upper(tipo_local) end tipo_local
     , sum(qtd) as total
     , max(data_registro) as ultimo_registro
