@@ -17,7 +17,7 @@ where 1=1
       and fin_net_faturamento_forma_pagamento.datareferencia::date >= '2022-01-01'
       and fin_net_contratos.ufevento <> 'OU' 
       and fin_net_contratos.ufevento is not null 
-      and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS')
+      and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS', 'ESPORTIVO')
       and fin_net_faturamento_forma_pagamento.considerafaturamento 
       and fin_net_contratos.paisevento = 'Brasil'
 group by 1,2,3,4
@@ -34,7 +34,7 @@ where 1=1
       and fin_net_conferencia_adquirencia.datareferencia::date >= '2022-01-01' 
       and fin_net_contratos.ufevento <> 'OU'
       and fin_net_contratos.ufevento is not null
-      and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS')
+      and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS', 'ESPORTIVO')
       and fin_net_conferencia_adquirencia.tipo = 'SITEF AVULSA'
       and fin_net_contratos.paisevento = 'Brasil' 
       and fin_net_conferencia_adquirencia.exiberelatorioconferenciaadquirencia
@@ -152,7 +152,7 @@ group by 1,2
 	from {{ref('fin_net_contratos')}}
 	join transacoes_prep on fin_net_contratos.codevento = transacoes_prep.codigoevento
 	where 1=1
-		and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS')
+		and upper(fin_net_contratos.tipoevento) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS', 'ESPORTIVO')
 		and (transacoes_prep.is_cashless = 1 or transacoes_prep.is_ficha = 1)
 		and ufevento not in ('OU')
 )
