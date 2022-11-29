@@ -67,3 +67,5 @@ create user gelson_campos with password 'Zigpay123';
 create user cayo_froes with password 'Zigpay123';
 
 create user joao_lima with password 'Zigpay123';
+
+create user felipe_manojo with password 'Zigpay123';
