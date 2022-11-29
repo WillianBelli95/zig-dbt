@@ -121,3 +121,6 @@ create group cs
 
 alter group cs
 add user cesar_ponteado
+
+alter group finance
+add user felipe_manojo
