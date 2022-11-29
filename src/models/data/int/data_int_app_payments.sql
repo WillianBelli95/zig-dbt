@@ -20,7 +20,7 @@
         
     from  {{ref('rfd_buyer_payments')}}  
             join {{ref('rfd_events')}}  on rfd_events.id = rfd_buyer_payments.eventid
-    where 1=1
+    where  1=1
         and rfd_events.beginat::date >= '2020-11-01'
         and isrefunded is false
         and paid is true
