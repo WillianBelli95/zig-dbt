@@ -32,8 +32,8 @@ select    fin_acquirer_conciliation.transaction_date as datetime
             when fin_acquirer_conciliation.acquirer = 'safra' then '32270608000122'        
             else '0' end as acquirer_id
         , case
-            when fin_acquirer_conciliation.transaction_type in ('Credit','APP') then '1'
-            when fin_acquirer_conciliation.transaction_type in ('Debit') then '2'
+            when upper(fin_acquirer_conciliation.transaction_type) in ('CREDIT','APP') then '1'
+            when upper(fin_acquirer_conciliation.transaction_type) in ('DEBIT') then '2'
             else '9' end as transaction_type_id
         ,case
             when fin_acquirer_conciliation.integration_bandeira in ('VISA ELECTRON','Visa Electron','VISA ELECTRON','VISA','Visa') then '1'

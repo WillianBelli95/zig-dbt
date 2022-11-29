@@ -115,3 +115,12 @@ create group sales
 
 alter group sales
 add user tales_hauache
+
+
+create group cs
+
+alter group cs
+add user cesar_ponteado
+
+alter group finance
+add user felipe_manojo

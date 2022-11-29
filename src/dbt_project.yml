@@ -94,6 +94,7 @@ on-run-end:
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'legal', 'spectrum', 'metabase'], 'developers') }}"
   - "{{ grant_select_on_schemas(['rfd', 'dwh', 'data', 'metabase'], 'produtos') }}"
   - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'financial_products', 'data', 'logistic', 'metabase'], 'financial_products') }}"
+  - "{{ grant_select_on_schemas(['rfd', 'metabase', 'cs'], 'cs') }}"
   - "grant all on schema financial_products_sandbox to group financial_products"
   - "alter default privileges in schema financial_products_sandbox grant select on tables to group financial_products"
   - "{{ grant_select_on_schemas(['sales', 'rfd', 'dwh', 'data', 'metabase'], 'sales') }}"
