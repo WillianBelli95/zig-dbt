@@ -5,7 +5,7 @@
 }}
 
 select
-	aba as "SEMANA"
+	upper(aba) as "SEMANA"
 	,polo
 	,ano
 	,split_part(mes,'-',2) as "mes"
@@ -56,7 +56,7 @@ where 1=1
 union all
 
 select
-    split_part(lista, ' ', 3) || ' ' || left(split_part(lista, ' ', 2), 1) as semana,
+    upper(split_part(lista, ' ', 3) || ' ' || left(split_part(lista, ' ', 2), 1)) as semana,
     'SP' as polo,
     '2022' as ano,
     upper(split_part(lista, ' ', 1)) as mes,
