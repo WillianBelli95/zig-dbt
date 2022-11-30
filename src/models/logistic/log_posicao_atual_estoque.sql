@@ -15,6 +15,7 @@ with cte_table as (
         else "destino" end as destino
         , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
         else "destino_id" end as destino_id
+        , "destino" as destino_original
         , polo
         , tipo_local
         , qtd
@@ -38,6 +39,7 @@ with cte_table as (
         else "destino" end as destino
         , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
         else "destino_id" end as destino_id
+        , "destino" as destino_original
         , polo
         , tipo_local
         , qtd
@@ -59,6 +61,7 @@ with cte_table as (
         else "origem" end as destino
         , case when origem ilike 'estoque%' and destino ilike 'estoque%' and tipo_local = 'TRANSFERÊNCIA POLO' then 'TRANSFERENCIA'
         else "origem_id" end as destino_id
+        , "origem" as destino_original
         , polo
         , tipo_local
         , -qtd
@@ -84,6 +87,8 @@ select codigo
            when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto N' and upper(clientes.place_type) in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS', 'ESPORTIVO') and clientes.transaction_min is not null then 'EVENTO'
            when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS', 'ESPORTIVO') and clientes.transaction_min is not null then 'CASA'
         else upper(tipo_local) end tipo_local
+    , case when destino = 'TRANSFERENCIA' then destino_original
+           else 'NAO SE APLICA' end as "Em_Transferencia_Para"
     , sum(qtd) as total
     , max(data_registro) as ultimo_registro
     , max(file_name) as ultimo_arquivo
@@ -91,4 +96,4 @@ from cte_table
     left join {{ref('clientes')}}
 on cte_table.destino_id = clientes.place_id
 where "filter" = 'considerar'
-group by 1,2,3,4,5,6,7,8
+group by 1,2,3,4,5,6,7,8,9
