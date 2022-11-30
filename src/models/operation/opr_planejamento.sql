@@ -5,7 +5,7 @@
 }}
 
 select
-	aba as "SEMANA"
+	upper(aba) as "SEMANA"
 	,polo
 	,ano
 	,split_part(mes,'-',2) as "mes"
