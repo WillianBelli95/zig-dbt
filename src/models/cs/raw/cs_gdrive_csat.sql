@@ -35,6 +35,9 @@ select
     {{ normalize_null_values('"8__me_sinto_satisfeitoa_com_a_qualidade_dos_equipamentos_que_recebi_para_executar_as_rotinas_com_a_zig"', 'int') }} as "8__me_sinto_satisfeitoa_com_a_qualidade_dos_equipamentos_que_recebi_para_executar_as_rotinas_com_a_zig",
     {{ normalize_null_values('"9___tive_problemas_sistemicos_mas_foi_solucionado_rapidamente"', 'int') }} as "9___tive_problemas_sistemicos_mas_foi_solucionado_rapidamente",
     {{ normalize_null_values('"10__ao_que_se_refere_a_solucao_zig_tenho_facilidade_em_iniciar_e_encerrar_meu_dia_de_trabalho"', 'int') }} as "10__ao_que_se_refere_a_solucao_zig_tenho_facilidade_em_iniciar_e_encerrar_meu_dia_de_trabalho",
-    "tem_algo_que_gostaria_de_dizer_que_essa_pesquisa_nao_te_perguntouvamos_deixar_aqui_um_campo_livre_pra_voce_poder_dar_uma_sugestao_opiniao_ou_ate_mesmo_uma_reclamacao_ok"
+    "tem_algo_que_gostaria_de_dizer_que_essa_pesquisa_nao_te_perguntouvamos_deixar_aqui_um_campo_livre_pra_voce_poder_dar_uma_sugestao_opiniao_ou_ate_mesmo_uma_reclamacao_ok",
+    qual_seu_cargo_atual,
+    nuvem_positiva,
+    nuvem_oportunidades
 from cte_table
 --where rnk = 1
