@@ -1,7 +1,6 @@
 {{
 	config(
-		materialized="incremental",
-		unique_key="documento"
+		materialized="table"
 	)
 }}
 
@@ -28,3 +27,4 @@ select cte_table.documento
 from cte_table
 left join {{ ref('data_int__users_union') }} as zig_users on cte_table.documento = zig_users.documento and zig_users.sistema = 'zig'
 left join {{ ref('data_int__users_union') }} as net_users on cte_table.documento = net_users.documento and net_users.sistema = 'net'
+left join {{ ref('data_int__users_union') }} as bal_users on cte_table.documento = bal_users.documento and bal_users.sistema = 'bal'
