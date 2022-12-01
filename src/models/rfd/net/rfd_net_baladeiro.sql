@@ -64,6 +64,7 @@ select
     tnyAplicativo,
     vchTokenGoogle,
     vchTokenFacebook,
-    vchSexoOutro
+    vchSexoOutro,
+    py_timestamp
 from cte_table
 where rnk = 1

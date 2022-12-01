@@ -29,3 +29,5 @@ sources:
       - name: lnd_lst_users
       - name: lnd_xls_movimentacao_cs_equipamento
       - name: lnd_lst_advance_principal
+      - name: lnd_lst_cadastro_placeevento
+      - name: lnd_lst_cadastro_cnpj

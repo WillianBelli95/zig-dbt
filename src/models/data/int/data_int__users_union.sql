@@ -28,7 +28,7 @@ select md5(id || 'zig') as sk_users
     , dms_timestamp::datetime as dbt_timestamp
 from {{ ref('rfd_users') }}
 {%- if is_incremental() %}
-    where dms_timestamp::datetime > (select max(dbt_timestamp) from {{ this }}) 
+    where dms_timestamp::datetime > (select max(dbt_timestamp) from {{ this }} where sistema = 'zig') 
 {%- endif %}
 
 union all
@@ -40,16 +40,10 @@ select md5(pessoa_id::text || 'net') as sk_users
 	, right('00000000000' || vchdocumento, 11) as documento
     , sdtnascimento::date as aniversario
     , case
-        when chrsexo = 'M' then 'Masculino'
-        when chrsexo = 'F' then 'Feminino'
-        when chrsexo = 'I' then 'Outro'
-        when chrsexo = '1' then 'Outro'
-        when chrsexo = '2' then 'Outro'
-        when chrsexo = '4' then 'Outro'
-        when chrsexo = '6' then 'Outro'
-        when chrsexo = '' then 'Outro'
+        when upper(chrsexo) = 'M' then 'Masculino'
+        when upper(chrsexo) = 'F' then 'Feminino'
         when chrsexo is null then 'Sem Info'
-        else 'Validar'
+        else 'Outro'
     end as genero
     , coalesce(vchemail1, vchemail2) as email
     , coalesce('+55' || sntdddfone1 || vchfone1, '+55' || sntdddfone2 || vchfone2) as celular
@@ -58,5 +52,31 @@ select md5(pessoa_id::text || 'net') as sk_users
 	, py_timestamp as dbt_timestamp
 from {{ ref('rfd_pessoa') }}
 {%- if is_incremental() %}
-    where py_timestamp > (select max(dbt_timestamp) from {{ this }}) 
+    where py_timestamp > (select max(dbt_timestamp) from {{ this }} where sistema = 'net') 
+{%- endif %}
+
+union all
+
+select md5(baladeiro_id::text || 'bal') as sk_users
+	, baladeiro_id::text as cd_users
+	, initcap(trim(vchnome)) as nome_completo
+	, split_part(initcap(trim(vchnome)), ' ', 1) as primeiro_nome
+	, right('00000000000' || vchdocumento, 11) as documento
+    , sdtNascimento::date as aniversario
+    , case
+        when upper(chrsexo) = 'M' then 'Masculino'
+        when upper(chrsexo) = 'F' then 'Feminino'
+        when chrsexo is null then 'Sem Info'
+        else 'Outro'
+    end as genero
+    , vchemail as email
+    , case when length(vchtelefone) >= 11 then '+55' || right(vchtelefone, 11) else null end as celular
+	, false as estrangeiro
+    , 'bal' as sistema
+	, py_timestamp as dbt_timestamp
+from {{ ref('rfd_net_baladeiro') }}
+where 1=1
+    and vchtipodocumento = 'CPF'
+{%- if is_incremental() %}
+    and py_timestamp > (select max(dbt_timestamp) from {{ this }} where sistema = 'bal') 
 {%- endif %}
