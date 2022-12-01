@@ -6,11 +6,23 @@
     )
 }}
 
+with cte_table as (
+    select
+        *,
+        row_number() over(partition by id order by py_timestamp desc) as rnk
+    from {{ source('spectrum', 'lnd_lst_advance_principal') }}
+    where 1=1
+        {% if is_incremental() %}
+        and partition_0::int = date_part(year, current_date)
+        and partition_1::int = date_part(month, current_date)
+        and partition_2::int = date_part(day, current_date)
+        {% endif %}
+)
 select
     id,
     {{ normalize_null_values('created', 'datetime') }} as created,
     {{ normalize_null_values('pagamento', 'date') }} as pagamento,
-    placeeventoid,
+    {{ normalize_null_values('placeeventoid', 'int') }} as placeeventoid,
     solu_x00e7__x00e3_oid as solucao,
     {{ normalize_null_values('valor', 'float') }} as valor,
     {{ normalize_null_values('taxa', 'float') }} as taxa,
@@ -34,10 +46,6 @@ select
     lan_x00e7_ado_x0020_dash,
     {{ normalize_null_values('pagtovencido', 'float') }} as pagtovencido,
     py_timestamp
-from {{ source('spectrum', 'lnd_lst_advance_principal') }}
+from cte_table
 where 1=1
-    {% if is_incremental() %}
-    and partition_0::int = date_part(year, current_date)
-    and partition_1::int = date_part(month, current_date)
-    and partition_2::int = date_part(day, current_date)
-    {% endif %}
+    and rnk = 1
