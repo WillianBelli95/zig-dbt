@@ -14,8 +14,8 @@ with cte_convert as (
 		, cast(replace(valor_cobranca, ',', '') as integer) as valor_cobranca_aarin
 		, row_number () over(partition by id_cobranca order by py_timestamp desc) as rnk
 	from {{source(source_schema, source_table)}}
-	where 1=1
-		{{ incremental_partition_where() }}
+	/*where 1=1
+		{{ incremental_partition_where() }}*/
 )
 select 
 	cte_convert.tipo_codigo

@@ -32,5 +32,5 @@ select merchant_account_id
     , original_record_id
     , getdate() as py_timestamp
 from {{source('spectrum','lnd_btr_activity_report')}}
-where 1=1
-    {{ incremental_partition_where() }}
+/*where 1=1
+    {{ incremental_partition_where() }}*/

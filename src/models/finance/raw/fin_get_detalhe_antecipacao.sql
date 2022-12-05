@@ -31,5 +31,5 @@ select tipo_registro
     , ec::bigint as ec
     , (substring(dt_ref, 1, 4) + '-' + substring(dt_ref, 5, 2) + '-' + substring(dt_ref, 7, 2))::date as dt_ref
 from {{source('spectrum','lnd_get_file_type_4')}}
-where 1=1
-    {{ incremental_partition_where() }}
+/*where 1=1
+    {{ incremental_partition_where() }}*/
