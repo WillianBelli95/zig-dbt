@@ -1,7 +1,8 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="movimento_api_codigo"
+		unique_key="movimento_api_codigo",
+        tags=['concil']
 	)
 }}
 
