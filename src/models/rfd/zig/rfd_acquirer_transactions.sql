@@ -42,27 +42,7 @@ select *
     ) as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
-    {%- if is_incremental() %}
-        {%- if get_start_run_hour() == 0 %}
-        and (
-            partition_0::int = date_part(year, current_date)
-            and partition_1::int = date_part(month, current_date)
-            and partition_2::int = date_part(day, current_date)
-        ) or (
-            partition_0::int = date_part(year, current_date - interval '1 days')
-            and partition_1::int = date_part(month, current_date - interval '1 days')
-            and partition_2::int = date_part(day, current_date - interval '1 days')
-        ) or (
-            partition_0::int = date_part(year, current_date + interval '1 days')
-            and partition_1::int = date_part(month, current_date + interval '1 days')
-            and partition_2::int = date_part(day, current_date + interval '1 days')
-        )
-        {%- else %}
-            and partition_0::int = date_part(year, current_date)
-            and partition_1::int = date_part(month, current_date)
-            and partition_2::int = date_part(day, current_date)
-        {%- endif %}
-    {%- endif %}
+    {{ incremental_partition_where() }}
 )
 select id
     , acquirer
@@ -71,9 +51,9 @@ select id
     , eventid
     , userid
     , case hassucceded when 'true' then true else false end as hassucceded
-    {%- for col in column_list %}
+    /*{%- for col in column_list %}
     , case json_extract_path_text(acquirertransaction, '{{ col }}', true) when '' then null else trim(json_extract_path_text(acquirertransaction, '{{ col }}', true)) end as {{ col }}
-    {%- endfor %}
+    {%- endfor %}*/
     , acquirertransaction
     , dms_timestamp
     , coalesce(op, 'I') as op

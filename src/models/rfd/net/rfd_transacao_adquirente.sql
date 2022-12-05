@@ -36,30 +36,13 @@ with cte_table as (
         , documento
         , row_number() over(partition by transacao order by dms_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_transacao_adquirente')}}
-    where operacao_terminal <> ''
-        or bandeira_do_cartao <> ''
-        or codigo_autorizacao <> ''
-    {% if is_incremental() %}
-        {% if get_start_run_hour() == 0 %}
+    where 1=1
+    {{ incremental_partition_where() }}
         and (
-            partition_0::int = date_part(year, current_date)
-            and partition_1::int = date_part(month, current_date)
-            and partition_2::int = date_part(day, current_date)
-        ) or (
-            partition_0::int = date_part(year, current_date - interval '1 days')
-            and partition_1::int = date_part(month, current_date - interval '1 days')
-            and partition_2::int = date_part(day, current_date - interval '1 days')
-        ) or (
-            partition_0::int = date_part(year, current_date + interval '1 days')
-            and partition_1::int = date_part(month, current_date + interval '1 days')
-            and partition_2::int = date_part(day, current_date + interval '1 days')
+            operacao_terminal <> ''
+            or bandeira_do_cartao <> ''
+            or codigo_autorizacao <> ''
         )
-        {% else %}
-            and partition_0::int = date_part(year, current_date)
-            and partition_1::int = date_part(month, current_date)
-            and partition_2::int = date_part(day, current_date)
-        {% endif %}
-    {% endif %}
 )
 select *
 {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}

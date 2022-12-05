@@ -46,3 +46,5 @@ select
       conta_pagamento,
       dms_timestmp as dms_timestamp
 from {{source(source_schema, source_table)}}
+where 1=1
+    {{ incremental_partition_where() }}

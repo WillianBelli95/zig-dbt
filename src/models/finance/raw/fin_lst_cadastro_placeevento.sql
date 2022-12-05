@@ -9,8 +9,10 @@
 with cte_table as (
     select
         *,
-        row_number() over(partition by baladeiro_id order by py_timestamp desc) rnk
+        row_number() over(partition by id order by py_timestamp desc) rnk
     from {{ source('spectrum', 'lnd_lst_cadastro_placeevento') }}
+    where 1=1
+    {{ incremental_partition_where() }}
 )
 select
     *

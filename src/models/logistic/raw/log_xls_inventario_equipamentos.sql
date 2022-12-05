@@ -18,11 +18,7 @@ with cte_table as (
         row_number() over(partition by codigo order by coalesce(py_timestamp, dms_timestamp) desc) as rnk
     from {{source('spectrum','lnd_xls_inventario_equipamentos')}}
     where 1=1
-    {% if is_incremental() -%}
-        and partition_0::int = date_part(year, current_date)
-        and partition_1::int = date_part(month, current_date)
-        and partition_2::int = date_part(day, current_date)
-    {% endif -%}
+    {{ incremental_partition_where() }}
 )
 , cte_final as (
     select

@@ -24,11 +24,7 @@ with cte_table as (
         , row_number() over(partition by {{ table_id }} order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_net_pessoa_sessao')}}
     where 1=1
-    {% if is_incremental() %}
-        and partition_0::int = date_part(year, current_date)
-		and partition_1::int = date_part(month, current_date)
-        and partition_2::int = date_part(day, current_date)
-    {% endif %}
+    {{ incremental_partition_where() }}
 
 )
 select *

@@ -15,30 +15,9 @@ with cte_table as (
         , rank() over(partition by "datareferencia" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
     where 1=1
+    	{{ incremental_partition_where() }}
 		and id <> 'nan'
 		and id <> 'None'
-    {%- if is_incremental() %}
-        {%- if get_start_run_hour() == 0 %}
-        and ((
-            partition_0::int = date_part(year, current_date)
-            and partition_1::int = date_part(month, current_date)
-            and partition_2::int = date_part(day, current_date)
-        ) or (
-            partition_0::int = date_part(year, current_date - interval '1 days')
-            and partition_1::int = date_part(month, current_date - interval '1 days')
-            and partition_2::int = date_part(day, current_date - interval '1 days')
-        ) or (
-            partition_0::int = date_part(year, current_date + interval '1 days')
-            and partition_1::int = date_part(month, current_date + interval '1 days')
-            and partition_2::int = date_part(day, current_date + interval '1 days')
-        ))
-        {%- else %}
-            and partition_0::int = date_part(year, current_date)
-            and partition_1::int = date_part(month, current_date)
-            and partition_2::int = date_part(day, current_date)
-			and dms_timestamp >= getdate() - interval '5 hours'
-        {%- endif %}
-    {%- endif %}
 )
 select
 	dbt_id

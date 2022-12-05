@@ -12,3 +12,5 @@ select "data"::date as "data"
 	, palco
 	, (left("data", 10) + ' ' + right(hora_inicio_prox_atracao, 8))::datetime as hora_inicio_prox_atracao
 from {{source('spectrum','lnd_xls_lineup')}}
+where 1=1
+    {{ incremental_partition_where() }}

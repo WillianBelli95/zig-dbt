@@ -40,3 +40,5 @@ select tipo_registro
     , ec
     , dt_ref
 from {{source('spectrum','lnd_get_file_type_6')}}
+where 1=1
+    {{ incremental_partition_where() }}

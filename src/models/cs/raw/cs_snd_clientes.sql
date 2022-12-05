@@ -11,11 +11,7 @@ with cte_table as (
         , row_number() over(partition by id order by updated_at desc) as rnk
     from {{source('spectrum','lnd_snd_clientes')}}
     where 1=1
-    {%- if is_incremental() %}
-        and partition_0::int = date_part(year, current_date)
-        and partition_1::int = date_part(month, current_date)
-        and partition_2::int = date_part(day, current_date)
-    {%- endif %}
+    {{ incremental_partition_where() }}
 )
 select id
     , id_legacy

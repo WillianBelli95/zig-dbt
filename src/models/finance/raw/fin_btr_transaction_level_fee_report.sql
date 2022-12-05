@@ -42,3 +42,5 @@ select merchant_account_id
     , record_type
     , record_subtype
 from {{source('spectrum','lnd_btr_transaction_level_fee_report')}}
+where 1=1
+    {{ incremental_partition_where() }}

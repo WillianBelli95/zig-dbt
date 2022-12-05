@@ -12,11 +12,7 @@ with cte_table as (
         row_number() over(partition by carimbo_de_datahora order by 1) as rnk
     from {{ source('spectrum', 'lnd_gdr_xls_csat') }}
     where 1=1
-    {% if is_incremental() %}
-        and partition_0::int = date_part(year, current_date)
-        and partition_1::int = date_part(month, current_date)
-        and partition_2::int = date_part(day, current_date)
-    {% endif %}
+    {{ incremental_partition_where() }}
 )
 select
     md5(carimbo_de_datahora || place_id) as dbt_id,
