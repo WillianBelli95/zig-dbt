@@ -8,8 +8,8 @@ with cte_table as (
     select *
         , rank() over(order by py_timestamp desc) as rnk
     from {{source('spectrum', 'lnd_xls_consolidado_receitas')}}
-    where 1=1
-    {{ incremental_partition_where() }}
+    /*where 1=1
+    {{ incremental_partition_where() }}*/
 )
 select origem
     , codigo_cc
