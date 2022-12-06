@@ -96,7 +96,7 @@ cte_final as (
         and codigo is not null
 )
 select 
-        trim(regexp_replace(codigo, '([SN^])', '', 1, 'ip'))::text as codigo
+        trim(replace(regexp_replace(codigo, '([SN^])', '', 1, 'ip'),'PDV ', 'PDV'))::text as codigo
         , quantidade
         , origem
         , origem_id
