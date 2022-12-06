@@ -8,8 +8,8 @@ with cte_table as (
 	select *
 		, rank() over(partition by archive order by "read" desc) as rnk
 	from {{source('spectrum','lnd_xls_pagamento_equipe_campo')}}
-	where 1=1
-    {{ incremental_partition_where() }}
+	/*where 1=1
+    {{ incremental_partition_where() }}*/
 )
 select
 	case
