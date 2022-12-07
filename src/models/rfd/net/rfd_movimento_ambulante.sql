@@ -18,14 +18,14 @@ select movimentoambulante_id::int as movimentoambulante_id
     , vchloginoperador
     , vchserialterminal
     , intcodigocontrole::int as intcodigocontrole
-    , {{ normalize_null_values('sdtdata', 'datetime') }} end as sdtdata
-    , {{ normalize_null_values('sdtdatahora', 'datetime') }} end as sdtdatahora
+    , {{ normalize_null_values('sdtdata', 'datetime') }} as sdtdata
+    , {{ normalize_null_values('sdtdatahora', 'datetime') }} as sdtdatahora
     , tnystatus::int as tnystatus
     , numvalor::float as numvalor
     , tnytipomovimentoambulante::int as tnytipomovimentoambulante
     , vchrg
-    , {{ normalize_null_values('idbag', 'int') }} end as idbag
-    , {{ normalize_null_values('sdtdatahoraconfirmacao', 'datetime') }} end as sdtdatahoraconfirmacao
+    , {{ normalize_null_values('idbag', 'int') }} as idbag
+    , {{ normalize_null_values('sdtdatahoraconfirmacao', 'datetime') }} as sdtdatahoraconfirmacao
     , dtmcadastro::datetime as dtmcadastro
     , case bitconsignado when 'True' then true else false end as bitconsignado
     , vchdescricaotipomovimento
