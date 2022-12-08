@@ -14,6 +14,7 @@ with cte_table as (
     from {{source('spectrum','lnd_net_pessoaoptin')}}
     where 1=1
     {{ incremental_partition_where() }}
+)
 select *
 from cte_table
 where rnk = 1

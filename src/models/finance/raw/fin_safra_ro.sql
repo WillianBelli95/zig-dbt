@@ -40,5 +40,5 @@
         tipo_conta,
         conta_pagamento        
 from {{source(source_schema, source_table)}}
-where 1=1
-    {{ incremental_partition_where() }}
+/*where 1=1
+    {{ incremental_partition_where() }}*/

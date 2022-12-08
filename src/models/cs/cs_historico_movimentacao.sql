@@ -8,7 +8,8 @@
 
 with cte_table as (
     select
-        cs_movimentacao_estoque.codigo
+        
+        trim(replace(regexp_replace(cs_movimentacao_estoque.codigo, '([SN^])', '', 1, 'ip'),'PDV ', 'PDV'))::text as codigo
         , coalesce(log_classificacao_equipamento.categoria || ' ' || log_classificacao_equipamento.equipamento, 'SEM INFO') as modelo
         , coalesce(log_classificacao_equipamento.categoria, 'SEM INFO') as categoria
         , coalesce(log_classificacao_equipamento.equipamento, 'SEM INFO') as equipamento

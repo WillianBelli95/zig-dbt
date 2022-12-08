@@ -55,6 +55,7 @@ where 1=1
 
 union all
 
+/*
 select
     upper(split_part(lista, ' ', 3) || ' ' || left(split_part(lista, ' ', 2), 1)) as semana,
     'SP' as polo,
@@ -138,55 +139,22 @@ select
     {{ normalize_null_values('quantidade_de_consultores', 'int') }},
     null,
     id_ou_codigo_place
+from {{ ref('opr_int__planejamento') }}
+*/
 
-/* backup
-    id,
-    task_name as evento,
-    status,
-    dt_criacao,
-    dt_atualizacao,
-    projeto as mes,
-    lista as mes_semana,
-    case tipo_produto
-        when '0' then 'Produto N'
-        when '1' then 'Produto Z'
-    end as tipo_produto,
-    case executivo
-        when '0' then 'Nérope Bulgareli'
-        when '1' then 'Bruno Lindoso'
-        when '2' then 'Carlos Lino'
-        when '3' then 'Camila Sacchetin'
-        when '4' then 'Celson Correia'
-        when '5' then 'Claudio Silva'
-        when '6' then 'Daniel Quintino'
-        when '7' then 'Danilo Mota'
-        when '8' then 'Demitri Acquesta'
-        when '9' then 'Marco Argiona'
-        when '10' then 'Zenon Rezende'
-        when '11' then 'Eduardo Baldasso'
-    end as executivo,
-    case responsavel_operacional
-        when '0' then 'Eric Moraes'
-        when '1' then 'Vinicius Souza'
-        when '2' then 'Iago Castro'
-        when '3' then 'Karine Mendes'
-        when '4' then 'Daniele Ramos'
-        when '5' then 'Leticia Barbosa'
-        when '6' then 'Bruna Lino'
-        when '7' then 'Fernando Martins'
-        when '8' then 'Filipe Cavalcante'
-        when '9' then 'Guto Santos'
-        when '10' then 'Gabriela Alencar'
-        when '11' then 'Leonardo Reis'
-        when '12' then 'Luis Pio'
-        when '13' then 'Marcio Bramé'
-        when '14' then 'Ruan Carlos'
-        when '15' then 'Vitor Borba'
-        when '16' then 'Welinton Carmelo'
-    end as responsavel_operacional,
-    contato_do_cliente as contato_cliente,
-    organizadoracliente as organizadora_cliente,
-    case tipo
+select
+    case
+        when lista like 'receptora%' then null
+        else split_part(lista, '.', 2) || ' ' || split_part(lista, '.', 3)
+    end as semana,
+    'SP' as polo,
+    '2022' as ano,
+    case
+        when lista like 'receptora%' then null
+        else split_part(lista, '.', 1)
+    end as mes,
+    1 as quantidade,
+    upper(case tipo
         when '0' then 'Evento'
         when '1' then 'Evento Recorrente'
         when '2' then 'Casa de Evento'
@@ -196,40 +164,58 @@ select
         when '6' then 'Festival'
         when '7' then 'Carnaval'
         when '8' then 'Feiras/Exposições'
-    end as tipo,
-    id_ou_codigo_place as placeid,
-    local_do_evento,
+        else null
+    end) as tipo,
+    {{ normalize_null_values('organizadoracliente', '') }} as nome_do_responsavel,
+    {{ normalize_null_values('executivo', '') }} as comercial,
+    {{ normalize_null_values('organizadoracliente', '') }} as organizadora_cliente,
+    initcap(task_name) as evento,
+    case tipo_produto
+        when '0' then 'NET'
+        when '1' then 'ZIG'
+        else null
+    end as tipo_produto,
+    {{ normalize_null_values('tamanho_do_evento', '') }} as tamanho,
     case sla
-        when '0' then 'DENTRO'
-        when '1' then 'FORA'
+        when '0' then 'Dentro'
+        when '1' then 'Fora'
+        else null
     end as sla,
-    case solucao
+    upper(case solucao
         when '0' then 'Cashless'
         when '1' then 'Ficha'
         when '2' then 'Misto'
-    end as solucao,
-    case tamanho_do_evento
-        when '0' then 'P'
-        when '1' then 'M'
-        when '2' then 'G'
-        when '3' then 'MEGA'
-    end as tamanho,
-    timestamp 'epoch' + left(data_do_evento, 10)::int * interval '1 second' as data_do_evento,
-    timestamp 'epoch' + left(data_limite_para_expedicao, 10)::int * interval '1 second' as data_limite_para_expedicao,
-    timestamp 'epoch' + left(data_prevista_de_retorno, 10)::int * interval '1 second' as data_prevista_de_retorno,
-    case site_de_precarga
-        when '0' then true
-        when '1' then false
-        else false
-    end as site_precarga,
-    quantidade_de_consultores::int as qtd_consultores,
-    quantidade_de_supervisores::int as qtd_supervisores,
-    positivo_l200::int as qtdpositivo_l200,
-    pdv_motorola::int as qtd_pdv_motorola,
-    totem::int as qtd_totem,
-    pontos_de_tomada::int as qtd_tomada,
-    smart_pag_p2::int as qtd_smart_pag_p2,
-    carregadores_tipo_c::int as qtd_carregadores_tipo_c,
-    suporte_porta_copo::int as qtd_suporte_porta_copo
-*/
-from {{ ref('opr_int__planejamento') }}
+        else null
+    end) as solucao,
+    (timestamp 'epoch' + left(data_do_evento, 10)::int * interval '1 second')::date as data_do_evento,
+    null::date as data_fim_do_evento,
+    (timestamp 'epoch' + left(data_prevista_de_retorno, 10)::int * interval '1 second')::date as data_prevista_de_retorno,
+    {{ normalize_null_values('local_do_evento', '') }},
+    null::date as data_envio_pse,
+    null as horario_entrega_pse,
+    status,
+    {{ normalize_null_values('smart_getnet_n910', 'int') }},
+    {{ normalize_null_values('smart_pag_a930', 'int') }},
+    {{ normalize_null_values('smart_safra_a910', 'int') }},
+    pdv_motorola::float::int + pdv_p2_mini::float::int + pdv_sony::float::int as pdv,
+    {{ normalize_null_values('positivo_l200', 'int') }},
+    {{ normalize_null_values('moderninha_a50', 'int') }},
+    {{ normalize_null_values('totem', 'int') }},
+    null::int,
+    {{ normalize_null_values('carregadores_v8', 'int') }},
+    {{ normalize_null_values('cartoes_netpdv__padrao', 'int') }},
+    {{ normalize_null_values('cartao_zigpay__padrao', 'int') }},
+    cartao_netpdv__personalizado::float::int + cartao_zigpay__personalizado::float::int,
+    {{ normalize_null_values('bobinas', 'int') }},
+    {{ normalize_null_values('cordao_pdvmoderninha', 'int') }},
+    {{ normalize_null_values('capa__smart', 'int') }},
+    {{ normalize_null_values('power_bank', 'int') }},
+    {{ normalize_null_values('extensao', 'int') }},
+    {{ normalize_null_values('responsavel_operacional', '') }},
+    null,
+    {{ normalize_null_values('quantidade_de_supervisores', 'int') }},
+    {{ normalize_null_values('quantidade_de_consultores', 'int') }},
+    null,
+    id_ou_codigo_place
+from {{ ref('opr_dev__planejamento_pivot') }}
+where projeto = 'POLO SP'
