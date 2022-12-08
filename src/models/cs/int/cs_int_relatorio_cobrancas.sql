@@ -1,7 +1,5 @@
 {{
     config(
-        materialized="incremental",
-        unique_key="dbt_id",
         enabled=true
     )
 }}
