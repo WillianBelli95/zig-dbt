@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fin_acquirer_conciliation
+    description: TO DO
+    docs:
+      show: true
+    meta:
+      owner: dados
+      model_maturity: in prd
+    tests:
+      - expect_date_count_to_be_equal:
+          table_origin: fin_get_detalhe_cv
+          date_column_origin: dt_transacao
+          value_column_origin: valor_transacao
+          date_column_destination: integration_date
+          value_column_destination: integration_value
+          acquirer: getnet
+          days_count: 30

@@ -35,6 +35,11 @@ seeds:
       enabled: true
       schema: data
 
+tests:
+  default:
+    +store_failures: true
+    schema: dbt_tests
+
 models:
   default:
     +on_schema_change: 'append_new_columns'
