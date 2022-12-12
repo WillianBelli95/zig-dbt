@@ -105,7 +105,6 @@ select a.nsu as unique_id,
 	a.system_origin as zig_net,
     sum(a.amount)::float8 as value
 from cte_acquirer_trans as a
-join {{ ref('rfd_users') }} as u on a.userid = u.id
 left join cte_places as p on a.eventid = p.eventid
 group by 1,2,3,4,5,6,7,8,9,10,11
 order by 2
