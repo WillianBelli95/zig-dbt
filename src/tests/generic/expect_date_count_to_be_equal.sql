@@ -26,7 +26,8 @@ with cte_original as (
 		and {{ date_column_destination }} >= current_date - interval '{{ days_count }} days'
 	group by 1, 2
 )
-select *
+select {{ model }} as table origin,
+	*
 from cte_destination
 full outer join cte_original using("date")
 where 1=1
