@@ -10,8 +10,8 @@ with cte_table as (
     select *
         , row_number() over(partition by id order by py_timestamp desc) as rnk
     from {{source('spectrum','lnd_ckp_task')}}
-    where 1=1
-    {{ incremental_partition_where() }}
+    /*where 1=1
+    {{ incremental_partition_where() }}*/
 )
 select id
     , {{ normalize_null_values('custom_id', '') }} as custom_id
