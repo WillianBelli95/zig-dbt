@@ -14,6 +14,15 @@ with cte_table as (
     where 1=1
     {{ incremental_partition_where() }}
 )
-select *
+select
+    dms_id,
+    {{ normalize_null_values('codevento', 'int') }} as codevento,
+    {{ normalize_null_values('codcontrato', 'int') }} as codcontrato,
+    {{ normalize_null_values('codsessao', 'int') }} as codsessao,
+    sessao,
+    {{ normalize_null_values('datareferencia', 'date') }} as datareferencia,
+    situacaofechamento,
+    {{ normalize_null_values('datafechamentoevento', 'date') }} as datafechamentoevento,
+    dms_timestamp
 from cte_table
 where rnk = 1
