@@ -22,7 +22,7 @@ select
     sessao,
     {{ normalize_null_values('datareferencia', 'date') }} as datareferencia,
     situacaofechamento,
-    {{ normalize_null_values('datafechamentoevento', 'date') }} as datafechamentoevento,
+    {{ normalize_null_values('datafechamentoevento', 'datetime') }} as datafechamentoevento,
     dms_timestamp
 from cte_table
 where rnk = 1
