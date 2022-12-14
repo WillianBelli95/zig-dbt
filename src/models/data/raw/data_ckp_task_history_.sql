@@ -11,7 +11,7 @@ with cte_table as (
 		*,
 		row_number() over(partition by task_id order by py_timestamp desc) as rnk
 	from {{ source('spectrum', 'lnd_ckp_task_history')}}
-	--where task_id = '326geye'
+	--where task_id = '23t7gkq'
 )
 , cte_numbers as (
              select num from {{ ref('data_int__zero_to_n')}} where num < 150 
@@ -31,8 +31,9 @@ with cte_table as (
 		and rnk = 1
 		and cte_numbers.num < JSON_ARRAY_LENGTH(json_extract_path_text(json_status, 'status_history', true))
 )
-, cte_tabela_1 as (select *,
-	lead(total_time_since, 1) over(partition by task_id order by orderindex asc) as lead_1_total_time_since
+, cte_tabela_1 as (
+	select *,
+	lead(total_time_since, 1) over(partition by task_id order by total_time_since asc) as lead_1_total_time_since
 from cte_final
 )
 
