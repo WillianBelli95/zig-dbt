@@ -1,3 +1,5 @@
+
+
 with cte_acquirer_trans as (
     select tu.id
     , tu.date
