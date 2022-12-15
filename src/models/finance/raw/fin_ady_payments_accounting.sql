@@ -1,37 +1,30 @@
-{{
-    config(
-        materialized="table",        
-        tags=["concil"]
-    )
-}}
-
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_ady_payments_accounting' -%} 
 
 
-select *
+select 
 	company_account,
 	merchant_account,
 	psp_reference,
 	merchant_reference,
 	payment_method,
-	booking_date,
+	{{normalize_null_values('booking_date', 'datetime')}} as booking_date,
 	timezone,
 	main_currency,
-	main_amount,
+	{{normalize_null_values('main_amount',  'float')}} as main_amount,
 	record_type,
 	payment_currency,
-	received_pc,
-	authorised_pc,
-	captured_pc,
+	{{normalize_null_values('received_pc','float')}} as received_pc,
+	{{normalize_null_values('authorised_pc', 'float')}} as authorised_pc,
+	{{normalize_null_values('captured_pc',  'float')}} as captured_pc,
 	settlement_currency,
-	payable_sc,
-	commission_sc,
-	markup_sc,
-	scheme_fees_sc,
-	interchange_sc,
-	processing_fee_currency,
-	processing_fee_fc,
+	{{normalize_null_values('payable_sc', 'float')}} as payable_sc,
+	{{normalize_null_values('commission_sc', 'float')}} as commission_sc,
+	{{normalize_null_values('markup_sc', 'float')}} markup_sc,
+	{{normalize_null_values('scheme_fees_sc' ,'float')}} as scheme_fees_sc,
+	{{normalize_null_values('interchange_sc', 'float')}} as interchange_sc,
+	{{normalize_null_values('processing_fee_currency' , 'float')}} as processing_fee_currency,
+	{{normalize_null_values('processing_fee_fc' , 'float')}} as processing_fee_fc,
 	user_name,
 	payment_method_variant,
 	modification_merchant_reference,

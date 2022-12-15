@@ -1,11 +1,3 @@
-{{
-    config(
-        materialized="table",        
-        tags=["concil"]
-    )
-    
-}}
-
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_ady_received_payments' -%} 
 
@@ -15,10 +7,10 @@ SELECT
     psp_reference,
     merchant_reference,
     payment_method,
-    creation_date,
+    {{normalize_null_values('creation_date',  'datetime')}} as creation_date,
     timezone,
     currency,
-    amount,
+    {{normalize_null_values('amount' , 'float')}} as amount,
     "type",
     risk_scoring,
     shopper_interaction,
