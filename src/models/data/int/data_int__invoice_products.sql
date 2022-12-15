@@ -41,3 +41,4 @@ from cte_table_xml
 cross join cte_numbers
 where 1=1
 	and cte_numbers.num <= get_array_length(split_to_array(product_name, ','))
+	
