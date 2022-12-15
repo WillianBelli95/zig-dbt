@@ -31,3 +31,4 @@ sources:
       - name: lnd_lst_advance_principal
       - name: lnd_lst_cadastro_placeevento
       - name: lnd_lst_cadastro_cnpj
+      - name: lnd_xls_listagem_feiras_gl
