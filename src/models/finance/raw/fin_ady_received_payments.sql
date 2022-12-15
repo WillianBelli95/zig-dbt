@@ -4,6 +4,7 @@
         --unique_key="dbt_id",
         tags=["concil"]
     )
+    
 }}
 
 {%- set source_schema = 'spectrum' -%}
