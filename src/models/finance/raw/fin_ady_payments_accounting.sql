@@ -1,7 +1,6 @@
 {{
     config(
-        materialized="incremental",
-        --unique_key="dbt_id",
+        materialized="table",        
         tags=["concil"]
     )
 }}
@@ -38,4 +37,4 @@ select *
 	modification_merchant_reference,
 	report_name,
 	report_account
-from {{source('spectrum','lnd_ady_payments_accounting')}}
+from {{source(source_schema, source_table)}}

@@ -1,7 +1,6 @@
 {{
     config(
-        materialized="incremental",
-        --unique_key="dbt_id",
+        materialized="table",        
         tags=["concil"]
     )
     
@@ -54,4 +53,4 @@ SELECT
     acquirer_reference,
     payment_method_variant,
     raw_acquirer_response
-from {{source('spectrum','lnd_ady_received_payments')}}
+from {{source(source_schema, source_table)}}
