@@ -33,10 +33,12 @@ with cte_acquirer_trans as (
     join {{ ref('rfd_places') }} on rfd_organizations.id = rfd_places.organizationid
     join {{ ref('rfd_events') }} on rfd_places.id = rfd_events.placeid
     join {{ ref('rfd_place_configs') }} on rfd_place_configs.placeid = rfd_places.id
+    join {{ ref('rfd_countries') }} on rfd_countries.id = rfd_organizations.countryid
     where 1=1
         and not rfd_organizations.istest
         and not rfd_organizations.isdeleted
         and not rfd_places.isdeleted
+        and rfd_countries.name not in ('Brazil')
 )select
 	tu.nsu as unique_id,
     to_char(tu.date, 'YYYY-MM-DD')::date  as data,
