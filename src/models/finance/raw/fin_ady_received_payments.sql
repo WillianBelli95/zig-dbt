@@ -44,5 +44,6 @@ SELECT
     delivery_country,
     acquirer_reference,
     payment_method_variant,
-    raw_acquirer_response
+    raw_acquirer_response,
+    py_timestamp
 from {{source(source_schema, source_table)}}
