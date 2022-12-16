@@ -653,13 +653,113 @@ select
                 when acquirer_response = 'APPROVED' then True   
                 else False    
             end as fl_concil
-            , null --coalesce(dt_ref, '2022-01-01')::datetime as dms_timestamp    
+            , coalesce(py_timestamp, current_date)::datetime as py_timestamp    
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
     {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
+    {%- endif %}
+/*
+    union all
+
+    select  
+            finance.fin_ady_payments_accounting.psp_reference  as "id"
+            , merchant_account -- cod_ec
+            , authorisation_code -- cod_autorizacao
+            , acquirer_reference --nsu_adquirente
+            , finance.fin_ady_payments_accounting.psp_reference as nsu
+            , finance.fin_ady_payments_accounting.psp_reference as chave_concil      
+            , main_amount
+            , commission_sc + markup_sc + scheme_fees_sc + interchange_sc as total_comissao
+            , null --numero_parcelas  nao tivemos parcela ainda
+            , null --valor_parcela  nao tivemos parcela ainda
+            , null --cod_terminal online nao tem
+            , null --issuer_id
+            , null --shopper_pan 
+            , case payment_method_variant          	 
+                when 'visapremiumcredit' then 'Credit'
+                when 'visasuperpremiumcredit' then 'Credit'
+                when 'mccredit' then 'Credit'
+                when 'visacorporatecredit' then 'Credit'
+                when 'mcsuperpremiumdebit' then 'Debit'
+                when 'visastandarddebit' then 'Debit'
+                when 'visasuperpremiumdebit' then 'Debit'
+                when 'maestro' then 'Debit'
+                --when 'unknowncard' then ''
+                when 'visastandardcredit' then 'Credit'
+                when 'visacommercialpremiumdebit' then 'Debit'
+                when 'mcsuperpremiumcredit' then 'Credit'
+                when 'mcstandardcredit'then 'Credit'
+                when 'mcpremiumdebit' then 'Debit'
+                when 'elodebit' then 'Debit'
+                when 'mcstandarddebit' then 'Debit'
+                when 'visapremiumdebit' then 'Debit'
+                when 'electron' then 'Debit'
+                when 'visacommercialcredit' then 'Credit'
+                when 'amex' then 'Credit'
+                when 'elocredit' then 'Credit'
+                when 'visacommercialpremiumcredit' then 'Credit'
+                when 'visacommercialdebit' then 'Debit'
+                when 'mc' then 'Credit'
+                when 'mcpremiumcredit' then 'Credit'
+                when 'visa' then 'Credit'    	        	
+            end as Produto
+            , case payment_method
+                when 'maestro' then 'Mastercard'
+                when 'elo' then 'ELO'
+                when 'unknowncard' then 'Desconhecido'
+                when 'mc' then 'Mastercard'  
+                when 'visa' then 'Visa' 
+                when 'amex' then 'AMEX' 
+            end as Bandeira
+            , case record_type    
+                when 'Authorised' then ''
+                when 'SettledInInstallments' then ''
+                when 'SentForRefund' then ''
+                when 'Retried' then ''
+                when 'RefundedInstallment' then ''
+                when 'Error' then ''
+                when 'Received' then ''
+                when 'Cancelled' then ''
+                when 'AuthorisedPending' then ''
+                when 'SentForSettle' then ''
+                when 'OpenInstallment' then ''
+                when 'Refused' then ''
+                when 'Settled'then ''
+                when 'SettledInstallment'then ''
+                when 'RefundedInInstallments' then ''
+                Else 'Validar'
+            end::text as tipo_evento
+            , booking_date --dt_transacao
+            , null --dt_pagamento vem da settlement
+            , 'adyen' as acquirer        
+            ,'fin_ady_payments_accounting' as table_origin
+            , case record_type    
+                when 'Authorised' then False
+                when 'SettledInInstallments' then False
+                when 'SentForRefund' then False
+                when 'Retried' then False
+                when 'RefundedInstallment' then False
+                when 'Error' then False
+                when 'Received' then False
+                when 'Cancelled' then False
+                when 'AuthorisedPending' then False
+                when 'SentForSettle' then False
+                when 'OpenInstallment' then False
+                when 'Refused' then False
+                when 'Settled'then False
+                when 'SettledInstallment'then False
+                when 'RefundedInInstallments' then False
+                Else False
+            , coalesce(py_timestamp, current_date)::datetime as py_timestamp 
+    from {{ref('fin_ady_payments_accounting')}} 
+    {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
     {%- endif %}
+
+*/
+
 
 )
 select *

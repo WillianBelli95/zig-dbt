@@ -29,5 +29,6 @@ select
 	payment_method_variant,
 	modification_merchant_reference,
 	report_name,
-	report_account
+	report_account,
+	py_timestamp
 from {{source(source_schema, source_table)}}
