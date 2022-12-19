@@ -73,3 +73,4 @@ sources:
       - name: lnd_zig_recharge_rescue_requests
       - name: lnd_zig_relations
       - name: lnd_zig_card_register_error
+      - name: lnd_zig_event_activation_refunds
