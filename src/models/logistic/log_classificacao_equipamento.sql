@@ -24,7 +24,7 @@ with cte_full_category as (
 )
 , cte_category_rnk as (
 	select *
-		, row_number() over(partition by codigo order by py_timestamp asc) rnk
+		, row_number() over(partition by codigo order by py_timestamp desc) rnk
 	from cte_full_category
 	where codigo <> ''
 		and codigo <> '0'
