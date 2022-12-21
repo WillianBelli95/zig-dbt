@@ -660,7 +660,7 @@ select
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
     {%- endif %}
-/*
+
     union all
 
     select  
@@ -755,10 +755,10 @@ select
             , coalesce(py_timestamp, current_date)::datetime as py_timestamp 
     from {{ref('fin_ady_payments_accounting')}} 
     {%- if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_payments_accounting')
     {%- endif %}
 
-*/
+
 
 
 )
