@@ -664,10 +664,10 @@ select
     union all
 
     select  
-            finance.fin_ady_payments_accounting.psp_reference  as "id"
+            psp_reference  as "id"
             , merchant_account -- cod_ec
-            , authorisation_code -- cod_autorizacao
-            , acquirer_reference --nsu_adquirente
+            , null -- authorisation_code -- cod_autorizacao
+            , null --acquirer_reference --nsu_adquirente
             , finance.fin_ady_payments_accounting.psp_reference as nsu
             , finance.fin_ady_payments_accounting.psp_reference as chave_concil      
             , main_amount
