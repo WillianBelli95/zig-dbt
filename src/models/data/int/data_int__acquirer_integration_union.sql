@@ -664,10 +664,10 @@ select
     union all
 
     select  
-            finance.fin_ady_payments_accounting.psp_reference  as "id"
+            psp_reference  as "id"
             , merchant_account -- cod_ec
-            , authorisation_code -- cod_autorizacao
-            , acquirer_reference --nsu_adquirente
+            , null--authorisation_code -- cod_autorizacao
+            , null--acquirer_reference --nsu_adquirente
             , finance.fin_ady_payments_accounting.psp_reference as nsu
             , finance.fin_ady_payments_accounting.psp_reference as chave_concil      
             , main_amount
@@ -714,21 +714,21 @@ select
                 when 'amex' then 'AMEX' 
             end as Bandeira
             , case record_type    
-                when 'Authorised' then ''
-                when 'SettledInInstallments' then ''
-                when 'SentForRefund' then ''
-                when 'Retried' then ''
-                when 'RefundedInstallment' then ''
-                when 'Error' then ''
-                when 'Received' then ''
-                when 'Cancelled' then ''
-                when 'AuthorisedPending' then ''
-                when 'SentForSettle' then ''
-                when 'OpenInstallment' then ''
-                when 'Refused' then ''
-                when 'Settled'then ''
-                when 'SettledInstallment'then ''
-                when 'RefundedInInstallments' then ''
+                when 'Authorised' then 'Outros'
+                when 'SettledInInstallments' then 'Outros'
+                when 'SentForRefund' then 'Outros'
+                when 'Retried' then 'Outros'
+                when 'RefundedInstallment' then 'Outros'
+                when 'Error' then 'Outros'
+                when 'Received' then 'Outros'
+                when 'Cancelled' then 'Outros'
+                when 'AuthorisedPending' then 'Outros'
+                when 'SentForSettle' then 'Outros'
+                when 'OpenInstallment' then 'Outros'
+                when 'Refused' then 'Outros'
+                when 'Settled'then 'Outros'
+                when 'SettledInstallment'then 'Outros'
+                when 'RefundedInInstallments' then 'Outros'
                 Else 'Validar'
             end::text as tipo_evento
             , booking_date --dt_transacao
