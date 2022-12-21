@@ -755,7 +755,7 @@ select
                 end as fl_concil
             , coalesce(py_timestamp, current_date)::datetime as py_timestamp 
     from {{ref('fin_ady_payments_accounting')}} 
-    {%- if is_incremental() %}
+   {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_payments_accounting')
     {%- endif %}
 
