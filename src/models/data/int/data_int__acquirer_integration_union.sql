@@ -752,6 +752,7 @@ select
                 when 'SettledInstallment'then False
                 when 'RefundedInInstallments' then False
                 Else False
+                end as fl_concil
             , coalesce(py_timestamp, current_date)::datetime as py_timestamp 
     from {{ref('fin_ady_payments_accounting')}} 
     {%- if is_incremental() %}
