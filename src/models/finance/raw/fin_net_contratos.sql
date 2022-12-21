@@ -70,7 +70,6 @@ select dms_id
     , {{ normalize_null_values('DataUltimaAlteracaoProposta', 'datetime') }} as DataUltimaAlteracaoProposta
     , {{ normalize_null_values('DataContratoAssinadoBackoffice', 'datetime') }} as DataContratoAssinadoBackoffice
     , {{ normalize_null_values('Polo', '') }} as polo
-    , codmoeda
     , dms_timestamp
 from cte_table
 where rnk = 1
