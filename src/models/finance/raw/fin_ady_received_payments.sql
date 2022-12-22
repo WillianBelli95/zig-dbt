@@ -1,5 +1,26 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='psp_reference'
+    )
+}}
+
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_ady_received_payments' -%} 
+{%- set source_table = 'lnd_ady_received_payments' -%}
+
+with cte_table as (
+    select
+        *,
+        row_number() over(partition by psp_reference order by py_timestamp desc) as rnk
+    from {{source(source_schema, source_table)}}
+    where 1=1
+    {% if is_incremental() %}
+        and partition_0::int = date_part('year', current_date)
+        and partition_1::int = date_part('month', current_date)
+        and partition_2::int = date_part('day', current_date)
+        and py_timestamp >= (select max(py_timestamp) from {{ this }})
+    {% endif %}
+)
 
 SELECT 
     company_account,
@@ -46,4 +67,6 @@ SELECT
     payment_method_variant,
     raw_acquirer_response,
     py_timestamp
-from {{source(source_schema, source_table)}}
+from cte_table
+where 1=1
+    and rnk = 1
