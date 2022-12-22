@@ -538,10 +538,11 @@ select
         , True as fl_concil
         , min(dms_timestamp::datetime)     
     from {{ref('fin_safra_cv')}}
-    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+    where 1=1
     {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_safra_cv')
     {%- endif %}
+    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
 
     	union all
 
@@ -583,11 +584,12 @@ select
         , 'fin_safra_aj' as table_origin
         , False as fl_concil
         , min(dms_timestamp::datetime)     
-    from {{ref('fin_safra_aj')}}
-    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+    from {{ref('fin_safra_aj')}}    
+    where 1=1
     {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_safra_aj')
     {%- endif %}
+    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
 
         union all
 
@@ -657,6 +659,7 @@ select
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
+    where 1=1
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
     {%- endif %}
@@ -755,6 +758,7 @@ select
                 end as fl_concil
             , coalesce(py_timestamp, current_date)::datetime as py_timestamp 
     from {{ref('fin_ady_payments_accounting')}} 
+    where 1=1
    {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_payments_accounting')
     {%- endif %}
