@@ -1,0 +1,12 @@
+employee_id,employee_name,job_title_name,team_name,date,week_day,work_day,holiday,first_reg,second_reg,third_reg,forth_reg,extra_hour_1,extra_hour_2,shift_time,interval_time,credit_time,debit_time,motive,rnk
+"2404295",Murilo Peres de Almeida,Consultor de CS Pleno I,Customer Experience,"Qui, 08/12/2022",Qui,Não,Sim,08:11,13:06,14:08,20:07,01:00,07:48,08:48,01:02,07:48,00:00,Abono / Feriado - Manual,0
+"2404296",Paulo Henrique Marques Rodrigues,Analista de Prevenção a Fraude,Produtos Financeiros,"Qui, 08/12/2022",Qui,Não,Sim,13:21,18:08,,,01:00,03:47,04:47,00:00,03:47,00:00,Abono / Feriado - Manual,0
+"2039767",Murilo Matos Dantas,Coordenador de CS Pleno I,Customer Experience,"Qui, 08/12/2022",Qui,Não,Sim,14:28,18:00,18:39,22:48,01:00,06:41,07:41,00:39,06:41,00:00,Abono / Feriado - Manual,0
+"2039889",Ramon Vitor Falcão,Analista de Recursos Humanos Junior III,Recursos Humanos,"Qui, 08/12/2022",Qui,Não,Sim,08:01,18:12,,,01:00,07:48,08:48,00:00,07:48,00:00,Abono / Feriado - Manual,0
+"2352905",Lincon Junqueira Santana Rego,Coordenador Operacional Senior I,Operações,"Qui, 08/12/2022",Qui,Não,Sim,07:34,11:47,13:03,19:19,01:00,07:48,08:48,01:16,07:48,00:00,Abono / Feriado - Manual,0
+"2039759",Marcos Candido Junior,Consultor de CS Pleno I,Customer Experience,"Qui, 08/12/2022",Qui,Não,Sim,09:07,13:56,15:35,18:43,01:00,06:57,07:57,01:39,06:57,00:00,Abono / Feriado - Manual,0
+"2039768",Noemia Saionara Nascimento Silva,Coordenador Operacional Junior III,Operações,"Qui, 08/12/2022",Qui,Não,Sim,09:30,11:30,,,01:00,01:00,02:00,00:00,01:00,00:00,Abono / Feriado - Manual,0
+"2047313",Tassyanne Fátima Chagas da Silva,Consultor de CS Junior III,Customer Experience,"Qui, 08/12/2022",Qui,Não,Sim,08:00,13:38,,,01:00,04:38,05:38,00:00,04:38,00:00,Abono / Feriado - Manual,0
+"2039776",Thiago Perazzo,Coordenador Operacional Senior III,Operações,"Qui, 08/12/2022",Qui,Não,Sim,08:31,12:00,13:00,00:33,01:00,07:48,08:48,01:00,07:48,00:00,Abono / Feriado - Manual,0
+"2039738",Guilherme Andrade Cavalcante,Consultor de CS Junior III,Customer Experience,"Qui, 08/12/2022",Qui,Não,Sim,11:03,14:08,15:01,19:45,01:00,06:49,07:49,00:53,06:49,00:00,Abono / Feriado - Manual,0
+"2609862",Felipe Silva Costa,Coordenador Operacional Junior III,Operações,"Qui, 08/12/2022",Qui,Não,Sim,09:00,11:25,12:25,18:45,01:00,07:45,08:45,01:00,08:45,00:00,Abono / Feriado - Manual,0

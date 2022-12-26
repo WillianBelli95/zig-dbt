@@ -9,15 +9,15 @@
 with cte_table as (
     select
         *,
-        row_number() over(partition by carimbo_de_datahora order by 1) as rnk
+        row_number() over(partition by carimbo_de_datahora order by (partition_0 || '-' || partition_1 || '-' || partition_2)::date desc) as rnk
     from {{ source('spectrum', 'lnd_gdr_xls_csat') }}
     where 1=1
     {{ incremental_partition_where() }}
 )
 select
-    md5(carimbo_de_datahora || place_id) as dbt_id,
+    md5(carimbo_de_datahora || replace(place_id, chr(10), '')) as dbt_id,
     carimbo_de_datahora::datetime as carimbo_de_datahora,
-    place_id,
+    replace(place_id, chr(10), '') as place_id,
     qual_o_nome_do_estabelecimento_ao_qual_voce_esta_atuando,
     qual_a_regional,
     qual_o_seu_nome_opcional,
@@ -36,4 +36,4 @@ select
     nuvem_positiva,
     nuvem_oportunidades
 from cte_table
---where rnk = 1
+where rnk = 1
