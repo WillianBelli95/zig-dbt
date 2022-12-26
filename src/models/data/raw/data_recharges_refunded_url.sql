@@ -2,7 +2,7 @@ select distinct
 	  upper(rfd_places."name") as name
 	, placelogo
 	, (rfd_recharge_rescue_operations.createdat::date - interval '3 hours')::date as data
-	, 'www.reembolsoaqui.com.br/' || rfd_recharge_rescue_operations.slug as site 
+	, 'http://www.reembolsoaqui.com.br/' || rfd_recharge_rescue_operations.slug as site 
 ---	, rfd_recharge_rescue_operations.isdeleted
 	, rfd_recharge_rescue_operations.rechargesince::date - interval '3 hours' as rechargesince
 	, rfd_recharge_rescue_operations.rechargeuntil::date - interval '3 hours' as rechargeuntil
