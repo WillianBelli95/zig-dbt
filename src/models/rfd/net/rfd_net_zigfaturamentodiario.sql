@@ -22,17 +22,18 @@ with cte_table as (
         , numtaxasistema::float::int as numtaxasistema
         , intcodigocliente::int as intcodigocliente
         , historicoenvio_id::int as historicoenvio_id
-        , dtmvencimentotaxa::datetime as dtmvencimentotaxa
+        , {{normalize_null_values('dtmvencimentotaxa', 'datetime')}} as dtmvencimentotaxa
         , tnycategoriadados::float::int as tnycategoriadados
-        , tnyformapagamento::float::int as tnyformapagamento
+        , {{normalize_null_values('tnyformapagamento', 'float'))}}::int as tnyformapagamento
         , vchformapagamento
         , numtaxaantecipacao::float::int as numtaxaantecipacao
+        , {{normalize_null_values('tnytipoadquirencia', 'float'))}}::int as tnytipoadquirencia
         , tnytipoadquirencia::float::int as tnytipoadquirencia
         , vchtipoadquirencia
         , vchtipoequipamento
         , case considerafaturamento when 'True' then true else false end as considerafaturamento
         , numtaxaformapagamento::float::int as numtaxaformapagamento
-        , tnytipoformapagamento::float::int as tnytipoformapagamento
+        , {{normalize_null_values('tnytipoformapagamento', 'float'))}}::int
         , zigfaturamentodiario_id::int as zigfaturamentodiario_id
         , py_timestamp
         , rank() over(partition by "py_timestamp") as rnk
