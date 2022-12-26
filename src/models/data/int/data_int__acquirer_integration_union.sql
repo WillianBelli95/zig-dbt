@@ -716,7 +716,7 @@ select
                 when 'visa' then 'Visa' 
                 when 'amex' then 'AMEX' 
             end as Bandeira
-            , case record_type    
+            , record_type /* case record_type    
                 when 'Authorised' then 'Outros'
                 when 'SettledInInstallments' then 'Outros'
                 when 'SentForRefund' then 'Outros'
@@ -732,8 +732,8 @@ select
                 when 'Settled'then 'Outros'
                 when 'SettledInstallment'then 'Outros'
                 when 'RefundedInInstallments' then 'Outros'
-                Else 'Validar'
-            end::text as tipo_evento
+                Else 'Validar' 
+            end::text as tipo_evento' */
             , booking_date --dt_transacao
             , null --dt_pagamento vem da settlement
             , 'adyen' as acquirer        

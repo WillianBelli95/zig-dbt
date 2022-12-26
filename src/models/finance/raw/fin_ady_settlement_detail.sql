@@ -21,7 +21,6 @@ with cte_table as (
         and py_timestamp >= (select max(py_timestamp) from {{ this }})
     {% endif %}
 )
-
 select 
         company_account,
         merchant_account,
@@ -60,7 +59,8 @@ select
         booking_type,
         report_name,
         report_account,
-        py_timestamp,
+        py_timestamp
 from cte_table
 where 1 = 1 
 	and rnk = 1
+    and merchant_reference  not like '%Pay%'

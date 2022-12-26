@@ -66,6 +66,8 @@ SELECT
     acquirer_reference,
     payment_method_variant,
     raw_acquirer_response,
+    report_name,
+	report_account,
     py_timestamp
 from cte_table
 where 1=1
