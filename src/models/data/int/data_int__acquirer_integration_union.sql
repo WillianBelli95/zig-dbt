@@ -659,7 +659,7 @@ select
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
-    join {{ref('finance.fin_ady_payments_accounting')}}
+    join {{ref('fin_ady_payments_accounting')}}
         on fin_ady_received_payments.psp_reference  = finance.fin_ady_payments_accounting.psp_reference
     where 1=1
     {%- if is_incremental() %}
