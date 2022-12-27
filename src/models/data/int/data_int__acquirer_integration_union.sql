@@ -595,19 +595,19 @@ select
 
      select  
             finance.fin_ady_received_payments.psp_reference  as "id"
-            , merchant_account -- cod_ec
-            , authorisation_code -- cod_autorizacao
-            , acquirer_reference --nsu_adquirente
+            , finance.fin_ady_received_payments.merchant_account -- cod_ec
+            , finance.fin_ady_received_payments.authorisation_code -- cod_autorizacao
+            , finance.fin_ady_received_payments.acquirer_reference --nsu_adquirente
             , finance.fin_ady_received_payments.psp_reference as nsu
             , finance.fin_ady_received_payments.psp_reference as chave_concil      
-            , amount
+            , finance.fin_ady_received_payments.amount
             , cte_ady_comission_resume.total_comissao 
             , null --numero_parcelas  nao tivemos parcela ainda
             , null --valor_parcela  nao tivemos parcela ainda
             , null --cod_terminal online nao tem
-            , issuer_id
-            , shopper_pan 
-            , case payment_method_variant          	 
+            , finance.fin_ady_received_payments.issuer_id
+            , finance.fin_ady_received_payments.shopper_pan 
+            , case finance.fin_ady_received_payments.payment_method_variant          	 
                 when 'visapremiumcredit' then 'Credit'
                 when 'visasuperpremiumcredit' then 'Credit'
                 when 'mccredit' then 'Credit'
@@ -635,7 +635,7 @@ select
                 when 'mcpremiumcredit' then 'Credit'
                 when 'visa' then 'Credit'    	        	
             end as Produto
-            , case payment_method
+            , case finance.fin_ady_received_payments.payment_method
                 when 'maestro' then 'Mastercard'
                 when 'elo' then 'ELO'
                 when 'unknowncard' then 'Desconhecido'
@@ -643,7 +643,7 @@ select
                 when 'visa' then 'Visa' 
                 when 'amex' then 'AMEX' 
             end as Bandeira
-            , case acquirer_response       	
+            , case finance.fin_ady_received_payments.acquirer_response       	
                 when 'APPROVED' then 'Venda'  
                 else 'Outros status negada-cancelada' 
             end::text as tipo_evento
@@ -652,10 +652,10 @@ select
             , 'adyen' as acquirer        
             ,'fin_ady_received_payments' as table_origin
             , case 
-                when acquirer_response = 'APPROVED' then True   
+                when finance.fin_ady_received_payments.acquirer_response = 'APPROVED' then True   
                 else False    
             end as fl_concil
-            , coalesce(py_timestamp, current_date)::datetime as py_timestamp    
+            , coalesce(finance.fin_ady_received_payments.py_timestamp, current_date)::datetime as py_timestamp    
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
