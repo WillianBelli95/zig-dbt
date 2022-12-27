@@ -1,7 +1,8 @@
 
 select 
 		distinct
-	     upper(rfd_places."name") as name
+	     upper(rfd_places."name") as estabelecimento
+		, upper(rfd_events.name) as evento
     	, placelogo
     	, max(rfd_events.beginat::date - interval '3 hours')::date as data
     	, 'http://www.reembolsoaqui.com.br/' || rfd_recharge_rescue_operations.slug as site 
@@ -34,6 +35,7 @@ on
 where 1 = 1
 
 group by rfd_places.name, 
+		rfd_events.name,
         placelogo,
         slug,
         rechargesince,
