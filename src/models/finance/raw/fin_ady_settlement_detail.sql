@@ -42,25 +42,13 @@ select
         {{normalize_null_values('markup_nc',  'float')}} as markup_nc,
         {{normalize_null_values('scheme_fees_nc',  'float')}} as scheme_fees_nc,
         {{normalize_null_values('interchange_nc',  'float')}} as interchange_nc,
-        advanced_nc,
-        advancement_code,
-        advancement_batch,
-        batch_number,
-        acquirer,
-        modification_merchant_reference,
         payment_method_variant,
-        booking_date,
-        booking_date_timezone,
-        additionaltype,
-        installments,
-        issuer_country,
-        shopper_country,
-        merchant_order_reference,
-        booking_type,
+        modification_merchant_reference,
+        batch_number,       
         report_name,
         report_account,
-        py_timestamp
-from cte_table
+        py_timestamp   
+from cte_table 
 where 1 = 1 
 	and rnk = 1
     and merchant_reference  not like '%Pay%'

@@ -13,7 +13,7 @@
 with cte_table as (
     select
         *,
-        row_number() over(partition by psp_reference order by py_timestamp desc) as rnk
+        rank() over(partition by psp_reference order by py_timestamp desc) as rnk
     from {{source(source_schema, source_table)}}
     where 1=1
     {% if is_incremental() %}
