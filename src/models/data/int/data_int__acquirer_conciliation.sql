@@ -154,6 +154,6 @@ from cte_transaction
 full outer join cte_integration
 	on cte_transaction.nsu = cte_integration.nsu
 	and ( 
-		cte_transaction."date" >= cte_integration.dt_transacao - interval '7 days'
-		and cte_transaction."date" <= cte_integration.dt_transacao + interval '7 days'
-	) -- solicitacao Patricia Silva alteracao de 1 day para 7 days -- 01/11/2022
+		cte_transaction."date" >= cte_integration.dt_transacao - interval '20 days'
+		and cte_transaction."date" <= cte_integration.dt_transacao + interval '20 days'
+	) -- solicitacao Patricia Silva alteracao de 1 day para 7 days 01/11/2022 -- Patricia Silva alteracao de 7 day para 20 days 27/12/2022

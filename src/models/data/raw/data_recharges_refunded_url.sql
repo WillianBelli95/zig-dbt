@@ -6,7 +6,7 @@ select
     	, placelogo
     	, max(rfd_events.beginat::date - interval '3 hours')::date as data
     	, 'http://www.reembolsoaqui.com.br/' || rfd_recharge_rescue_operations.slug as site 
----	    , rfd_recharge_rescue_operations.isdeleted
+	    , rfd_recharge_rescue_operations.isdeleted as isdeleted
     	, rfd_recharge_rescue_operations.rechargesince::date - interval '3 hours' as rechargesince
     	, rfd_recharge_rescue_operations.rechargeuntil::date - interval '3 hours' as rechargeuntil
     	, rfd_recharge_rescue_operations.requestsince::date  - interval '3 hours' as requestsince
@@ -33,6 +33,8 @@ on
 		rfd_events.placeid = rfd_places.id 	
 
 where 1 = 1
+and 
+	rfd_recharge_rescue_operations.isdeleted = 'false'
 
 group by rfd_places.name, 
 		rfd_events.name,
@@ -42,7 +44,7 @@ group by rfd_places.name,
         rechargeuntil,
         requestsince,
         requestuntil,
-        termsofservice
-    
+        termsofservice,
+		rfd_recharge_rescue_operations.isdeleted
 
 order by requestuntil desc

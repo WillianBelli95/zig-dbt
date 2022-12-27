@@ -33,7 +33,7 @@ select
 	payment_method,
 	{{normalize_null_values('booking_date', 'datetime')}} as booking_date,
 	timezone,
-	payout_date,
+	{{normalize_null_values('payout_date', 'datetime')}} as payout_date,
 	main_currency,
 	{{normalize_null_values('main_amount',  'float')}} as main_amount,
 	record_type,
