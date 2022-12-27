@@ -648,7 +648,7 @@ select
                 else 'Outros status negada-cancelada' 
             end::text as tipo_evento
             , creation_date --dt_transacao
-            , null --dt_pagamento vem da settlement
+            , finance.fin_ady_payments_accounting.payout_date --dt_pagamento vem da settlement
             , 'adyen' as acquirer        
             ,'fin_ady_received_payments' as table_origin
             , case 
@@ -659,6 +659,8 @@ select
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
+    join finance.fin_ady_payments_accounting
+        on fin_ady_received_payments.psp_reference  = finance.fin_ady_payments_accounting.psp_reference
     where 1=1
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
