@@ -28,7 +28,6 @@ with cte_table as (
         , vchformapagamento
         , numtaxaantecipacao::float::int as numtaxaantecipacao
         , {{normalize_null_values('tnytipoadquirencia', 'float')}}::int as tnytipoadquirencia
-        , tnytipoadquirencia::float::int as tnytipoadquirencia
         , vchtipoadquirencia
         , vchtipoequipamento
         , case considerafaturamento when 'True' then true else false end as considerafaturamento
