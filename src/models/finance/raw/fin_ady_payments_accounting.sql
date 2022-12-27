@@ -41,7 +41,7 @@ select
 	{{normalize_null_values('received_pc','float')}} as received_pc,
 	{{normalize_null_values('authorised_pc', 'float')}} as authorised_pc,
 	{{normalize_null_values('captured_pc',  'float')}} as captured_pc,
-	settlement_currency
+	settlement_currency,
 	{{normalize_null_values('payable_sc', 'float')}} as payable_sc,
 	{{normalize_null_values('commission_sc', 'float')}} as commission_sc,
 	{{normalize_null_values('markup_sc', 'float')}} markup_sc,
