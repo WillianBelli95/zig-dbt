@@ -37,7 +37,7 @@ select id
     , updatedat
     , updatedby
     , "name"
-    , contextid
+    , contextid as placeid
     , dms_timestamp
 {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
     , coalesce(op, 'I') as op
