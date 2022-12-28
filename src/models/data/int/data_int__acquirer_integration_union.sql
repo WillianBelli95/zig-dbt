@@ -655,7 +655,7 @@ select
                 when finance.fin_ady_received_payments.acquirer_response = 'APPROVED' then True   
                 else False    
             end as fl_concil
-            , coalesce(finance.fin_ady_received_payments.py_timestamp, current_date)::datetime as py_timestamp    
+            , coalesce(fin_ady_received_payments.py_timestamp, current_date)::datetime as py_timestamp    
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
@@ -663,7 +663,7 @@ select
         on fin_ady_received_payments.psp_reference  = finance.fin_ady_payments_accounting.psp_reference
     where 1=1
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
+        and fin_ady_received_payments.py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
     {%- endif %}
 
     union all
@@ -764,10 +764,6 @@ select
    {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_payments_accounting')
     {%- endif %}
-
-
-
-
 )
 select *
     , {{ dbt_id }} as dbt_id
