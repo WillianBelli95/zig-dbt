@@ -67,17 +67,11 @@ with cte_table_inicial as (
 )         
 , cte_final as (
     SELECT
-        case when SUM(FLOOR(COALESCE(
-            result_final.value *
-            (rfd_transaction_products.value * rfd_transaction_products.count - rfd_transaction_products.discountvalue) /
-            (SELECT sum(value) FROM {{ref('rfd_buyer_payments')}} where result_final.transactionid = rfd_buyer_payments.transactionid and result_final.placeid = rfd_buyer_payments.placeid AND NOT rfd_buyer_payments.isRelativeToTip)
-        , 0))::float) = 0 then null
-        else
         SUM(FLOOR(COALESCE(
             result_final.value *
             (rfd_transaction_products.value * rfd_transaction_products.count - rfd_transaction_products.discountvalue) /
-            (SELECT sum(value) FROM {{ref('rfd_buyer_payments')}} where result_final.transactionid = rfd_buyer_payments.transactionid and result_final.placeid = rfd_buyer_payments.placeid AND NOT rfd_buyer_payments.isRelativeToTip)
-        , 0))::float)/100 end as bonusValue,
+            NULLIF((SELECT sum(value) FROM {{ref('rfd_buyer_payments')}} where result_final.transactionid = rfd_buyer_payments.transactionid and result_final.placeid = rfd_buyer_payments.placeid AND NOT rfd_buyer_payments.isRelativeToTip),0)
+        , 0))::float)/100 as bonusValue,
         rfd_transaction_products.count as quantidade,
         users,
         cpf,
