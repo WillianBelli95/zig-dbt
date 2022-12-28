@@ -44,7 +44,7 @@ select    fin_acquirer_conciliation.transaction_date as datetime
             else '0' end as bandeira_id
 from {{ref('fin_acquirer_conciliation')}}  
 where fin_acquirer_conciliation.transaction_date::date >= '2022-01-01'
-        and fin_acquirer_conciliation.acquirer not in ('aarin')
+        and fin_acquirer_conciliation.acquirer not in ('aarin', 'adyen')
         and fin_acquirer_conciliation.transaction_value > 0
         and fin_acquirer_conciliation.status not in ('Não conciliado adquirente')
 order by 1,2,3,5
