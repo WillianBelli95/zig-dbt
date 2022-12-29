@@ -9,14 +9,14 @@
 with cte_table as (
     select
         *,
-        row_number() over(partition by carimbo_de_datahora order by (partition_0 || '-' || partition_1 || '-' || partition_2)::date desc) as rnk
+        row_number() over(partition by carimbo_de_datahora order by py_timestamp desc) as rnk
     from {{ source('spectrum', 'lnd_gdr_xlsx_nps') }}
     where 1=1
     {{ incremental_partition_where() }}
 )
 select
     md5(carimbo_de_datahora || replace(place_id, chr(10), '')) as dbt_id,
-    carimbo_de_datahora::datetime as carimbo_de_datahora,
+    carimbo_de_datahora as carimbo_de_datahora,
     qual_o_seu_nome_opcional,
     qual_o_nome_do_estabelecimento,
     replace(place_id, chr(10), '') as place_id,
@@ -31,3 +31,4 @@ select
     nuvem_negativa
 from cte_table
 where rnk = 1
+
