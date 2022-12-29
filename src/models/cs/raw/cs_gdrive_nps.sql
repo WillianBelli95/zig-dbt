@@ -6,17 +6,30 @@
     )
 }}
 
+{%set dbt_id = "md5(carimbo_de_datahora || replace(place_id, chr(10), ''))"%}
+
 with cte_table as (
     select
         *,
-        row_number() over(partition by carimbo_de_datahora, place_id order by py_timestamp desc) as rnk
+        {{dbt_id}} as dbt_id,
+        row_number() over(partition by {{dbt_id}} order by py_timestamp desc) as rnk
     from {{ source('spectrum', 'lnd_gdr_xlsx_nps') }}
     where 1=1
     {{ incremental_partition_where() }}
 )
+, datetime_normalizing as (
 select
-    md5(carimbo_de_datahora || replace(place_id, chr(10), '')) as dbt_id,
-    carimbo_de_datahora  as carimbo_de_datahora,
+    dbt_id,
+    split_part(carimbo_de_datahora,' ', 1) as "carimbo_data",
+    split_part(carimbo_de_datahora,' ', 2) as "carimbo_hora"
+from cte_table
+) 
+select
+    cte_table.dbt_id,
+--	datetime_normalizing.carimbo_data,
+--  datetime_normalizing.carimbo_hora,
+    (right('20' || split_part(trim(datetime_normalizing.carimbo_data), '/', 3), 4) || '-' || right('0' || split_part(trim(datetime_normalizing.carimbo_data), '/', 2), 2) || '-' || right('0' || split_part(trim(datetime_normalizing.carimbo_data), '/', 1), 2) || ' ' || datetime_normalizing.carimbo_hora)::datetime as carimbo_de_datahora, 
+--  carimbo_de_datahora as carimbo_de_datahora_original,
     qual_o_seu_nome_opcional,
     qual_o_nome_do_estabelecimento,
     replace(place_id, chr(10), '') as place_id,
@@ -30,5 +43,6 @@ select
     nuvem_positiva,
     nuvem_negativa
 from cte_table
+join datetime_normalizing on cte_table.dbt_id = datetime_normalizing.dbt_id
 where rnk = 1
 
