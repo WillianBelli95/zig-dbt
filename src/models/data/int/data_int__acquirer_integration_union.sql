@@ -659,8 +659,9 @@ select
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
-    join {{ref('fin_ady_payments_accounting')}}
+    left join {{ref('fin_ady_payments_accounting')}}
         on fin_ady_received_payments.psp_reference  = finance.fin_ady_payments_accounting.psp_reference
+        and finance.fin_ady_payments_accounting.payout_date is not null
     where 1=1
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
