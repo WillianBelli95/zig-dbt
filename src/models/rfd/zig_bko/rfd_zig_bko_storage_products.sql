@@ -1,7 +1,7 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="id",
+		unique_key="dbt_id",
         post_hook="delete from {{this}} where op = 'D'"
 	)
 }}
