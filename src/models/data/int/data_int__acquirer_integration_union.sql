@@ -604,7 +604,7 @@ select
             , cte_ady_comission_resume.total_comissao 
             , null --numero_parcelas  nao tivemos parcela ainda
             , null --valor_parcela  nao tivemos parcela ainda
-            , null --cod_terminal online nao tem
+            , finance.fin_ady_payments_accounting.unique_terminal_id --cod_terminal online nao tem
             , finance.fin_ady_received_payments.issuer_id
             , finance.fin_ady_received_payments.shopper_pan 
             , case finance.fin_ady_received_payments.payment_method_variant          	 
@@ -680,7 +680,7 @@ select
             , commission_sc + markup_sc + scheme_fees_sc + interchange_sc as total_comissao
             , null --numero_parcelas  nao tivemos parcela ainda
             , null --valor_parcela  nao tivemos parcela ainda
-            , null --cod_terminal online nao tem
+            , unique_terminal_id --cod_terminal online nao tem
             , null --issuer_id
             , null --shopper_pan 
             , case payment_method_variant          	 
