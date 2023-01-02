@@ -6,3 +6,4 @@ sources:
       - name: lnd_gcp_places_geolocation
       - name: lnd_gcp_users_geolocation
       - name: lnd_gdr_xls_csat
+      - name: lnd_gdr_xlsx_nps
