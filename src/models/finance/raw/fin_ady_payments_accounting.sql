@@ -62,6 +62,7 @@ select
 	advancement_batch,
 	booking_type,
 	"advancement_fee_%" as advancement_fee ,
+	unique_terminal_id
 	report_name,
 	report_account,
 	py_timestamp
