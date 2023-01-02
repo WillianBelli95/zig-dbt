@@ -33,7 +33,7 @@ select
     id
     , createdAt
     , createdBy
-    , isDeleted
+    , case isDeleted when 'true' then true else false end as isDeleted
     , updatedAt
     , updatedBy
     , date
