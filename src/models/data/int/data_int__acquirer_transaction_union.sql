@@ -41,7 +41,7 @@ left join {{ ref('rfd_events') }}
 on zig_int__acquirer_transaction_infos.eventid = rfd_events.id
 where 1=1
 {% if is_incremental() %}
-    and zig_int__acquirer_transaction_infos.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
+    and zig_int__acquirer_transaction_infos.dms_timestamp > coalesce((select max(dms_timestamp) from {{ this }} where system_origin = 'zig'), '1900-01-01'::datetime)
 {% endif %}
 
 union all
@@ -103,7 +103,7 @@ select dbt_id as id
 from {{ ref('fin_net_conferencia_adquirencia') }}
 where 1=1
 {% if is_incremental() %}
-    and dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'net') 
+    and dms_timestamp > coalesce((select max(dms_timestamp) from {{ this }} where system_origin = 'net'), '1900-01-01'::datetime)
 {% endif %}
 
 union all
@@ -146,7 +146,7 @@ where 1=1
     and rfd_pix_payments.isdeleted = false
     and rfd_pix_charges.paid = true
 {% if is_incremental() %}
-    and rfd_pix_payments.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig_pix') 
+    and rfd_pix_payments.dms_timestamp > coalesce((select max(dms_timestamp) from {{ this }} where system_origin = 'zig_pix'), '1900-01-01'::datetime)
 {% endif %}
 
 
