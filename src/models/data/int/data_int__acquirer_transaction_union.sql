@@ -136,7 +136,7 @@ select
     , null as isclientec
     , null as "operacao"
     , rfd_pix_payments.dms_timestamp::datetime
-    , 'zig' as system_origin
+    , 'zig_pix' as system_origin
 from {{ ref('rfd_pix_payments') }}
 join {{ ref('rfd_pix_charges') }} 
     on rfd_pix_payments.pixchargeid  = rfd_pix_charges.id
@@ -146,7 +146,7 @@ where 1=1
     and rfd_pix_payments.isdeleted = false
     and rfd_pix_charges.paid = true
 {% if is_incremental() %}
-    and rfd_pix_payments.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
+    and rfd_pix_payments.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig_pix') 
 {% endif %}
 
 

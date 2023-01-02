@@ -1,6 +1,6 @@
 {%- macro incremental_partition_where() -%}
 {% if is_incremental() -%}
-    {% if get_exec_hour() == 19 -%}
+    {% if get_exec_hour() == 5 -%}
         and ((
                 partition_0::int = date_part(year, current_date)
                 and partition_1::int = date_part(month, current_date)

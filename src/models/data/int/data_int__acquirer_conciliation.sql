@@ -38,7 +38,7 @@ cte_integration as (
 			when system_origin = 'net' then terminal_fisico					
 			else terminal_serial_number --Zig o terminal_fisico é null
 			end as terminal_serial_number,
-		system_origin, 
+		replace(system_origin, '_pix', '') as system_origin -- removendo tag de pix de diferenciação da transaction_union. por Diogo Kamikoga 02/01/23, 
 		nsu, 
 		"date"::date as "date", 
 		"date" as date_original, 
