@@ -51,7 +51,7 @@ select
 	, {{ normalize_null_values('datahoraadquirente', 'datetime') }} as datahoraadquirente
 	, formapagamento
 	, {{ normalize_null_values('valor', 'float') }} as valor
-	, adquirente
+	, {{ normalize_null_values('valorbonus','float') }} as valorbonus
 	, nsu
 	, codigoautorizacao
 	, transacaoadquirente
