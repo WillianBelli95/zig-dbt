@@ -1,7 +1,8 @@
 {{
     config(
         materialized='incremental',
-        unique_key='psp_reference'
+        unique_key='psp_reference',
+		tags=["concil"]
     )
 }}
 
