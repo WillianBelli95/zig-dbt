@@ -78,7 +78,7 @@ select dbt_id as id
     , terminalfisico as terminal_fisico
     , documento as document
     , null as card_holder_name
-    , valor as amount
+    , (valor - valorbonus) as amount
     , false is_error
     , case 
     	when formapagamento = 'CARTAO DEBITO' then 'Debit'
