@@ -15,9 +15,7 @@ with cte_table as (
         , rank() over(partition by "datareferencia" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_conferencia_adquirencia')}}
     where 1=1
-		and partition_0 = '2023'
-		--and partition_1 = '12'
-    	/*{{ incremental_partition_where() }}*/
+		{{ incremental_partition_where() }}
 		and id <> 'nan'
 		and id <> 'None'
 )
