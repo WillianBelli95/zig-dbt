@@ -23,6 +23,7 @@ select
     split_part(carimbo_de_datahora,' ', 1) as "carimbo_data",
     split_part(carimbo_de_datahora,' ', 2) as "carimbo_hora"
 from cte_table
+where rnk = 1 
 ) 
 select
     cte_table.dbt_id,
