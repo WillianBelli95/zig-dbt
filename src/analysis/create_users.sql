@@ -71,3 +71,5 @@ create user joao_lima with password 'Zigpay123';
 create user felipe_manojo with password 'Zigpay123';
 
 create user deivid_rodrigues with password 'Zigpay123';
+
+create user marina_moreira with password 'Zigpay123';
