@@ -37,7 +37,7 @@ select
     {{ normalize_null_values("split_part(polo, '#', 2)", '') }} as polo,
     {{ normalize_null_values("split_part(tipo_de_produto, '#', 2)", '') }} as tipo_de_produto,
     {{ normalize_null_values('status_negociacao', '') }} as status_negociacao,
-    /*{{ normalize_null_values('qtd_de_dias_de_evento', 'int') }} as qtd_de_dias_de_evento,*/
+    {{ normalize_null_values('qtde_de_dias_de_evento', 'int') }} as qtd_de_dias_de_evento,
     {{ normalize_null_values('publico_por_dia', 'int') }} as publico_por_dia,
     /*{{ normalize_null_values('tipodeservi_x00e7_o', '') }} as tipo_de_servico,*/
     {{ normalize_null_values('qtde_de_smartpos', 'int') }} as qtd_de_smartpos,
