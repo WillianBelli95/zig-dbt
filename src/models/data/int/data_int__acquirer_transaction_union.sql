@@ -66,8 +66,6 @@ select dbt_id as id
         when lower(adquirente) = 'aarin' then codigoautorizacao
         when lower(adquirente) = 'safra' then  right('000000'||(codigoautorizacao)::text,6) || right('000000000000'||(nsu)::text,12) 
         when lower(adquirente) = 'adyen' then  paymentid
-
-
         else 'TO-DO'
     end as nsu
     , codigoautorizacao

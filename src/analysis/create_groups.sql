@@ -93,6 +93,9 @@ add user pedro_resende
 alter group developers
 add user cayo_froes
 
+alter group developers
+add user deivid_rodrigue
+
 create group produtos
 
 alter group produtos
