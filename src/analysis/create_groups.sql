@@ -127,3 +127,6 @@ add user cesar_ponteado
 
 alter group finance
 add user felipe_manojo
+
+alter group finance
+add user marina_moreira
