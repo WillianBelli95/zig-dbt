@@ -1,3 +1,4 @@
+/*
 with cte_transactions_ as ( select 
         data_int__transactions.transactionid,
         (rfd_events.beginat - interval '3 hours')::date as "data",
@@ -113,4 +114,42 @@ left join
         cte_tips.eventid = cte_transactions.eventid 
 order by 
         data desc
-               
+*/
+
+with cte_buyer_payments as (
+    select
+        transactionid,
+        userid,
+        placeid,
+        eventid,
+        isrefunded,
+        sum(case when paid then value else 0 end) as tt_value,
+        sum(case when paid and isrelativetotip then value else 0 end) as tt_tips
+    from
+        rfd.rfd_buyer_payments
+    group by
+        1, 2, 3, 4, 5
+)
+, cte_products as (
+    select
+        rfd_transaction_products.transactionid,
+        rfd_transaction_products."date",
+        listagg(rfd_products.name, ', ') within group (order by rfd_products.name) as products
+    from
+        rfd.rfd_transaction_products
+    join
+        rfd.rfd_products
+    on
+        rfd_transaction_products.productid = rfd_products.id
+    group by
+        1, 2
+)
+select
+    *
+from
+    cte_buyer_payments
+join
+    cte_products
+using (
+    transactionid
+)
