@@ -89,12 +89,12 @@ select codigo
            when upper(tipo_local) in ('CASA', 'EVENTO', 'SALTAS & TAPAS') and clientes."system" = 'Produto N' and upper(clientes.place_type) not in ('EVENTO', 'OUTROS', 'FESTIVAL', 'FEIRAS', 'ESPORTIVO') and clientes.transaction_min is not null then 'CASA'
         else upper(tipo_local) end tipo_local*/
     , case
-    		when clientes.place_type in ('Casa', 'Beach Club', 'Bar', 'Hotel', 'Casa Fixa') then 'CASA'
-    		when clientes.place_type not in ('Casa', 'Beach Club', 'Bar', 'Hotel', 'Casa Fixa') then 'EVENTO'
-    		when tipo_local = 'PERDA' then 'PERDA'
-    		when tipo_local ilike '%manuten%' then 'MANUTENÇÃO'
-    		when destino ilike 'estoque%' then 'ESTOQUE'
-    		else tipo_local
+        when tipo_local = 'PERDA' then 'PERDA'
+        when tipo_local ilike '%manuten%' then 'MANUTENÇÃO'
+        when destino ilike 'estoque%' then 'ESTOQUE'
+        when clientes.place_type in ('Casa', 'Beach Club', 'Bar', 'Hotel', 'Casa Fixa') then 'CASA'
+        when clientes.place_type not in ('Casa', 'Beach Club', 'Bar', 'Hotel', 'Casa Fixa') then 'EVENTO'
+        else tipo_local
     end as tipo_local
     , case when destino = 'TRANSFERENCIA' then destino_original
            else 'NAO SE APLICA' end as "Em_Transferencia_Para"
