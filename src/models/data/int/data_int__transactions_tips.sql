@@ -116,6 +116,12 @@ order by
         data desc
 */
 
+{{
+    config(
+        tags=['daily']
+    )
+}}
+
 with cte_buyer_payments as (
     select
         transactionid,
