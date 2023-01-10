@@ -132,7 +132,7 @@ with cte_buyer_payments as (
         sum(case when paid then value else 0 end) as tt_value,
         sum(case when paid and isrelativetotip then value else 0 end) as tt_tips
     from
-        rfd.rfd_buyer_payments
+        {{ ref('rfd_buyer_payments')}}
     group by
         1, 2, 3, 4, 5
 )
@@ -142,9 +142,9 @@ with cte_buyer_payments as (
         rfd_transaction_products."date",
         listagg(rfd_products.name, ', ') within group (order by rfd_products.name) as products
     from
-        rfd.rfd_transaction_products
+        {{ ref('rfd_transaction_products')}}
     join
-        rfd.rfd_products
+        {{ ref('rfd_products')}}
     on
         rfd_transaction_products.productid = rfd_products.id
     group by
