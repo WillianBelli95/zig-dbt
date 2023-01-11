@@ -34,7 +34,7 @@ with cte_table as (
     select
         id,
         name as task_name,
-        status_status as status,
+        status_status as task_status,
         date_created as dt_criacao,
         date_updated as dt_atualizacao,
         list_name as lista,
