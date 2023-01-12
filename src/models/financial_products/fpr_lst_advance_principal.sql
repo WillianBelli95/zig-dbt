@@ -17,7 +17,7 @@ with cte_table as (
 )
 select
     id,
-    {{ normalize_null_values('placeeventoid', 'int') }} as placeeventoid,
+    {{ normalize_null_values("split_part(placeevento_, '#', 2)", '') }} as placeeventoid,
     {{ normalize_null_values("split_part(nome_sistema, '#', 2)", '') }} as nome_sistema,
     {{ normalize_null_values("split_part(cnpj, '#', 2)", '') }} as cnpj,
     {{ normalize_null_values("split_part(cnpjrazaosocial, '#', 2)", '') }} as cnpj_razaosocial,
