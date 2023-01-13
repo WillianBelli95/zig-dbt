@@ -15,6 +15,7 @@ select acquirertransactionid as id
         when acquirer = 'braintree' then 'paypal'   
         when acquirer = 'auttar' then 'getnet' 
         when acquirer = 'getnet-online' then 'getnet' 
+        when acquirer = 'safraPinpad' then 'safra'
     else acquirer end as acquirer
     , (rfd.rfd_events.beginat - interval '3 hours')::date as beginat
     , "date"
