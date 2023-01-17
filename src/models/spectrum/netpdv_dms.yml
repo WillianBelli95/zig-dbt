@@ -20,3 +20,5 @@ sources:
       - name: lnd_net_parecercontrato
       - name: lnd_net_parecerpropostacontrato
       - name: lnd_net_clientetipooperacaoevento
+      - name: lnd_net_tipooperacaoevento
+      - name: lnd_net_proposta
