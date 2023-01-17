@@ -1,19 +1,19 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="proprietario_id",
+		unique_key="finder_id",
         post_hook="delete from {{this}} where op = 'D'"
 	)
 }}
 
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_net_proprietario' -%}
+{%- set source_table = 'lnd_net_finder' -%}
 
 with cte_table as (
     select
         *,
         row_number() over(
-            partition by proprietario_id
+            partition by finder_id
             order by
                 dms_timestamp desc
             {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
@@ -31,6 +31,10 @@ with cte_table as (
     {{ incremental_partition_where() }}
 )
 select
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
     *
 from
     cte_table

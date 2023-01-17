@@ -1,19 +1,19 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="intCodigoCliente",
+		unique_key="tnytipoevento",
         post_hook="delete from {{this}} where op = 'D'"
 	)
 }}
 
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_net_cliente' -%}
+{%- set source_table = 'lnd_net_tipoevento' -%}
 
 with cte_table as (
     select
         *,
         row_number() over(
-            partition by intCodigoCliente
+            partition by tnytipoevento
             order by
                 dms_timestamp desc
             {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
@@ -31,6 +31,10 @@ with cte_table as (
     {{ incremental_partition_where() }}
 )
 select
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
     *
 from
     cte_table
