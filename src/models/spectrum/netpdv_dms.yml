@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_net_cliente
+      - name: lnd_net_proprietario
+      - name: lnd_net_pais
+      - name: lnd_net_finder
+      - name: lnd_net_modeloevento
+      - name: lnd_net_situacaoproposta
+      - name: lnd_net_tipoevento
+      - name: lnd_net_tipoadquirencia
+      - name: lnd_net_dadosbancarios
+      - name: lnd_net_banco
+      - name: lnd_net_tipocontabancaria
+      - name: lnd_net_tipofaturamentoevento
+      - name: lnd_net_plataforma
+      - name: lnd_net_polo
+      - name: lnd_net_parecercontrato
+      - name: lnd_net_parecerpropostacontrato
+      - name: lnd_net_clientetipooperacaoevento
