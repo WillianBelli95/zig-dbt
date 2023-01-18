@@ -19,7 +19,10 @@ select origem
     , fornecedor
     , projeto
     , {{ normalize_null_values('filial', '') }} as filial
-    , {{ normalize_null_values('valor', 'float') }} as valor
+    , case
+        when valor ilike '%E-%' then 0
+        else {{ normalize_null_values('valor', 'float') }}
+    end as valor
     , {{ normalize_null_values('competencia', 'date') }} as competencia
     , py_timestamp
 from cte_table

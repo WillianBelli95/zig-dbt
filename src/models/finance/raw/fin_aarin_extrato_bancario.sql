@@ -17,7 +17,7 @@ with cte_table as (
     from {{source(source_schema, source_table)}}
 
     where 1=1
-    --{{ incremental_partition_where() }}
+    /*{{ incremental_partition_where() }}*/
     {% if is_incremental() %}
         and partition_0::int = date_part('year', current_date)
         and partition_1::int = date_part('month', current_date)
