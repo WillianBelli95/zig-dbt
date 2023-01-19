@@ -1,3 +1,5 @@
+with cte_transaction_invoices as (
+
 select 
     rfd_transaction_products.eventid, 
     rfd_transaction_products.transactionid as transactionid,
@@ -57,3 +59,49 @@ group by
    -- rfd_place_configs.ishouse,
   --   rfd_invoice_errors.errormessage
 
+)
+
+select 
+        cte_transaction_invoices.transactionid, 
+        (rfd_events.beginat - interval '3 hours') as beginat, 
+        cte_transaction_invoices.placeid, 
+        rfd_places.name as place_name,
+        rfd_place_configs.ishouse,
+        rfd_places.organizationid as organizationid,
+        rfd_organizations.name as organization,
+        rfd_products.name as product, 
+        cte_transaction_invoices.invoiceid,    
+        cte_transaction_invoices.mode,
+        cte_transaction_invoices.createdby, 
+        cte_transaction_invoices.isissued, 
+        cte_transaction_invoices.iscanceled, 
+        rfd_invoice_errors.errormessage,
+        cte_transaction_invoices.total_value
+
+
+from    
+        cte_transaction_invoices 
+join
+        {{ ref('rfd_events')}}
+on
+        rfd_events.id = cte_transaction_invoices.eventid                
+join 
+        {{ ref('rfd_products')}}
+on
+        rfd_products.id = cte_transaction_invoices.productid
+join
+        {{ ref('rfd_places')}}
+on
+        rfd_places.id = cte_transaction_invoices.placeid
+join
+        {{ ref('rfd_organizations')}}
+on
+        rfd_organizations.id = rfd_places.organizationid
+join
+        {{ ref('rfd_place_configs')}}
+on
+        rfd_place_configs.placeid = cte_transaction_invoices.placeid
+left join
+        {{ ref('rfd_invoice_errors')}}
+on
+        rfd_invoice_errors.invoiceid = cte_transaction_invoices.invoiceid
