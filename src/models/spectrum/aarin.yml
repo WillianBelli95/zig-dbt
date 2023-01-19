@@ -4,3 +4,5 @@ sources:
   - name: spectrum
     tables:
       - name: lnd_arn_extrato
+      - name: lnd_arn_pix
+
