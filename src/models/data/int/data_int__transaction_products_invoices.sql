@@ -63,7 +63,7 @@ group by
 
 select 
         cte_transaction_invoices.transactionid, 
-        (rfd_events.beginat - interval '3 hours') as beginat, 
+        (rfd_events.beginat - interval '3 hours')::date as beginat, 
         cte_transaction_invoices.placeid, 
         rfd_places.name as place_name,
         rfd_place_configs.ishouse,
