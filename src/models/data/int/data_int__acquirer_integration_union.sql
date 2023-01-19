@@ -517,7 +517,7 @@ select
         , cast(numero_total_parcelas as integer)
         , valor_bruto_parcela
         , numero_terminal
-        , left(numero_cartao, 6) as cartao_bin
+        , SUBSTRING(numero_cartao, 4 , 6) as cartao_bin
         , right(numero_cartao, 4) as cartao_holder
         , case 
         	when tipo_do_produto = 'C' then 'Credit'
