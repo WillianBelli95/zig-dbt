@@ -1,4 +1,4 @@
-{% macro lambda_filter(column_name) %}
+{% macro lambda_filter(column_name, column_table_alias) %}
 
     {% set materialized = config.require('materialized') %}
     {% set filter_time = var('lambda_split', run_started_at) %}
@@ -16,16 +16,16 @@
             {% set filter_time = run_started_at %}
         {% endif %}
 
-        and {{ column_name }} >= '{{ filter_time }}'::datetime
+        and {{column_table_alias}}{{ column_name }} >= '{{ filter_time }}'::datetime
 
     {% elif is_incremental() %}
 
-        and {{ column_name }} >= (select max({{ column_name }}) from {{ this }})
-        and {{ column_name }} < '{{ filter_time }}'::datetime
+        and {{column_table_alias}}{{ column_name }} >= (select max({{ column_name }}) from {{ this }})
+        and {{column_table_alias}}{{ column_name }} < '{{ filter_time }}'::datetime
 
     {% else %}
 
-        and {{ column_name }} < '{{ filter_time }}'::datetime
+        and {{column_table_alias}}{{ column_name }} < '{{ filter_time }}'::datetime
 
     {% endif %}
 

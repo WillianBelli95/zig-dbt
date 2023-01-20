@@ -1,9 +1,10 @@
-{% macro rfd_net_cliente__sql() %}
+{%- macro rfd_net_cliente__sql() -%}
 
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_net_cliente' -%}
 {%- set partition_key = 'intCodigoCliente' -%}
 {%- set partition_order = 'dms_timestamp' -%}
+{%- set partition_alias = '' -%}
 
 with cte_table as (
     select
@@ -20,7 +21,12 @@ with cte_table as (
         ) as rnk
     from {{ source(source_schema, source_table) }}
     where 1=1
-    {{ lambda_filter(partition_order) }}
+    {{
+        lambda_filter(
+            column_name=partition_order,
+            column_table_alias=partition_alias
+        )
+    }}
 )
 select
     {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
@@ -33,4 +39,4 @@ from
 where
     rnk = 1
 
-{% endmacro %}
+{%- endmacro -%}
