@@ -1,34 +1,42 @@
 {{
 	config(
-        enabled=true,
 		materialized="incremental",
-		unique_key="dbt_id"
+		unique_key="transacaoproduto_id",
+        post_hook="delete from {{this}} where op = 'D'"
 	)
 }}
 
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_net_transacaoproduto' -%}
+
 with cte_table as (
     select
-        dbt_id
-        , transacao_id::int transacao_id
-        , id_produto
-        , codigoevento::float::int as codigoevento
-        , {{ normalize_null_values('codsessao', 'int')}} as "codigosessao"
-        , categoria_produto
-        , produto
-        , qtd::int as qtd
-        , valor_unitario::float as valor_unitario
-        , valor_total::float as valor_total
-        , py_timestamp
-        , row_number() over(partition by dbt_id order by py_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_transacao_produto')}}
+        *,
+        row_number() over(
+            partition by transacaoproduto_id
+            order by
+                dms_timestamp desc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
+            {%- else %}
+            {%- endif %}
+        ) as rnk
+    from {{source(source_schema, source_table)}}
     where 1=1
     {{ incremental_partition_where() }}
 )
-select *
-{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
-    , coalesce(op, 'I') as op
-{% else %}
-	, 'I' as op
-{% endif %}
-from cte_table
-where rnk = 1
+select
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
+    *
+from
+    cte_table
+where
+    rnk = 1

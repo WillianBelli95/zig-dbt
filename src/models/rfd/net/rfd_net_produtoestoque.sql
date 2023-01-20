@@ -1,42 +1,42 @@
+{{
+	config(
+		materialized="incremental",
+		unique_key="produtoestoque_id",
+        post_hook="delete from {{this}} where op = 'D'"
+	)
+}}
+
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_net_produtoestoque_55b1b7975b6fce89e10ffeb9d455074b' -%}
+
+with cte_table as (
+    select
+        *,
+        row_number() over(
+            partition by produtoestoque_id
+            order by
+                dms_timestamp desc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
+            {%- else %}
+            {%- endif %}
+        ) as rnk
+    from {{source(source_schema, source_table)}}
+    where 1=1
+    {{ incremental_partition_where() }}
+)
 select
-    {{ normalize_null_values('ProdutoEstoque_ID', 'int') }} as ProdutoEstoque_ID,
-    {{ normalize_null_values('intCodigoCompra', 'int') }} as intCodigoCompra,
-    {{ normalize_null_values('transacao_id', 'int') }} as transacao_id,
-    {{ normalize_null_values('sntCodigoEmpresa', 'int') }} as sntCodigoEmpresa,
-    {{ normalize_null_values('sntCodigoOperadora', 'int') }} as sntCodigoOperadora,
-    {{ normalize_null_values('sntCodigoProduto', 'int') }} as sntCodigoProduto,
-    {{ normalize_null_values('chrSiglaUf', '') }} as chrSiglaUf,
-    {{ normalize_null_values('numPrecoFace', 'float') }} as numPrecoFace,
-    {{ normalize_null_values('sdtDataRegistro', 'datetime') }} as sdtDataRegistro,
-    {{ normalize_null_values('sdtDataUltimaAtualizacao', 'datetime') }} as sdtDataUltimaAtualizacao,
-    {{ normalize_null_values('sdtDataHoraReserva', 'datetime') }} as sdtDataHoraReserva,
-    vchLote,
-    vchSerie,
-    vchNumeroPin,
-    vchEAN,
-    vchIdentificacaoAdicional,
-    vchCodigoComplemento,
-    vchCodigoHello,
-    vchTrilha2,
-    {{ normalize_null_values('tnyStatus', 'int') }} as tnyStatus,
-    {{ normalize_null_values('sdtInicioVenda', 'datetime') }} as sdtInicioVenda,
-    {{ normalize_null_values('numSaldo', 'float') }} as numSaldo,
-    vchCPF,
-    vchTelefone,
-    {{ normalize_null_values('ProdutoEstoque_ID_Pai', 'int') }} as ProdutoEstoque_ID_Pai,
-    {{ normalize_null_values('intCodigoCliente', 'int') }} as intCodigoCliente,
-    {{ normalize_null_values('Proprietario_ID', 'int') }} as Proprietario_ID,
-    {{ normalize_null_values('bitCriacaoAutomatica', 'int') }} as bitCriacaoAutomatica,
-    {{ normalize_null_values('dtmBloqueio', 'datetime') }} as dtmBloqueio,
-    vchLoginOperadorBloqueio,
-    {{ normalize_null_values('Pessoa_ID', 'int') }} as Pessoa_ID,
-    {{ normalize_null_values('numTaxaAtivacao', 'float') }} as numTaxaAtivacao,
-    {{ normalize_null_values('sdtVencimento', 'datetime') }} as sdtVencimento,
-    {{ normalize_null_values('ClienteData_ID', 'int') }} as ClienteData_ID,
-    {{ normalize_null_values('sdtAtivacao', 'datetime') }} as sdtAtivacao,
-    {{ normalize_null_values('numsaldocartao', 'float') }} as numsaldocartao,
-    {{ normalize_null_values('dtmsaldocartao', 'datetime') }} as dtmsaldocartao,
-    chrNumeroPlastico,
-    vchSenhaCartao,
-    {{ normalize_null_values('numSaldoConsumacao', 'float') }} as numSaldoConsumacao
-from {{ source('spectrum', 'lnd_net_produtoestoque') }}
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
+    *
+from
+    cte_table
+where
+    rnk = 1

@@ -23,3 +23,20 @@ sources:
       - name: lnd_net_tipooperacaoevento
       - name: lnd_net_proposta
       - name: lnd_net_baladeiro
+      - name: lnd_net_categoriaproduto
+      - name: lnd_net_concessionaria
+      - name: lnd_net_operadora
+      - name: lnd_net_operadorcliente
+      - name: lnd_net_pontovendaconcessionaria
+      - name: lnd_net_produto
+      - name: lnd_net_produtoestoque_55b1b7975b6fce89e10ffeb9d455074b
+      - name: lnd_net_zigfaturamentodiario
+      - name: lnd_net_zigfinancialadjust_category
+      - name: lnd_net_zigfinancialadjust
+      - name: lnd_net_zigfinancialclosing
+      - name: lnd_net_pessoa_2feee31996952de8f1aa35065d726f99
+      - name: lnd_net_pessoaoptin_dd66bd6dcc5b6bdae24d0d6d8997317d
+      - name: lnd_net_transacaoproduto
+      - name: lnd_net_movimentoambulante
+      - name: lnd_net_tipomovimentoambulante
+      - name: lnd_net_movimentoambulanteproduto

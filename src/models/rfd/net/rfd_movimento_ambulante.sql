@@ -1,40 +1,42 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="movimentoambulante_id"
+		unique_key="movimentoambulante_id",
+        post_hook="delete from {{this}} where op = 'D'"
 	)
 }}
 
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_net_movimentoambulante' -%}
+
 with cte_table as (
-    select *
-        , row_number() over(partition by movimentoambulante_id order by py_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_movimento_ambulante')}}
+    select
+        *,
+        row_number() over(
+            partition by movimentoambulante_id
+            order by
+                dms_timestamp desc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
+            {%- else %}
+            {%- endif %}
+        ) as rnk
+    from {{source(source_schema, source_table)}}
     where 1=1
     {{ incremental_partition_where() }}
 )
-select movimentoambulante_id::int as movimentoambulante_id
-    , intcodigocliente::int as intcodigocliente
-    , vchcodigoponto
-    , vchloginoperador
-    , vchserialterminal
-    , intcodigocontrole::int as intcodigocontrole
-    , {{ normalize_null_values('sdtdata', 'datetime') }} as sdtdata
-    , {{ normalize_null_values('sdtdatahora', 'datetime') }} as sdtdatahora
-    , tnystatus::int as tnystatus
-    , numvalor::float as numvalor
-    , tnytipomovimentoambulante::int as tnytipomovimentoambulante
-    , vchrg
-    , {{ normalize_null_values('idbag', 'int') }} as idbag
-    , {{ normalize_null_values('sdtdatahoraconfirmacao', 'datetime') }} as sdtdatahoraconfirmacao
-    , dtmcadastro::datetime as dtmcadastro
-    , case bitconsignado when 'True' then true else false end as bitconsignado
-    , vchdescricaotipomovimento
-    , tnyordemexibicao::int as tnyordemexibicao
-    , py_timestamp
-{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
-    , coalesce(op, 'I') as op
-{% else %}
-	, 'I' as op
-{% endif %}
-from cte_table
-where rnk = 1
+select
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
+    *
+from
+    cte_table
+where
+    rnk = 1

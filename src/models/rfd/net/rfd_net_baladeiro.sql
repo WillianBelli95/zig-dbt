@@ -1,66 +1,42 @@
 {{
-    config(
-        enabled=true,
-        materialized='incremental',
-        unique_id='id',
-        tags=['daily']
-    )
+	config(
+		materialized="incremental",
+		unique_key="baladeiro_id",
+        post_hook="delete from {{this}} where op = 'D'"
+	)
 }}
+
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_net_baladeiro' -%}
 
 with cte_table as (
     select
         *,
-        rank() over(order by py_timestamp desc) as rnk
-    from {{ source('spectrum', 'lnd_py_baladeiro') }}
+        row_number() over(
+            partition by baladeiro_id
+            order by
+                dms_timestamp desc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
+            {%- else %}
+            {%- endif %}
+        ) as rnk
+    from {{source(source_schema, source_table)}}
     where 1=1
     {{ incremental_partition_where() }}
 )
 select
-    baladeiro_id::int as baladeiro_id,
-    vchdocumento,
-    vchnome,
-    vchemail,
-    vchsenha,
-    vchtelefone,
-    vchlogradouro,
-    vchnumero,
-    vchcomplemento,
-    vchcep,
-    vchbairro,
-    vchcidade,
-    chrsiglauf,
-    vchqrcode,
-    vchimagem,
-    dtmcadastro,
-    case bitconfirmado when 'True' then true else false end as bitconfirmado,
-    guidconfirmacao,
-    guidrecuperasenha,
-    case bitativo when 'True' then true else false end as bitativo,
-    {{ normalize_null_values('numsaldo', 'float') }} as numsaldo,
-    {{ normalize_null_values('dtmRecuperaSenha', 'datetime') }} as dtmRecuperaSenha,
-    numValorBonus,
-    vchBillingAgreement,
-    vchSenhaEletronica,
-    chrSexo,
-    {{ normalize_null_values('sdtNascimento', 'datetime') }} as sdtNascimento,
-    {{ normalize_null_values('dtmConfirmacao', 'datetime') }} as dtmConfirmacao,
-    vchTipoDocumento,
-    vchCodigoParceiro,
-    vchPayPalEmail,
-    vchSobrenome,
-    Pais_ID,
-    vchTokenCriptografia,
-    {{ normalize_null_values('dtmTrocaDeEmail', 'datetime') }} as dtmTrocaDeEmail,
-    intCodigoClienteCriacao,
-    tnyStatus,
-    vchPublicImageId,
-    vchHash,
-    bitAceitePoliticaPrivacidade,
-    vchIdBraintree,
-    tnyAplicativo,
-    vchTokenGoogle,
-    vchTokenFacebook,
-    vchSexoOutro,
-    py_timestamp
-from cte_table
-where rnk = 1
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
+    *
+from
+    cte_table
+where
+    rnk = 1
