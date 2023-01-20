@@ -22,3 +22,4 @@ sources:
       - name: lnd_net_clientetipooperacaoevento
       - name: lnd_net_tipooperacaoevento
       - name: lnd_net_proposta
+      - name: lnd_net_baladeiro
