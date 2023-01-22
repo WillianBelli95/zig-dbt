@@ -1,3 +1,8 @@
+{{
+    config(
+        tags=["daily"]
+    )
+}}
 with cte_transaction_invoices as (
 
 select 
