@@ -1,3 +1,9 @@
+{{
+	config(
+		enabled=false
+	)
+}}
+
 with cte_time_table as (
 	select
 		employee_id,
