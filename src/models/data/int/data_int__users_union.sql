@@ -49,7 +49,7 @@ select md5(pessoa_id::text || 'net') as sk_users
     , coalesce('+55' || sntdddfone1 || vchfone1, '+55' || sntdddfone2 || vchfone2) as celular
 	, false as estrangeiro
     , 'net' as sistema
-	, dms_timestamp as dbt_timestamp
+	, dms_timestamp::datetime as dbt_timestamp
 from {{ ref('rfd_pessoa') }}
 {%- if is_incremental() %}
     where dms_timestamp > (select max(dbt_timestamp) from {{ this }} where sistema = 'net') 
@@ -73,7 +73,7 @@ select md5(baladeiro_id::text || 'bal') as sk_users
     , case when length(vchtelefone) >= 11 then '+55' || right(vchtelefone, 11) else null end as celular
 	, false as estrangeiro
     , 'bal' as sistema
-	, dms_timestamp as dbt_timestamp
+	, dms_timestamp::datetime as dbt_timestamp
 from {{ ref('rfd_net_baladeiro') }}
 where 1=1
     and vchtipodocumento = 'CPF'
