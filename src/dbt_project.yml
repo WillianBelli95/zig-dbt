@@ -91,15 +91,19 @@ models:
       enabled: true
       materialized: table
       schema: metabase
+    dev:
+      enabled: true
+      materialized: table
+      schema: dev
 
 on-run-end:
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'data', 'metabase'], 'finance') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'data', 'metabase', 'lamda'], 'finance') }}"
   - "grant all on schema finance_sandbox to group finance"
   - "alter default privileges in schema finance_sandbox grant select on tables to group finance"
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'legal', 'spectrum', 'metabase'], 'developers') }}"
-  - "{{ grant_select_on_schemas(['rfd', 'dwh', 'data', 'metabase'], 'produtos') }}"
-  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'financial_products', 'data', 'logistic', 'metabase'], 'financial_products') }}"
-  - "{{ grant_select_on_schemas(['rfd', 'metabase', 'cs'], 'cs') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'logistic', 'legal', 'spectrum', 'metabase', 'lamda'], 'developers') }}"
+  - "{{ grant_select_on_schemas(['rfd', 'dwh', 'data', 'metabase', 'lamda'], 'produtos') }}"
+  - "{{ grant_select_on_schemas(['finance', 'rfd', 'dwh', 'financial_products', 'data', 'logistic', 'metabase', 'lamda'], 'financial_products') }}"
+  - "{{ grant_select_on_schemas(['rfd', 'metabase', 'cs', 'lamda'], 'cs') }}"
   - "grant all on schema financial_products_sandbox to group financial_products"
   - "alter default privileges in schema financial_products_sandbox grant select on tables to group financial_products"
-  - "{{ grant_select_on_schemas(['sales', 'rfd', 'dwh', 'data', 'metabase'], 'sales') }}"
+  - "{{ grant_select_on_schemas(['sales', 'rfd', 'dwh', 'data', 'metabase', 'lamda'], 'sales') }}"
