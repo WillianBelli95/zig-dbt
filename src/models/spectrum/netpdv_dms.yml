@@ -40,3 +40,4 @@ sources:
       - name: lnd_net_movimentoambulante
       - name: lnd_net_tipomovimentoambulante
       - name: lnd_net_movimentoambulanteproduto
+      - name: lnd_net_transacao_1ec5ce6dff757d9b859a806eec8d0994
