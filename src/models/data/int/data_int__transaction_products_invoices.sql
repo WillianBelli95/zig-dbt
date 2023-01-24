@@ -6,6 +6,11 @@
 	)
 }}
 
+with cte_places as (
+        select placeid 
+        from {{ ref('rfd_place_feature_place')}}
+        where featureid ilike '%hasfiscal%'
+                    )
 
 , cte_transaction_invoices as (
 
