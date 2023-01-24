@@ -38,8 +38,8 @@ on
 join
     {{ ref('rfd_net_produto') }}
 on
-    cte_table.sntCodigoProduto = rfd_net_produto.sntCodigoProduto 
-	and cte_table.sntCodigoOperadora = rfd_net_produto.sntCodigoOperadora
+    rfd_net_transacaoproduto.sntCodigoProduto = rfd_net_produto.sntCodigoProduto 
+	and rfd_net_transacaoproduto.sntCodigoOperadora = rfd_net_produto.sntCodigoOperadora
 left join
     {{ ref('rfd_net_categoriaproduto') }}
 on
