@@ -24,7 +24,7 @@ cte_integration as (
 	where 1=1
 		and data_int__acquirer_integration_union.nsu is not null
 		and data_int__acquirer_integration_union.nsu not in (' ', '', 'TO-DO', '000000000000000')
-		and data_int__acquirer_integration_union.produto <> 'Saldo'	
+		and (data_int__acquirer_integration_union.produto <> 'Saldo' or data_int__acquirer_integration_union.produto is null)	
 	    and data_int__acquirer_integration_union.dt_transacao >= '2022-01-01'::date   
 		and data_int__acquirer_integration_union.fl_concil = True
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
@@ -38,7 +38,7 @@ cte_integration as (
 			when system_origin = 'net' then terminal_fisico					
 			else terminal_serial_number --Zig o terminal_fisico é null
 			end as terminal_serial_number,
-		system_origin, 
+		replace(system_origin, '_pix', '') as system_origin, -- removendo tag de pix de diferenciação da transaction_union. por Diogo Kamikoga 02/01/23, 
 		nsu, 
 		"date"::date as "date", 
 		"date" as date_original, 
@@ -154,6 +154,6 @@ from cte_transaction
 full outer join cte_integration
 	on cte_transaction.nsu = cte_integration.nsu
 	and ( 
-		cte_transaction."date" >= cte_integration.dt_transacao - interval '7 days'
-		and cte_transaction."date" <= cte_integration.dt_transacao + interval '7 days'
-	) -- solicitacao Patricia Silva alteracao de 1 day para 7 days -- 01/11/2022
+		cte_transaction."date" >= cte_integration.dt_transacao - interval '20 days'
+		and cte_transaction."date" <= cte_integration.dt_transacao + interval '20 days'
+	) -- solicitacao Patricia Silva alteracao de 1 day para 7 days 01/11/2022 -- Patricia Silva alteracao de 7 day para 20 days 27/12/2022

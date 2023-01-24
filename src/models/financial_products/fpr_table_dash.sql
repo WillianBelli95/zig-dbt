@@ -38,7 +38,7 @@ with cte_acquirer_trans as (
         and not rfd_organizations.istest
         and not rfd_organizations.isdeleted
         and not rfd_places.isdeleted
-        and rfd_countries.name not in ('Brazil')
+        and rfd_countries.name in ('Brazil')
 )select
 	tu.nsu as unique_id,
     to_char(tu.date, 'YYYY-MM-DD')::date  as data,

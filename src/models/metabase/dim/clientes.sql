@@ -38,7 +38,7 @@ select
 	fin_net_contratos.cliente as client_name,
 	fin_net_contratos.evento as place_name,
 	fin_net_contratos.tipoevento as event_type,
-	upper(trim(fin_net_contratos.ufevento)) as polo,
+	upper(trim(coalesce(fin_net_contratos.polo, fin_net_contratos.ufevento))) as polo,
 	fin_net_contratos.iniciocontrato as dt_insert_db_createdat,	
 	min(rfd_transacao.data_realizacao) as  transaction_min
 from 

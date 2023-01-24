@@ -5,3 +5,5 @@ sources:
     tables:
       - name: lnd_ady_received_payments
       - name: lnd_ady_payments_accounting
+      - name: lnd_ady_settlement_detail
+      - name: lnd_ady_dispute

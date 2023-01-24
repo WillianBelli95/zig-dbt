@@ -1,34 +1,42 @@
 {{
-    config(
-        enabled=true,
-        tags=["daily"]
-    )
+	config(
+		materialized="incremental",
+		unique_key=["vchLoginOperador", "sntCodigoEmpresa", "intCodigoCliente"],
+        post_hook="delete from {{this}} where op = 'D'"
+	)
 }}
 
-with cte_file as (
-    select max(py_timestamp) as py_timestamp
-    from {{source('spectrum', 'lnd_py_operadorcliente')}}
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_net_operadorcliente' -%}
+
+with cte_table as (
+    select
+        *,
+        row_number() over(
+            partition by "vchLoginOperador", "sntCodigoEmpresa", "intCodigoCliente"
+            order by
+                dms_timestamp desc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
+            {%- else %}
+            {%- endif %}
+        ) as rnk
+    from {{source(source_schema, source_table)}}
     where 1=1
     {{ incremental_partition_where() }}
 )
-
 select
-    {{ normalize_null_values('vchloginoperador', '') }} as vchloginoperador
-    , {{ normalize_null_values('sntcodigoempresa', 'int') }} as sntcodigoempresa
-    , {{ normalize_null_values('intcodigocliente', 'int') }} as intcodigocliente
-    , {{ normalize_null_values('vchcodigoponto', '') }} as vchcodigoponto
-    , {{ normalize_null_values('vchsenha', '') }} as vchsenha
-    , case bitativo when 'True' then true else false end as bitativo
-    , {{ normalize_null_values('vchnome', '') }} as vchnome
-    , {{ normalize_null_values('chrcpf', '') }} as chrcpf
-    , {{ normalize_null_values('tnyperfil', 'int') }} as tnyperfil
-    , py_timestamp
-from {{source('spectrum', 'lnd_py_operadorcliente')}}
-where 1=1
-    and partition_0 = right('0000' || date_part(year, current_date)::text, 4)
-    and partition_1 = right('00' || date_part(month, current_date)::text, 2)
-    and (
-            partition_2 = right('00' || date_part(day, current_date)::text, 2)
-            or partition_2 = right('00' || date_part(day, current_date - interval '1 days')::text, 2)
-        )
-    and py_timestamp = (select py_timestamp from cte_file)
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
+    *
+from
+    cte_table
+where
+    rnk = 1

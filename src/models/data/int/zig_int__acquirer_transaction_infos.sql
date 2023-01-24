@@ -25,9 +25,11 @@ with cte_table as (
             when 'ingresse' then json_extract_path_text(acquirertransaction, 'payment', 'details', 'nsu', true)
             when 'braintree' then json_extract_path_text(acquirertransaction, 'id', true)
             when 'safra' then right('000000'||json_extract_path_text(acquirertransaction, 'aut', true), 6) || right('000000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 12)
+            --when 'safraPinpad' then right('000000'||json_extract_path_text(acquirertransaction, 'aut', true), 6) || right('000000000000'||json_extract_path_text(acquirertransaction, 'nsu', true), 12)
             when 'adyen' then coalesce(
                 nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'pspReference=', 2), '&', 1), ''),
-                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'transactionReferenceNumber=', 2), '&', 1), '')
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'transactionReferenceNumber=', 2), '&', 1), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'pspReference', true),'')
             ) 
             else null
         end as nsu
@@ -39,9 +41,11 @@ with cte_table as (
             --when 'ingresse' then json_extract_path_text(acquirertransaction, '', true)
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'cardType', true), '')
             when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'brand', true), '')
+            when 'safraPinpad' then nullif(json_extract_path_text(acquirertransaction, 'cardBrand', true), '')
             when 'adyen' then coalesce(
                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'applicationLabel=', 2), '&', 1), ''),
-                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'cardScheme=', 2), '&', 1), '')
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'cardScheme=', 2), '&', 1), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'paymentMethod', 'brand', true),'')
             ) 
             else null
         end as brand
@@ -53,7 +57,11 @@ with cte_table as (
             --when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'processorAuthorizationCode', true), '')
             when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'aut', true), '')
-            when 'ayden' then nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'merchantReference=', 2), '&', 1), '')
+            --when 'safraPinpad' then nullif(json_extract_path_text(acquirertransaction, 'aut', true), '')
+            when 'ayden' then coalesce(
+                nullif(split_part(split_part(json_extract_path_text(acquirertransaction, 'additionalResponse', true), 'merchantReference=', 2), '&', 1), ''),
+                nullif(json_extract_path_text(acquirertransaction, 'merchantReference', true),'')
+            )    
             else null
         end as authorization_code
         , case acquirer
@@ -63,8 +71,12 @@ with cte_table as (
             when 'auttar' then nullif(left(json_extract_path_text(acquirertransaction, 'cardNumber', true), 6), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'firstSix', true), '')
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'bin', true), '')
+            when 'safraPinpad' then nullif(left(json_extract_path_text(acquirertransaction, 'maskedPan', true), 6), '')
            -- when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'maskedCard', true), '')
-           when 'adyen' then nullif(left(json_extract_path_text(acquirertransaction, 'maskedPan', true), 6), '')
+           when 'adyen' then coalesce( 
+            nullif(left(json_extract_path_text(acquirertransaction, 'maskedPan', true), 6), ''),
+            nullif(json_extract_path_text(acquirertransaction, 'additionalData', 'cardBin', true),'')
+           )
             else null
         end as card_bin
         , case acquirer
@@ -75,6 +87,7 @@ with cte_table as (
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'creditCard', 'lastFour', true), '')
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'last4', true), '')
             when 'safra' then nullif(right(json_extract_path_text(acquirertransaction, 'maskedCard', true), 4), '')
+            when 'safraPinpad' then nullif(right(json_extract_path_text(acquirertransaction, 'maskedPan', true), 4), '')
             when 'adyen' then nullif(right(json_extract_path_text(acquirertransaction, 'maskedPan', true), 4), '')
             else null
         end as card_last_digits
@@ -93,6 +106,8 @@ with cte_table as (
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'creditCard', 'last4', true), '')
             when 'safra' then
                 nullif(json_extract_path_text(acquirertransaction, 'terminal', true), '')
+            --when 'safraPinpad' then
+                --nullif(json_extract_path_text(acquirertransaction, 'terminal', true), '')
             else null
             --when 'ayden' then 
         end as terminal_serial_number
@@ -107,7 +122,11 @@ with cte_table as (
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'sum_up', true), '')::float
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float
             when 'safra' then nullif(json_extract_path_text(acquirertransaction, 'authorizedValue', true), '')::float/100
-            when 'adyen' then nullif(json_extract_path_text(acquirertransaction, 'authorizedAmount', true), '')::float
+            when 'safraPinpad' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')::float/100
+            when 'adyen' then coalesce( 
+                nullif(json_extract_path_text(acquirertransaction, 'authorizedAmount', true), '')::float,
+                nullif(json_extract_path_text(acquirertransaction, 'amount', 'value', true), '')::float
+            )
             else null
         end as amount
         , case acquirer
@@ -116,7 +135,9 @@ with cte_table as (
             --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'document', true), '')
-            --when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'amount', true), '')
+            --when 'braintree' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'safra' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'safraPinpad' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             else null
             --when 'adyen' then nullif(json_extract_path_text(acquirertransaction, 'authorizedAmount', true), '')--::float/100
         end as "document"
@@ -125,6 +146,8 @@ with cte_table as (
             when 'getnet' then nullif(json_extract_path_text(acquirertransaction, 'cardholderName', true), '')
             --when 'getnet-online' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             --when 'auttar' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'safra' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
+            --when 'safraPinpad' then nullif(json_extract_path_text(acquirertransaction, '', true), '')
             when 'ingresse' then nullif(json_extract_path_text(acquirertransaction, 'payment', 'customer', 'name', true), '')
             when 'braintree' then nullif(json_extract_path_text(acquirertransaction, 'customer', 'firstName', true), '') || nullif(json_extract_path_text(acquirertransaction, 'customer', 'lastName', true), '')
             else null

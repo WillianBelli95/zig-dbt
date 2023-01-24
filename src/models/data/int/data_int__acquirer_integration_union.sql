@@ -517,7 +517,7 @@ select
         , cast(numero_total_parcelas as integer)
         , valor_bruto_parcela
         , numero_terminal
-        , left(numero_cartao, 6) as cartao_bin
+        , SUBSTRING(numero_cartao, 4 , 6) as cartao_bin
         , right(numero_cartao, 4) as cartao_holder
         , case 
         	when tipo_do_produto = 'C' then 'Credit'
@@ -538,10 +538,11 @@ select
         , True as fl_concil
         , min(dms_timestamp::datetime)     
     from {{ref('fin_safra_cv')}}
-    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+    where 1=1
     {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_safra_cv')
     {%- endif %}
+    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
 
     	union all
 
@@ -583,29 +584,30 @@ select
         , 'fin_safra_aj' as table_origin
         , False as fl_concil
         , min(dms_timestamp::datetime)     
-    from {{ref('fin_safra_aj')}}
-    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+    from {{ref('fin_safra_aj')}}    
+    where 1=1
     {%- if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_safra_aj')
     {%- endif %}
+    group by 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
 
         union all
 
      select  
             finance.fin_ady_received_payments.psp_reference  as "id"
-            , merchant_account -- cod_ec
-            , authorisation_code -- cod_autorizacao
-            , acquirer_reference --nsu_adquirente
+            , finance.fin_ady_received_payments.merchant_account -- cod_ec
+            , finance.fin_ady_received_payments.authorisation_code -- cod_autorizacao
+            , finance.fin_ady_received_payments.acquirer_reference --nsu_adquirente
             , finance.fin_ady_received_payments.psp_reference as nsu
             , finance.fin_ady_received_payments.psp_reference as chave_concil      
-            , amount
+            , finance.fin_ady_received_payments.amount
             , cte_ady_comission_resume.total_comissao 
             , null --numero_parcelas  nao tivemos parcela ainda
             , null --valor_parcela  nao tivemos parcela ainda
-            , null --cod_terminal online nao tem
-            , issuer_id
-            , shopper_pan 
-            , case payment_method_variant          	 
+            , finance.fin_ady_payments_accounting.unique_terminal_id --cod_terminal online nao tem
+            , finance.fin_ady_received_payments.issuer_id
+            , finance.fin_ady_received_payments.shopper_pan 
+            , case finance.fin_ady_received_payments.payment_method_variant          	 
                 when 'visapremiumcredit' then 'Credit'
                 when 'visasuperpremiumcredit' then 'Credit'
                 when 'mccredit' then 'Credit'
@@ -633,7 +635,7 @@ select
                 when 'mcpremiumcredit' then 'Credit'
                 when 'visa' then 'Credit'    	        	
             end as Produto
-            , case payment_method
+            , case finance.fin_ady_received_payments.payment_method
                 when 'maestro' then 'Mastercard'
                 when 'elo' then 'ELO'
                 when 'unknowncard' then 'Desconhecido'
@@ -641,40 +643,48 @@ select
                 when 'visa' then 'Visa' 
                 when 'amex' then 'AMEX' 
             end as Bandeira
-            , case acquirer_response       	
+            , case finance.fin_ady_received_payments.acquirer_response       	
                 when 'APPROVED' then 'Venda'  
                 else 'Outros status negada-cancelada' 
             end::text as tipo_evento
             , creation_date --dt_transacao
-            , null --dt_pagamento vem da settlement
+            , finance.fin_ady_payments_accounting.payout_date --dt_pagamento vem da settlement
             , 'adyen' as acquirer        
             ,'fin_ady_received_payments' as table_origin
             , case 
-                when acquirer_response = 'APPROVED' then True   
+                when finance.fin_ady_received_payments.acquirer_response = 'APPROVED' then True   
                 else False    
             end as fl_concil
-            , coalesce(py_timestamp, current_date)::datetime as py_timestamp    
+            , coalesce(fin_ady_received_payments.py_timestamp, current_date)::datetime as py_timestamp    
     from {{ref('fin_ady_received_payments')}}
     join cte_ady_comission_resume
         on fin_ady_received_payments.psp_reference  = cte_ady_comission_resume.psp_reference  
+    left join {{ref('fin_ady_payments_accounting')}}
+        on fin_ady_received_payments.psp_reference  = finance.fin_ady_payments_accounting.psp_reference
+        and finance.fin_ady_payments_accounting.payout_date is not null
+        and fin_ady_payments_accounting.record_type in (
+            'OpenInstallment',
+            'SettledInstallment'
+            )
+    where 1=1
     {%- if is_incremental() %}
-        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
+        and fin_ady_received_payments.py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
     {%- endif %}
-/*
+
     union all
 
     select  
-            finance.fin_ady_payments_accounting.psp_reference  as "id"
+            psp_reference  as "id"
             , merchant_account -- cod_ec
-            , authorisation_code -- cod_autorizacao
-            , acquirer_reference --nsu_adquirente
+            , null--authorisation_code -- cod_autorizacao
+            , null--acquirer_reference --nsu_adquirente
             , finance.fin_ady_payments_accounting.psp_reference as nsu
             , finance.fin_ady_payments_accounting.psp_reference as chave_concil      
             , main_amount
             , commission_sc + markup_sc + scheme_fees_sc + interchange_sc as total_comissao
             , null --numero_parcelas  nao tivemos parcela ainda
             , null --valor_parcela  nao tivemos parcela ainda
-            , null --cod_terminal online nao tem
+            , unique_terminal_id --cod_terminal online nao tem
             , null --issuer_id
             , null --shopper_pan 
             , case payment_method_variant          	 
@@ -713,24 +723,24 @@ select
                 when 'visa' then 'Visa' 
                 when 'amex' then 'AMEX' 
             end as Bandeira
-            , case record_type    
-                when 'Authorised' then ''
-                when 'SettledInInstallments' then ''
-                when 'SentForRefund' then ''
-                when 'Retried' then ''
-                when 'RefundedInstallment' then ''
-                when 'Error' then ''
-                when 'Received' then ''
-                when 'Cancelled' then ''
-                when 'AuthorisedPending' then ''
-                when 'SentForSettle' then ''
-                when 'OpenInstallment' then ''
-                when 'Refused' then ''
-                when 'Settled'then ''
-                when 'SettledInstallment'then ''
-                when 'RefundedInInstallments' then ''
-                Else 'Validar'
-            end::text as tipo_evento
+            , record_type /* case record_type    
+                when 'Authorised' then 'Outros'
+                when 'SettledInInstallments' then 'Outros'
+                when 'SentForRefund' then 'Outros'
+                when 'Retried' then 'Outros'
+                when 'RefundedInstallment' then 'Outros'
+                when 'Error' then 'Outros'
+                when 'Received' then 'Outros'
+                when 'Cancelled' then 'Outros'
+                when 'AuthorisedPending' then 'Outros'
+                when 'SentForSettle' then 'Outros'
+                when 'OpenInstallment' then 'Outros'
+                when 'Refused' then 'Outros'
+                when 'Settled'then 'Outros'
+                when 'SettledInstallment'then 'Outros'
+                when 'RefundedInInstallments' then 'Outros'
+                Else 'Validar' 
+            end::text as tipo_evento' */
             , booking_date --dt_transacao
             , null --dt_pagamento vem da settlement
             , 'adyen' as acquirer        
@@ -752,15 +762,13 @@ select
                 when 'SettledInstallment'then False
                 when 'RefundedInInstallments' then False
                 Else False
+                end as fl_concil
             , coalesce(py_timestamp, current_date)::datetime as py_timestamp 
     from {{ref('fin_ady_payments_accounting')}} 
-    {%- if is_incremental() %}
-        and dms_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_received_payments')
+    where 1=1
+   {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_ady_payments_accounting')
     {%- endif %}
-
-*/
-
-
 )
 select *
     , {{ dbt_id }} as dbt_id

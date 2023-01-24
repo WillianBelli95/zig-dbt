@@ -15,6 +15,7 @@ select acquirertransactionid as id
         when acquirer = 'braintree' then 'paypal'   
         when acquirer = 'auttar' then 'getnet' 
         when acquirer = 'getnet-online' then 'getnet' 
+        when acquirer = 'safraPinpad' then 'safra'
     else acquirer end as acquirer
     , (rfd.rfd_events.beginat - interval '3 hours')::date as beginat
     , "date"
@@ -41,7 +42,7 @@ left join {{ ref('rfd_events') }}
 on zig_int__acquirer_transaction_infos.eventid = rfd_events.id
 where 1=1
 {% if is_incremental() %}
-    and zig_int__acquirer_transaction_infos.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
+    and zig_int__acquirer_transaction_infos.dms_timestamp > coalesce((select max(dms_timestamp) from {{ this }} where system_origin = 'zig'), '1900-01-01'::datetime)
 {% endif %}
 
 union all
@@ -66,8 +67,6 @@ select dbt_id as id
         when lower(adquirente) = 'aarin' then codigoautorizacao
         when lower(adquirente) = 'safra' then  right('000000'||(codigoautorizacao)::text,6) || right('000000000000'||(nsu)::text,12) 
         when lower(adquirente) = 'adyen' then  paymentid
-
-
         else 'TO-DO'
     end as nsu
     , codigoautorizacao
@@ -78,7 +77,7 @@ select dbt_id as id
     , terminalfisico as terminal_fisico
     , documento as document
     , null as card_holder_name
-    , valor as amount
+    , (coalesce(valor, 0) - coalesce(valorbonus, 0)) as amount
     , false is_error
     , case 
     	when formapagamento = 'CARTAO DEBITO' then 'Debit'
@@ -103,7 +102,7 @@ select dbt_id as id
 from {{ ref('fin_net_conferencia_adquirencia') }}
 where 1=1
 {% if is_incremental() %}
-    and dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'net') 
+    and dms_timestamp > coalesce((select max(dms_timestamp) from {{ this }} where system_origin = 'net'), '1900-01-01'::datetime)
 {% endif %}
 
 union all
@@ -136,7 +135,7 @@ select
     , null as isclientec
     , null as "operacao"
     , rfd_pix_payments.dms_timestamp::datetime
-    , 'zig' as system_origin
+    , 'zig_pix' as system_origin
 from {{ ref('rfd_pix_payments') }}
 join {{ ref('rfd_pix_charges') }} 
     on rfd_pix_payments.pixchargeid  = rfd_pix_charges.id
@@ -146,7 +145,7 @@ where 1=1
     and rfd_pix_payments.isdeleted = false
     and rfd_pix_charges.paid = true
 {% if is_incremental() %}
-    and rfd_pix_payments.dms_timestamp > (select max(dms_timestamp) from {{ this }} where system_origin = 'zig') 
+    and rfd_pix_payments.dms_timestamp > coalesce((select max(dms_timestamp) from {{ this }} where system_origin = 'zig_pix'), '1900-01-01'::datetime)
 {% endif %}
 
 

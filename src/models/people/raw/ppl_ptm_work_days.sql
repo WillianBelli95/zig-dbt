@@ -36,6 +36,7 @@ with cte_table as (
         , trim(replace(replace(replace(split_part(summary, ',', '1') , '\'', ''), ']', ''), '[', '')) as credit_time
         , trim(replace(replace(replace(split_part(summary, ',', '2') , '\'', ''), ']', ''), '[', '')) as debit_time
         , motive
+        , rnk
         , py_timestamp
     {% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
         , coalesce(op, 'I') as op
@@ -44,6 +45,39 @@ with cte_table as (
     {% endif %}
     from cte_table
     where rnk = 1
+
+    union all
+
+    select 
+        md5(date || employee_id::text) as dms_id,
+        employee_id::text,
+        employee_name,
+        job_title_name,
+        null::text as team_name,
+        (split_part(split_part("date", ',', 2), '/', 3) || '-' || split_part(split_part("date", ',', 2), '/', 2) || '-' || trim(split_part(split_part("date", ',', 2), '/', 1)))::date,
+        week_day,
+        work_day,
+        holiday,
+        first_reg,
+        second_reg,
+        third_reg,
+        forth_reg,
+        extra_hour_1,
+        extra_hour_2,
+        shift_time,
+        interval_time,
+        credit_time,
+        debit_time,
+        motive,
+        0 as rnk,
+        getdate() as py_timestamp,
+        'U' as op
+    from {{ref('ppl_csv_ponto_mais_ajustes_manuais')}}
+)
+, cte_final as (
+    select *
+        , row_number() over(partition by dms_id order by rnk asc) as final_rnk
+    from cte_treated_table
 )
 select *
     , case
@@ -65,4 +99,5 @@ select *
         when employee_id = 2284477 and "date" < '2022-11-08' then true                                      --pedido Natalia Teodoro -> Guilherme Augusto Pereira de Oliveira
         else false
     end as is_deleted
-from cte_treated_table
+from cte_final
+where final_rnk = 1

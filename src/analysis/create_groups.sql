@@ -93,6 +93,9 @@ add user pedro_resende
 alter group developers
 add user cayo_froes
 
+alter group developers
+add user deivid_rodrigue
+
 create group produtos
 
 alter group produtos
@@ -124,3 +127,6 @@ add user cesar_ponteado
 
 alter group finance
 add user felipe_manojo
+
+alter group finance
+add user marina_moreira

@@ -1,39 +1,42 @@
 {{
-    config(
-        enabled=true,
-        tags=["daily"]
-    )
+	config(
+		materialized="incremental",
+		unique_key="sntcodigooperadora",
+        post_hook="delete from {{this}} where op = 'D'"
+	)
 }}
 
-with cte_file as (
-    select max(py_timestamp) as py_timestamp
-    from {{source('spectrum', 'lnd_py_operadora')}}
+{%- set source_schema = 'spectrum' -%}
+{%- set source_table = 'lnd_net_operadora' -%}
+
+with cte_table as (
+    select
+        *,
+        row_number() over(
+            partition by sntcodigooperadora
+            order by
+                dms_timestamp desc
+            {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+                , case op
+                    when 'D' then 1
+                    when 'U' then 2
+                    when 'I' then 3
+                    else 4
+                end asc
+            {%- else %}
+            {%- endif %}
+        ) as rnk
+    from {{source(source_schema, source_table)}}
     where 1=1
     {{ incremental_partition_where() }}
 )
-
 select
-    {{ normalize_null_values('sntcodigooperadora', 'int') }} as sntcodigooperadora
-    , {{ normalize_null_values('vchnome', '') }} as vchnome
-    , bitativo
-    , {{ normalize_null_values('sdtdataatualizacao', 'datetime') }} as sdtdataatualizacao
-    , {{ normalize_null_values('vchmascaralote', '') }} as vchmascaralote
-    , {{ normalize_null_values('vchmascaraserie', '') }} as vchmascaraserie
-    , {{ normalize_null_values('concessionaria_id', 'int') }} as concessionaria_id
-    , {{ normalize_null_values('fornecedorcredito_id', 'float') }} as fornecedorcredito_id
-    , case bitpermitevendamb when 'True' then true else false end as bitpermitevendamb
-    , {{ normalize_null_values('intqtddigitos', 'int') }} as intqtddigitos
-    , {{ normalize_null_values('vchcodigofilial', '') }} as vchcodigofilial
-    , {{ normalize_null_values('intqtddigitosdv', 'int') }} as intqtddigitosdv
-    , {{ normalize_null_values('vchcodigoemissora', '') }} as vchcodigoemissora
-    , {{ normalize_null_values('tnyordemexibicao', 'int') }} as tnyordemexibicao
-    , py_timestamp
-from {{source('spectrum', 'lnd_py_operadora')}}
-where 1=1
-    and partition_0 = right('0000' || date_part(year, current_date)::text, 4)
-    and partition_1 = right('00' || date_part(month, current_date)::text, 2)
-    and (
-            partition_2 = right('00' || date_part(day, current_date)::text, 2)
-            or partition_2 = right('00' || date_part(day, current_date - interval '1 days')::text, 2)
-        )
-    and py_timestamp = (select py_timestamp from cte_file)
+    {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
+    {%- else %}
+	'I' as op,
+    {%- endif %}
+    *
+from
+    cte_table
+where
+    rnk = 1
