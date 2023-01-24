@@ -6,9 +6,18 @@
 	)
 }}
 
+with cte_places as (
+        select placeid 
+        from {{ ref('rfd_place_feature_place')}}
+        where featureid ilike '%hasfiscal%'
+                    )
 
+<<<<<<< HEAD
+, cte_transaction_invoices as (
+=======
 
 with cte_transaction_invoices as (
+>>>>>>> 0a2df3949e3e2372e515b90183ea24d08ab54b77
 
 select 
      md5(rfd_transaction_products.transactionid || rfd_transaction_products.productid || coalesce(rfd_transaction_products.invoiceid, 'Null')) as dbt_id,
@@ -52,10 +61,10 @@ left join
         {{ ref('rfd_invoices')}}
 on
         rfd_invoices.id = rfd_transaction_products.invoiceid
---left join 
- --       rfd.rfd_invoice_errors
---on
-  --      rfd_invoice_errors.id = rfd_transaction_products.invoiceid
+join 
+        cte_places
+on
+       cte_places.placeid = rfd_transaction_products.placeid
 
  where 
 		-- not rfd_invoices.iscanceled
