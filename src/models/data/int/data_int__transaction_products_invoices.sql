@@ -12,12 +12,7 @@ with cte_places as (
         where featureid ilike '%hasfiscal%'
                     )
 
-<<<<<<< HEAD
 , cte_transaction_invoices as (
-=======
-
-with cte_transaction_invoices as (
->>>>>>> 0a2df3949e3e2372e515b90183ea24d08ab54b77
 
 select 
      md5(rfd_transaction_products.transactionid || rfd_transaction_products.productid || coalesce(rfd_transaction_products.invoiceid, 'Null')) as dbt_id,
@@ -26,7 +21,7 @@ select
     rfd_transaction_products.productid,
     rfd_transaction_products.invoiceid,
     rfd_invoices.mode, 
-    rfd_transaction_products.placeid,
+    cte_places.placeid,
     rfd_invoices.createdby, 
     rfd_invoices.isissued, 
     rfd_invoices.iscanceled,
@@ -44,7 +39,11 @@ select
     sum(rfd_transaction_products."count" * rfd_transaction_products.value - rfd_transaction_products.discountvalue)::float /100 as total_value
 
 from 
+        cte_places
+join
         {{ ref('rfd_transaction_products')}} 
+on
+        cte_places.placeid = rfd_transaction_products.placeid
 --join 
 --        rfd.rfd_events
 --on
@@ -61,10 +60,7 @@ left join
         {{ ref('rfd_invoices')}}
 on
         rfd_invoices.id = rfd_transaction_products.invoiceid
-join 
-        cte_places
-on
-       cte_places.placeid = rfd_transaction_products.placeid
+ 
 
  where 
 		-- not rfd_invoices.iscanceled
@@ -80,7 +76,7 @@ group by
     rfd_transaction_products.invoiceid,
     nfe,
     rfd_invoices.mode, 
-    rfd_transaction_products.placeid,
+    cte_places.placeid,
     rfd_invoices.createdby, 
     rfd_invoices.isissued,  
     rfd_invoices.iscanceled
