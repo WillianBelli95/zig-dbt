@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="codsessao",
-        enabled=true
+        enabled=true,
+        tags=["netpdv"]
 	)
 }}
 

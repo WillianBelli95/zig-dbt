@@ -2,7 +2,8 @@
 	config(
         enabled=true,
 		materialized="incremental",
-		unique_key="transacao_id"
+		unique_key="transacao_id",
+        tags=["netpdv"]
 	)
 }}
 

@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="finder_id",
-        post_hook="delete from {{this}} where op = 'D'"
+        post_hook="delete from {{this}} where op = 'D'",
+        tags=["netpdv"]
 	)
 }}
 

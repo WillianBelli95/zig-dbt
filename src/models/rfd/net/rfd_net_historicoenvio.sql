@@ -1,7 +1,7 @@
 {{
 	config(
 		materialized="table",
-        tags=['daily']
+        tags=["daily", "netpdv"]
 	)
 }}
 
