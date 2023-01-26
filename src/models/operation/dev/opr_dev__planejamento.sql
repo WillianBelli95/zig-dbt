@@ -8,14 +8,16 @@
 select
     id as clickup_id,
     initcap(task_name) as nome_evento,
-    status,
+    task_status,
     projeto as polo,
     case
         when lista like 'receptora%' then null
+        when get_array_length(split_to_array(lista, '.')) = 4 then split_part(lista, '.', 1)
         else split_part(lista, '.', 1)
     end as mes,
     case
         when lista like 'receptora%' then null
+        when get_array_length(split_to_array(lista, '.')) = 4 then split_part(lista, '.', 4)
         else split_part(lista, '.', 2) || ' ' || split_part(lista, '.', 3)
     end as semana,
     {{ normalize_null_values('_de_backup_planejado', '') }} as pct_de_backup_planejado,
