@@ -27,6 +27,7 @@ Select
 	,date_trunc('minute',rfd_transaction_products.deliveredat - interval '3 hours') as data_transaction 
 	,(rfd_events.beginat - interval '3 hours')::date as beginat 
 	,sum(count) as amount 
+	,sum(rfd_transaction_products."count" * rfd_transaction_products.value - rfd_transaction_products.discountvalue)::float /100 as total_value
 from {{ref('rfd_transaction_products')}}
 join {{ref('rfd_events')}}  on rfd_events.id = rfd_transaction_products.eventid
 join {{ref('rfd_places')}} on rfd_places.id = rfd_transaction_products.placeid
