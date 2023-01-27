@@ -43,3 +43,4 @@ sources:
       - name: lnd_net_transacao_1ec5ce6dff757d9b859a806eec8d0994
       - name: lnd_net_clienteconcessionaria
       - name: lnd_net_pontovenda
+      - name: lnd_net_clientedata_16b07254b857ef80425c586129d85976
