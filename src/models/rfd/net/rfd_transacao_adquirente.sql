@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="id",
-        enabled=false
+        enabled=false,
+        tags=["netpdv"]
 	)
 }}
 

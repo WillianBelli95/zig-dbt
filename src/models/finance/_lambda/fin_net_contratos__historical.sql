@@ -2,7 +2,8 @@
     config(
         materialized='incremental',
         unique_key='codevento',
-        schema='lambda'
+        schema='lambda',
+        enabled=false
     )
 }}
 

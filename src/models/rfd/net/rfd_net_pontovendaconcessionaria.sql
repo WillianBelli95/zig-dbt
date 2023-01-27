@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key=["sntCodigoEmpresa", "intCodigoCliente", "vchCodigoPonto", "Concessionaria_ID"],
-        post_hook="delete from {{this}} where op = 'D'"
+        post_hook="delete from {{this}} where op = 'D'",
+        tags=["netpdv"]
 	)
 }}
 

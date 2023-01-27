@@ -2,7 +2,8 @@
     config(
         materialized='view',
         unique_key='intcodigocliente',
-        bind=False
+        bind=False,
+        tags=["netpdv"]
     )
 }}
 

@@ -23,7 +23,8 @@ with cte_table as (select
 	when 'equipmentsRental' then 'Aluguel_de_Equipamentos'
 	when 'wifiAssistance' then 'Assistencia_Wifi' 
 	end as Categoria,
-	'Titulo' as Tipo
+	'Titulo' as Tipo,
+	rfd_financial_charges."createdby" as createdby
 	from {{ref('rfd_places')}}
 join {{ref('rfd_zig_locations')}} on rfd_places.ziglocationid = rfd_zig_locations.id
 join {{ref('rfd_financial_charges')}} on rfd_places.id = rfd_financial_charges.placeid
@@ -68,7 +69,8 @@ select
 	when 'totemFee' then 'taxa_totem'
 	when 'advanceFee' then 'taxa_adiantamento'
 	end as Categoria,
-	'Ajustes'
+	'Ajustes', 
+	rfd_financial_adjusts."createdby" as createdby
 	From {{ref('rfd_financial_adjusts')}} 
 join {{ref('rfd_places')}} on rfd.rfd_places.id = rfd.rfd_financial_adjusts.placeid
 join {{ref('rfd_zig_locations')}} on rfd.rfd_zig_locations.id = rfd.rfd_places.ziglocationid
@@ -77,6 +79,14 @@ where not rfd.rfd_financial_adjusts.isdeleted
 
 )
 
-select * 
-                from cte_table
+
+select cte_table.*,
+        coalesce(coalesce(rfd_admins.name, rfd_employees.name),cte_table.createdby) as name
+
+        
+from cte_table
+left join {{ ref('rfd_admins')}}
+on rfd_admins.id = cte_table.createdby
+left join {{ ref('rfd_employees')}}
+on rfd_employees.id = cte_table.createdby
                 where 1=1 

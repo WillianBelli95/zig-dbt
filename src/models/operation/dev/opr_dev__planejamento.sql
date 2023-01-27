@@ -8,14 +8,16 @@
 select
     id as clickup_id,
     initcap(task_name) as nome_evento,
-    status,
+    task_status,
     projeto as polo,
     case
         when lista like 'receptora%' then null
+        when get_array_length(split_to_array(lista, '.')) = 4 then split_part(lista, '.', 1)
         else split_part(lista, '.', 1)
     end as mes,
     case
         when lista like 'receptora%' then null
+        when get_array_length(split_to_array(lista, '.')) = 4 then split_part(lista, '.', 4)
         else split_part(lista, '.', 2) || ' ' || split_part(lista, '.', 3)
     end as semana,
     {{ normalize_null_values('_de_backup_planejado', '') }} as pct_de_backup_planejado,
@@ -45,7 +47,7 @@ select
     {{ normalize_null_values('chip_dados__oi', 'int') }} as chip_dados__oi,
     {{ normalize_null_values('chip_dados__tim', 'int') }} as chip_dados__tim,
     {{ normalize_null_values('chip_dados__vivo', 'int') }} as chip_dados__vivo,
-    {{ normalize_null_values('codigo_da_proposta', '') }} as codigo_da_proposta,
+    nullif(regexp_replace({{ normalize_null_values('codigo_da_proposta', '') }}, '[^0-9]', '', 1, 'ip'), '')::int as codigo_da_proposta,
     {{ normalize_null_values('contato_do_cliente', '') }} as contato_do_cliente,
     {{ normalize_null_values('cordao_pdvmoderninha', 'int') }} as cordao_pdvmoderninha,
     (timestamp 'epoch' + left(data_do_evento, 10)::int * interval '1 second')::date as data_do_evento,
