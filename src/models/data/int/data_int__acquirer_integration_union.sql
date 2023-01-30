@@ -472,6 +472,37 @@ union all
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'fin_aarin_vendas')
     {%- endif %}
 
+    union all
+    -- aarin_api
+    select id_cobranca
+    	, report_account --split_part(file_name , '_', 3 ) as file_name  -- cod_ec
+        , null -- codigo_autorizacao
+        , id_recebimento -- nsu
+        , id_recebimento -- (cartao_bin) || (nsu) ||(numero_serie_leitor)
+        , id_cobranca -- codigo_transacao        
+        , valor_cobranca_aarin --valor_original_transacao
+        , null --valor_retido_aarin -- taxa_intermediacao
+        , null --quantidade_parcela
+        , valor_cobranca_aarin --valor_parcela
+        , null --cte_num_serie.numero_serie_leitor 
+        , null --cartao_bin
+        , null --cartao_holder
+        , 'Pix' as produto
+        , 'Pix'  as bandeira
+        , 'Venda' as  tipo_evento
+        , (horario - interval '3 hours')   --dt_criacao --data_inicial_transacao
+        ,  null --dt_pagamento -- data_prevista_pagamento
+        , 'aarin_api' as acquirer       
+        , 'consultar_pix_recebidos' as table_origin
+        , True as fl_concil
+        , py_timestamp::datetime
+    from {{ref('fin_aarin_consultar_pix_recebidos')}}	
+    where 1=1
+        and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos
+    {%- if is_incremental() %}
+        and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'consultar_pix_recebidos')
+    {%- endif %}
+
 	union all
 
     select id_cobranca
