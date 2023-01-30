@@ -10,42 +10,54 @@
 with cte_table as (
     select *
         , row_number() over(partition by transacao_id order by py_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_transacao')}}
+    from {{ref('rfd_net_transacao')}}
     where 1=1
-    {{ incremental_partition_where() }}
+    /*{% if is_incremental() %}
+        and dms_timestamp > (select max(dms_timestamp) from {{ this }})
+    {% endif %}*/
+        and dms_timestamp >= '2023-01-01'::datetime
 )
-select codigoevento::float::int as codigoevento
-    , case codsessao
-        when 'None' then null
-        when 'nan' then null
-        when 'NaT' then null
-        else codsessao::float::int end as "codigosessao"
-    , transacao_id::float::int as transacao_id
-    , data_realizacao::datetime as data_realizacao
-    , data_cadastro::datetime as data_cadastro
-    , tipo_operacao
-    , operacao
-    , forma_pagamento
-    , terminal
-    , cartao
-    , operador
-    , numero_mesa::float::int as numero_mesa
-    , pontovenda_id
-    , id_pdv
-    , nome_ponto
-    , modalidade_ponto_de_venda
-    , valor::float as valor
-    , bonus::float as bonus
-    , taxa_ativacao::float as taxa_ativacao
-    , gorjeta::float as gorjeta
-    , saldo_anterior::float as saldo_anterior
-    , saldo_atual::float as saldo_atual
-    , "status"
-    , case pessoa_id
-        when 'None' then null
-        when 'nan' then null
-        when 'NaT' then null
-        else pessoa_id::float::int end as "pessoa_id"
-    , py_timestamp
-from cte_table
-where rnk = 1
+select Transacao.intCodigoCliente as CodigoEvento
+    , Transacao.ClienteData_ID as CodSessao
+	, Transacao.Transacao_Id
+	, Transacao.sdtDataHora as "data_realizacao"
+	, Transacao.dtmDataHoraCadastro as "data_cadastro"
+	, TipoPontoVenda.vchDescricao as "tipo_operacao"
+	, Produto.vchNomeExpandido as "operacao"
+	, FormaPagamento.vchDescricao as "forma_pagamento"
+	, Transacao.vchSerialTerminal as "terminal"
+	, coalesce(ProdutoEstoque.chrNumeroPlastico,'') as "cartao"
+	, Transacao.vchLoginOperador as "operador"
+	, isnull(Transacao.intNumeroMesa, -1) as "numero_mesa"
+	, PontoVenda.Ponto_ID as PontoVenda_ID
+	, PontoVenda.vchCodigoPonto as "id_pdv"
+	, coalesce(PontoVenda.vchNomePonto, '') as "nome_ponto"
+	, coalesce(ModalidadeAplicacao.vchDescricao, '') as "modalidade_ponto_de_venda"
+	, coalesce(Transacao.numPrecoFace, 0) as "valor"
+	, coalesce(Transacao.numValorBonus, 0) as "bonus"
+	, coalesce(Transacao.numValorAtivacao, 0) as "taxa_ativacao"
+	, coalesce(Transacao.numValorGorjeta, 0) as "gorjeta"
+	, coalesce(Transacao.numSaldoAnterior, 0) as "saldo_anterior"
+	, coalesce(Transacao.numSaldoAtual, 0) as "saldo_atual"
+	, StatusTransacao.vchDescricao as "status"
+	, Transacao.Pessoa_ID
+from cte_table as Transacao
+join {{ref('rfd_net_produto')}} as Produto
+	on Transacao.sntCodigoOperadora = Produto.sntCodigoOperadora
+	and Transacao.sntCodigoProduto = Produto.sntCodigoProduto
+join {{ref('rfd_net_formapagamento')}} as FormaPagamento
+	on Transacao.tnyFormaPagamento = FormaPagamento.tnyFormaPagamento
+join {{ref('rfd_net_tipopontovenda')}} as TipoPontoVenda
+	on Transacao.tnyTipoAtivacaoCartao = TipoPontoVenda.tnyTipoPontoVenda
+join {{ref('rfd_net_pontovenda')}} as PontoVenda
+	on Transacao.intCodigoCliente = PontoVenda.intCodigoCliente
+	and Transacao.vchCodigoPonto = PontoVenda.vchCodigoPonto
+join {{ref('rfd_net_modalidadeaplicacao')}} as ModalidadeAplicacao
+	on PontoVenda.tnyModalidade = ModalidadeAplicacao.tnyModalidade
+join {{ref('rfd_net_statustransacao')}} as StatusTransacao
+	on Transacao.tnyStatus = StatusTransacao.tnyStatus
+left join {{ref('rfd_net_produtoestoque')}} as ProdutoEstoque
+	on Transacao.vchCodigoHello = ProdutoEstoque.vchCodigoHello
+where 1=1
+	and Transacao.tnyStatus = 2
+    and Transacao.rnk = 1
