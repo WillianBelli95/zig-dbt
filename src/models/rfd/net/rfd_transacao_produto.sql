@@ -15,9 +15,10 @@ with cte_table as (
         dms_timestamp::datetime as dms_timestamp
     from {{ ref('rfd_net_transacao') }}
     where 1=1
-    {% if is_incremental() %}
+    /*{% if is_incremental() %}
         and dms_timestamp::datetime >= (select max(dms_timestamp) from {{ this }})
-    {% endif %}
+    {% endif %}*/
+    and 
 )
 select
     cte_table.CodigoEvento,

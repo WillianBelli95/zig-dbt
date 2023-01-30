@@ -9,13 +9,13 @@
 
 with cte_table as (
     select *
-        , row_number() over(partition by transacao_id order by py_timestamp desc) as rnk
+        , row_number() over(partition by transacao_id order by dms_timestamp desc) as rnk_tmp
     from {{ref('rfd_net_transacao')}}
     where 1=1
     /*{% if is_incremental() %}
-        and dms_timestamp > (select max(dms_timestamp) from {{ this }})
+        and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }})
     {% endif %}*/
-        and dms_timestamp >= '2023-01-01'::datetime
+    and dms_timestamp::datetime >= '2023-01-01'::datetime
 )
 select Transacao.intCodigoCliente as CodigoEvento
     , Transacao.ClienteData_ID as CodSessao
@@ -41,6 +41,7 @@ select Transacao.intCodigoCliente as CodigoEvento
 	, coalesce(Transacao.numSaldoAtual, 0) as "saldo_atual"
 	, StatusTransacao.vchDescricao as "status"
 	, Transacao.Pessoa_ID
+    , Transacao.dms_timestamp::datetime as dms_timestamp
 from cte_table as Transacao
 join {{ref('rfd_net_produto')}} as Produto
 	on Transacao.sntCodigoOperadora = Produto.sntCodigoOperadora
@@ -60,4 +61,4 @@ left join {{ref('rfd_net_produtoestoque')}} as ProdutoEstoque
 	on Transacao.vchCodigoHello = ProdutoEstoque.vchCodigoHello
 where 1=1
 	and Transacao.tnyStatus = 2
-    and Transacao.rnk = 1
+    and Transacao.rnk_tmp = 1
