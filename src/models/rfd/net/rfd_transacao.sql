@@ -12,10 +12,9 @@ with cte_table as (
         , row_number() over(partition by transacao_id order by dms_timestamp desc) as rnk_tmp
     from {{ref('rfd_net_transacao')}}
     where 1=1
-    /*{% if is_incremental() %}
+    {% if is_incremental() %}
         and dms_timestamp::datetime > (select max(dms_timestamp) from {{ this }})
-    {% endif %}*/
-    and dms_timestamp::datetime >= '2023-01-01'::datetime
+    {% endif %}
 )
 select Transacao.intCodigoCliente as CodigoEvento
     , Transacao.ClienteData_ID as CodSessao
