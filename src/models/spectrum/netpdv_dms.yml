@@ -68,3 +68,9 @@ sources:
       - name: lnd_net_categoriadespesa
       - name: lnd_net_equipamentoadicional
       - name: lnd_net_tipoavaria
+      - name: lnd_net_movimentobaladeiroevento
+      - name: lnd_net_formapagamentorecarga
+      - name: lnd_net_metodopagamentobaladeiro
+      - name: lnd_net_movimentobaladeiro
+      - name: lnd_net_baladeiroevento
+      - name: lnd_net_baladeiroeventocartao
