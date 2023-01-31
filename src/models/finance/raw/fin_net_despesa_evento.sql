@@ -117,7 +117,7 @@ join
 	from	{{ ref('rfd_net_fechamentoeventoequipamentoavaria') }} f
             join    {{ ref('rfd_net_tipoequipamento') }} t (nolock)
                 on f.intTipoEquipamento = t.intTipoEquipamento
-            join    TipoAvaria ta (nolock)
+            join    {{ ref('rfd_net_tipoavaria') }} ta (nolock)
                 on ta.TipoAvaria_ID = f.TipoAvaria_ID
 
 	union all 
