@@ -48,3 +48,23 @@ sources:
       - name: lnd_net_modalidadeaplicacao
       - name: lnd_net_tipopontovenda
       - name: lnd_net_formapagamento
+      - name: lnd_net_fechamentoevento
+      - name: lnd_net_statusfechamentoevento
+      - name: lnd_net_fechamentoeventoalimentacaoequipe
+      - name: lnd_net_fechamentoeventocartoesnaodevolvidos
+      - name: lnd_net_fechamentoeventodespesalogistica
+      - name: lnd_net_fechamentoeventoequipamentoavaria
+      - name: lnd_net_fechamentoeventoequipamentonaodevolvido
+      - name: lnd_net_fechamentoeventoequipamentosubstituidodefeito
+      - name: lnd_net_fechamentoeventoequipetecnica
+      - name: lnd_net_fechamentoeventooutrasdespesas
+      - name: lnd_net_fechamentoeventoequipamentoadicionalutilizado
+      - name: lnd_net_fechamentoeventobobina
+      - name: lnd_net_tipopulseiracartao
+      - name: lnd_net_tipoequipamento
+      - name: lnd_net_tipodefeito
+      - name: lnd_net_funcaoequipetecnica
+      - name: lnd_net_tipopagamentodiariasextras
+      - name: lnd_net_categoriadespesa
+      - name: lnd_net_equipamentoadicional
+      - name: lnd_net_tipoavaria
