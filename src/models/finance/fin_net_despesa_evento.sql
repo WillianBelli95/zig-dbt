@@ -197,7 +197,7 @@ join
 	select	FechamentoEvento_ID,
 			'Equipe Tecnica - ' + fet.vchDescricao + ': Carga Horária' Despesa,
 			'-' FornecidoCliente,
-			(sntQtdHoras::text || sntQtdMinutos::text || '00' || right(sntQtdMinutos::text, 2))::int,
+			(sntQtdHoras::text || '00' || right(sntQtdMinutos::text, 2))::int,
 			(case bitPago when 1 then 'Sim' else 'Nao' end) Pago,
 			null numValorUnitario,
 			null numValorTotal,
