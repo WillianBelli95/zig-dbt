@@ -74,3 +74,4 @@ sources:
       - name: lnd_net_movimentobaladeiro
       - name: lnd_net_baladeiroevento
       - name: lnd_net_baladeiroeventocartao
+      - name: lnd_net_garcom
