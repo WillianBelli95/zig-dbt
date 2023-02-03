@@ -41,6 +41,7 @@ from	cte_table fe
 join 
 (
 	select	FechamentoEvento_ID,
+			FechamentoEvento_ID ID,
 			'Alimentacao da equipe' Despesa,
 			(case bitFornecidoCliente when 1 then 'Sim' else 'Nao' end) FornecidoCliente,
 			intQuantidade Quantidade,
@@ -53,6 +54,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoCartoesNaoDevolvidos_ID ID,
 			'Qtd de cartoes nao devolvidos (' + t.vchDescricao + ')' Despesa,
 			'-' FornecidoCliente,
 			intQtdCartoesNaoDevolvidos,
@@ -67,6 +69,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoCartoesNaoDevolvidos_ID,
 			'Qtd de cartoes dispobibilizados (' + t.vchDescricao + ')' Despesa,
 			'-' FornecidoCliente,
 			intQtdCartoesDisponibilizados,
@@ -81,6 +84,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoCartoesNaoDevolvidos_ID ID,
 			'Qtd de cartoes trocados por agua (' + t.vchDescricao + ')' Despesa,
 			'-' FornecidoCliente,
 			intQtdCartoesTrocadosAgua,
@@ -95,6 +99,7 @@ join
 	union all 
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoDespesaLogistica_ID ID,
 			'Despesa Logistica - ' + vchDescricao Despesa,
 			'-' FornecidoCliente,
 			intQuantidade,
@@ -107,6 +112,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipamentoAvaria_ID ID,
 			'Avaria - ' + t.vchDescricao + ' (' + ta.vchDescricao + ')' Despesa,
 			'-' FornecidoCliente,
 			intQuantidade,
@@ -123,6 +129,7 @@ join
 	union all 
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipamentoNaoDevolvido_ID ID,
 			'Equipamento nao devolvido - ' + t.vchDescricao Despesa,
 			'-' FornecidoCliente,
 			intQuantidade,
@@ -137,6 +144,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipamentoSubstituido_ID ID,
 			'Equipamento Substituido - ' + t.vchDescricao + ' (' + td.vchDescricao + ')' Despesa,
 			'-' FornecidoCliente,
 			intQuantidade,
@@ -153,6 +161,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipeTecnica_ID ID,
 			'Equipe Tecnica - ' + fet.vchDescricao + ' (Diárias Operação)' Despesa,
 			'-' FornecidoCliente,
 			intQtdDiarias,
@@ -167,6 +176,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipeTecnica_ID ID,
 			'Equipe Tecnica - ' + fet.vchDescricao + ' (Diárias Setup)' Despesa,
 			'-' FornecidoCliente,
 			intQtdDiariasSetup,
@@ -181,6 +191,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipeTecnica_ID ID,
 			'Equipe Tecnica - Diárias Extra: ' + isnull(tp.vchDescricao,'Não se aplica') Despesa,
 			'-' FornecidoCliente,
 			intQtdDiariasExtras,
@@ -195,6 +206,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipeTecnica_ID ID,
 			'Equipe Tecnica - ' + fet.vchDescricao + ': Carga Horária' Despesa,
 			'-' FornecidoCliente,
 			(sntQtdHoras::text || '00' || right(sntQtdMinutos::text, 2))::int,
@@ -209,6 +221,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoDespesas_ID ID,
 			vchDescricaoDespesa Despesa,
 			'-' FornecidoCliente,
 			intQuantidade,
@@ -223,6 +236,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEventoEquipamentoAdicionalUtilizado_ID ID,
 			'Equipamento adicional utilizado - ' + e.vchDescricao Despesa,
 			'-' FornecidoCliente,
 			intQuantidade,
@@ -237,6 +251,7 @@ join
 	union all
 
 	select	FechamentoEvento_ID,
+			FechamentoEvento_ID ID,
 			'Bobinas fornecidas' Despesa,
 			'-' FornecidoCliente,
 			intQtdBobinas,
@@ -258,4 +273,5 @@ group by
 		Despesas.Pago, 
 		despesas.numValorUnitario, 
 		despesas.numValorTotal,
-		despesas.Categoria
+		despesas.Categoria,
+		despesas.ID
