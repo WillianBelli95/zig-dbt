@@ -27,7 +27,7 @@ select b.vchNome Nome,
   b.vchEmail Email,  
   case  
  when mbe.chrTipoMovimento = 'D' and mbe.bitReembolso = 0 and mbe.Transacao_ID IS not null then ( select p.vchNomePonto  
-                   from {{ ref('rfd_net_transacao') }} t (nolock) join {{ ref('rfd_net_pontovenda') }} p (nolock)  
+                   from {{ ref('rfd_net_transacao') }} t join {{ ref('rfd_net_pontovenda') }} p  
                     on t.sntCodigoEmpresa = p.sntCodigoEmpresa  
                     and t.intCodigoCliente = p.intCodigoCliente  
                     and t.vchCodigoPonto = p.vchCodigoPonto  
@@ -45,26 +45,26 @@ select b.vchNome Nome,
   end vchMeioDePagamente,  
   ISNULL(MPB.vchUltimosDigitosCartao,'') vchUltimosDigitosCartao,  
   ISNULL(MPB.vchBandeiraCartao, '') vchBandeiraCartao
-from {{('rfd_net_movimentobaladeiroevento')}} mbe (nolock) join {{ ref('rfd_net_statustransacao')}} st    
+from {{ref('rfd_net_movimentobaladeiroevento')}} mbe join {{ ref('rfd_net_statustransacao')}} st    
   on mbe.tnyStatus = st.tnyStatus    
-  join {{ref('rfd_net_baladeiro')}} b (nolock)    
+  join {{ref('rfd_net_baladeiro')}} b    
   on mbe.Baladeiro_ID = b.Baladeiro_ID  
-  join {{ref('rfd_net_formapagamentorecarga')}} FPR (nolock)  
+  join {{ref('rfd_net_formapagamentorecarga')}} FPR  
   on mbe.tnyFormaPagamento = FPR.tnyFormaPagamento  
-  left join {{ref('rfd_net_metodopagamentobaladeiro')}} MPB (nolock)  
+  left join {{ref('rfd_net_metodopagamentobaladeiro')}} MPB  
   on mbe.MetodoPagamento_ID = MPB.MetodoPagamento_ID  
   and mbe.Baladeiro_ID = MPB.Baladeiro_ID    
-  left join {{ref('rfd_net_movimentobaladeiro')}} mb (nolock)    
+  left join {{ref('rfd_net_movimentobaladeiro')}} mb    
   on mbe.vchTransacaoAdquirente = mb.vchTransacaoAdquirente    
-  left join {{ref('rfd_net_transacao')}} t (nolock)    
+  left join {{ref('rfd_net_transacao')}} t    
   on mbe.Transacao_ID = t.Transacao_Id    
-  left join {{ref('rfd_net_produtoestoque')}} pe (nolock)    
+  left join {{ref('rfd_net_produtoestoque')}} pe    
   on t.vchCodigoHello = pe.vchCodigoHello    
-  left join {{ref('rfd_net_baladeiroevento')}} be (nolock)    
+  left join {{ref('rfd_net_baladeiroevento')}} be    
   on mbe.Baladeiro_ID = be.Baladeiro_ID  
   and mbe.intCodigoCliente = be.intCodigoCliente  
   left join {{ref('rfd_net_baladeiroeventocartao')}} bec  
   on mbe.BaladeiroCartao_ID = bec.BaladeiroCartao_ID    
   and mbe.intCodigoCliente = be.intCodigoCliente   
-  left join {{ref('rfd_net_produtoestoque')}} pe2 (nolock)    
+  left join {{ref('rfd_net_produtoestoque')}} pe2    
   on mbe.vchCodigoHello = pe2.vchCodigoHello     
