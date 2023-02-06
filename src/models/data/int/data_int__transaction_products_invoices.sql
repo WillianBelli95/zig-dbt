@@ -86,7 +86,8 @@ group by
 
 )
 
-select 
+select
+        dbt_id,
         cte_transaction_invoices.transactionid, 
         (rfd_events.beginat - interval '3 hours')::date as beginat, 
         cte_transaction_invoices.placeid, 
