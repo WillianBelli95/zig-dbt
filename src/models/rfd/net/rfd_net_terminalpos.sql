@@ -8,7 +8,7 @@
 }}
 
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_net_terminalpos' -%}
+{%- set source_table = 'lnd_net_terminalpos_180fd09769591560db9a9b1640791eaf' -%}
 
 with cte_table as (
     select

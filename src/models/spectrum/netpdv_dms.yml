@@ -168,7 +168,7 @@ sources:
       - name: lnd_net_adquirente
       - name: lnd_net_pagamentoadquirente_ea19f794db3f43fb101340c15f0f8ab6
       - name: lnd_net_transacaositef
-      - name: lnd_net_terminalpos
+      - name: lnd_net_terminalpos_180fd09769591560db9a9b1640791eaf
       - name: lnd_net_conta
       - name: lnd_net_transacaoformapagamento_a9f754d8b257426ca46bb827cd49044f
       - name: lnd_net_pagamentoconta
