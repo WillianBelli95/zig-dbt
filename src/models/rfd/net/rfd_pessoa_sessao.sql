@@ -2,38 +2,24 @@
 	config(
         enabled=true,
 		materialized="incremental",
-		unique_key="id",
-        tags=["netpdv"]
+		unique_key=["CodigoEvento", "CodSessao", "Pessoa_ID"],
+        tags=["netpdv", "hourly"]
 	)
 }}
 
 {% set table_id = "md5(codigoevento || codsessao || pessoa_id)" %}
 
-with cte_table as (
-    select {{ table_id }} as id
-        , codigoevento::float::int as codigoevento
-        , case codsessao
-            when 'None' then null
-            when 'nan' then null
-            when 'NaT' then null
-            else codsessao::float::int end as "codigosessao"
-        , case pessoa_id
-            when 'None' then null
-            when 'nan' then null
-            when 'NaT' then null
-            else pessoa_id::float::int end as pessoa_id
-        , row_number() over(partition by {{ table_id }} order by py_timestamp desc) as rnk
-    from {{source('spectrum','lnd_net_pessoa_sessao')}}
-    where 1=1
-    {{ incremental_partition_where() }}
-
-)
-select *
-{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
-    , coalesce(op, 'I') as op
-{% else %}
-	, 'I' as op
-{% endif %}
-from cte_table
-where rnk = 1
-    and pessoa_id is not null
+select
+    intCodigoCliente as CodigoEvento,
+    ClienteData_ID as CodSessao,
+    Pessoa_ID,
+    max(dms_timestamp)::datetime as dms_timestamp
+from {{ref('rfd_net_transacao')}}
+where
+    1=1
+    and Pessoa_ID is not null
+    {% if is_incremental() %}
+    and dms_timestamp >= (select max(dms_timestamp) from {{ this }})
+    {% endif %}
+group by
+    1, 2, 3

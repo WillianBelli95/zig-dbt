@@ -18,11 +18,13 @@ with cte_table as (
 	from {{ ref('data_int__users_union') }}
 	where documento is not null
 )
-select cte_table.documento
+select
+	cte_table.documento
 	, zig_users.cd_users as cd_zig
 	, net_users.cd_users as cd_net
+	, bal_users.cd_users as cd_bal
     {%- for field in fields %}
-	, coalesce(net_users.{{ field }}, zig_users.{{ field }}) as {{ field }}
+	, coalesce(bal_users.{{ field }}, net_users.{{ field }}, zig_users.{{ field }}) as {{ field }}
     {%- endfor %}
 from cte_table
 left join {{ ref('data_int__users_union') }} as zig_users on cte_table.documento = zig_users.documento and zig_users.sistema = 'zig'

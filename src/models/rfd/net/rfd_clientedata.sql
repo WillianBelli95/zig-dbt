@@ -1,24 +1,22 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="codsessao",
-        enabled=true,
-        tags=["netpdv"]
+		unique_key=["codsessao", "codevento"],
+        tags=["netpdv", "hourly"]
 	)
 }}
 
-with cte_table as (
-    select *
-        , row_number() over(partition by codsessao order by coalesce(py_timestamp, '1900-01-01'::datetime) desc) as rnk
-    from {{source('spectrum','lnd_net_clientedata')}}
-    where 1=1
-    {{ incremental_partition_where() }}
-)
-select codsessao
-    , codevento
-    , {{ normalize_null_values('descricao', '') }}
-    , {{ normalize_null_values('dtminicio', 'datetime') }}
-    , {{ normalize_null_values('dtmfim', 'datetime') }}
-    , py_timestamp
-from cte_table
-where rnk = 1
+select
+  ClienteData_ID as codsessao
+  , intCodigoCliente as codevento
+  , vchDescricao as descricao
+  , dtmInicio
+  , dtmFim
+  , dms_timestamp::datetime as dms_timestamp
+from
+    {{ref('rfd_net_clientedata')}} (nolock)
+where
+    1=1
+    {% if is_incremental() %}
+    and dms_timestamp >= (select max(dms_timestamp) from {{ this }})
+    {% endif %}

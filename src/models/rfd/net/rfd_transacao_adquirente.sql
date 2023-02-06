@@ -3,7 +3,7 @@
 		materialized="incremental",
 		unique_key="id",
         enabled=false,
-        tags=["netpdv"]
+        tags=["netpdv", "hourly"]
 	)
 }}
 

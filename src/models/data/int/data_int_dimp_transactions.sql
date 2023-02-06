@@ -36,15 +36,18 @@ select    fin_acquirer_conciliation.transaction_date as datetime
             when upper(fin_acquirer_conciliation.transaction_type) in ('DEBIT') then '2'
             else '9' end as transaction_type_id
         ,case
-            when fin_acquirer_conciliation.integration_bandeira in ('VISA ELECTRON','Visa Electron','VISA ELECTRON','VISA','Visa') then '1'
-            when fin_acquirer_conciliation.integration_bandeira in ('MAESTRO','MASTERCARD','MASTERCARD','Mastercard') then '2'
-            when fin_acquirer_conciliation.integration_bandeira in ('AMEX','AMERICAN EXPRESS','AMEX') then '3'
+            when fin_acquirer_conciliation.integration_bandeira ilike '%visa%' then '1'
+            when fin_acquirer_conciliation.integration_bandeira ilike '%master%' then '2'
+            when fin_acquirer_conciliation.integration_bandeira ilike '%maestro%' then '2'
+            when fin_acquirer_conciliation.integration_bandeira ilike '%AMEX%'then '3'
+            when fin_acquirer_conciliation.integration_bandeira ilike '%AMERICAN%' then '3'
+            when fin_acquirer_conciliation.integration_bandeira ilike '%EXPRESS%' then '3'
             when fin_acquirer_conciliation.integration_bandeira in ('BANRICOMPRAS','ELO','HIPERCARD','ELO DEBITO','ELO CREDITO','BRAND','SOROCRED CREDITO','ELO','HIPERCARD','CABAL','Cabal','cabal') then '99'
             when fin_acquirer_conciliation.integration_bandeira in ('PIX','Pix','pix') then '9'
             else '0' end as bandeira_id
 from {{ref('fin_acquirer_conciliation')}}  
 where fin_acquirer_conciliation.transaction_date::date >= '2022-01-01'
-        and fin_acquirer_conciliation.acquirer not in ('aarin', 'adyen')
+        and fin_acquirer_conciliation.acquirer not in ('aarin', 'adyen', 'aarin_pix')
         and fin_acquirer_conciliation.transaction_value > 0
         and fin_acquirer_conciliation.status not in ('Não conciliado adquirente')
 order by 1,2,3,5

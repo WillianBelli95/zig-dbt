@@ -2,7 +2,8 @@
 	config(
 		materialized="incremental",
 		unique_key="sha256",
-        post_hook="delete from {{this}} where op = 'D'"
+        post_hook="delete from {{this}} where op = 'D'",
+        tags=["hourly", "zigpay"]
 	)
 }}
 

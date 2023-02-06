@@ -2,8 +2,8 @@
 	config(
         enabled=true,
 		materialized="incremental",
-		unique_key=["id_produto", "codigoevento", "codsessao"],
-        tags=["netpdv"]
+		unique_key=["Transacao_ID", "id_produto", "codigoevento", "codsessao"],
+        tags=["netpdv", "hourly"]
 	)
 }}
 

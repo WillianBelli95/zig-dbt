@@ -1,3 +1,9 @@
+{{
+	config(
+        tags=["hourly", "zigpay"]
+	)
+}}
+
 WITH cte_buyer_payments AS (
     SELECT eventId, userId
         , COALESCE(sum(CASE WHEN buyer_payments.paid THEN buyer_payments.value ELSE 0 END), 0) paid
