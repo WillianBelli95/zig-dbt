@@ -635,7 +635,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	/*{#select	Passagem.Proposta_ID,
+	select	Passagem.Proposta_ID,
 			31 tnyServico,
 			'Pagante: ' + isnull(ps.vchDescricao,'') + ' - Responsavel: ' + isnull(rs.vchDescricao,'') Descricao,
 			null,
@@ -649,7 +649,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	select	AlimentacaoSetup.Proposta_ID,
+	/*{#select	AlimentacaoSetup.Proposta_ID,
 			32 tnyServico,
 			'Pagante: ' + isnull(ps.vchDescricao,'') + ' - Responsavel: ' + isnull(rs.vchDescricao,'') Descricao,
 			null,
@@ -974,7 +974,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	/*{#select	MinimoGarantido.Proposta_ID,
+	select	MinimoGarantido.Proposta_ID,
 			52 tnyServico,
 			'Valor' + (case MinimoGarantido.tnyTipoCobranca when 2 then ' (Por Máquina)' else '' end) Descricao,
 			null,
@@ -983,7 +983,7 @@ select	PercRemuneracao.Proposta_ID,
 			85 ID
 	from	{{ref('rfd_net_propostaservico_minimogarantido')}} MinimoGarantido
 
-	union all#}*/
+	union all
 
 	select	CAP.Proposta_ID,
 			53 tnyServico,
@@ -1063,7 +1063,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	/*{#select	Totem.Proposta_ID,
+	select	Totem.Proposta_ID,
 			59 tnyServico,
 			'Taxa Crédito (Cobrança ' + rtrim(periodicidade.vchDescricao) + ')' Descricao,
 			null,
@@ -1109,7 +1109,7 @@ select	PercRemuneracao.Proposta_ID,
 	from	{{ref('rfd_net_propostaservico_totem')}} Totem join {{ref('rfd_net_periodicidadecobrancaservico')}} periodicidade
 				on Totem.tnyPeriodicidadeCobranca = periodicidade.tnyPeriodicidadeCobranca
 
-	union all#}*/
+	union all
 
 	select	ConfiguracaoRecargaAntecipada.Proposta_ID,
 			60 tnyServico,
@@ -1368,7 +1368,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	/*{#select	VendaTag.Proposta_ID,
+	select	VendaTag.Proposta_ID,
 			64 tnyServico,
 			'Quantidade Tag Vendida (' + (case when tnyTipTag = 1 then 'Padrão' when tnyTipTag = 2 then 'Personalizado' else '' end) + ')' Descricao,
 			null,
@@ -1388,7 +1388,7 @@ select	PercRemuneracao.Proposta_ID,
 			121 ID
 	from	{{ref('rfd_net_propostaservico_vendatag')}} VendaTag
 
-	union all#}*/
+	union all
 
 	select	Setup.Proposta_ID,
 			65 tnyServico,

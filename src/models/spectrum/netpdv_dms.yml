@@ -110,7 +110,7 @@ sources:
       - name: lnd_net_propostaservico_hospedagem
       - name: lnd_net_paganteservico
       - name: lnd_net_responsavelservico
-      - name: lnd_net_propostaservico_passagem
+      - name: lnd_net_propostaservico_passagem_ec97c751a9bf4ad5705e822ff0ac5c35
       - name: lnd_net_propostaservico_alimentacaosetup
       - name: lnd_net_propostaservico_logisticaequipamento
       - name: lnd_net_propostaservico_diariasetup
@@ -135,14 +135,14 @@ sources:
       - name: lnd_net_periodicidadecobrancaservico_b6445be4ce2ad08f608c2c19a6fce241
       - name: lnd_net_propostaservico_taxasistema
       - name: lnd_net_propostaservico_tagsativadas
-      - name: lnd_net_propostaservico_minimogarantido
+      - name: lnd_net_propostaservico_minimogarantido_6ef911cdb75c75d499f72fad70b77f50
       - name: lnd_net_propostaservico_cap
       - name: lnd_net_propostaservico_antecipacao
       - name: lnd_net_propostaservico_spread
       - name: lnd_net_propostaservico_aluguelmaquina
       - name: lnd_net_propostaservico_app
       - name: lnd_net_propostaservico_qrautoatendimento
-      - name: lnd_net_propostaservico_totem
+      - name: lnd_net_propostaservico_totem_16047a276b2a6d089205f9e798b36d2e
       - name: lnd_net_propostaservico_configuracaorecargaantecipada
       - name: lnd_net_propostaservico_residuo
       - name: lnd_net_propostaservico_reembolso
