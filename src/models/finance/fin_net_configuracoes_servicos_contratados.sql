@@ -1,7 +1,7 @@
 {{
 	config(
 		materialized="view",
-        tags=["netpdv"],
+        tags=["netpdv", "hourly"],
         enabled=true,
     )
 }}

@@ -3,7 +3,7 @@
         enabled=true,
 		materialized="incremental",
 		unique_key=["Transacao_ID", "id_produto", "codigoevento", "codsessao"],
-        tags=["netpdv"]
+        tags=["netpdv", "hourly"]
 	)
 }}
 

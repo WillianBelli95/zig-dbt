@@ -6,8 +6,6 @@
 	)
 }}
 
-{#- Query Variables -#}
-
 SELECT
     md5(buyer_pre_payments.id || 'pre') as dbt_id
   , buyer_pre_payments.id

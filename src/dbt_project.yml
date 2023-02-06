@@ -47,6 +47,7 @@ models:
       enabled: true
       materialized: table
       schema: rfd
+      tags: ["rfd"]
     finance:
       enabled: true
       materialized: table

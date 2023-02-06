@@ -2,7 +2,7 @@
     config(
         materialized='incremental',
         unique_key='intcodigocliente',
-        tags=["netpdv"]
+        tags=["netpdv", "hourly"]
     )
 }}
 

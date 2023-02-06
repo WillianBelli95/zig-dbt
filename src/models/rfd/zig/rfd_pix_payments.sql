@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
 		unique_key="id",
-        tags=["concil"]
+        tags=["concil", "hourly", "zigpay"]
 	)
 }}
 

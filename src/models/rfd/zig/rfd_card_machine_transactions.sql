@@ -3,7 +3,7 @@
 		materialized="incremental",
 		unique_key="id",
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["concil"]
+        tags=["concil", "hourly", "zigpay"]
 	)
 }}
 

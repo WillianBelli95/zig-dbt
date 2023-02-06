@@ -3,7 +3,7 @@
 		materialized="incremental",
 		unique_key=["sntCodigoEmpresa", "intCodigoCliente", "Concessionaria_ID"],
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["netpdv"]
+        tags=["netpdv", "hourly"]
 	)
 }}
 

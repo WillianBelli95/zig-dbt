@@ -1,7 +1,8 @@
 {{
 	config(
 		materialized="incremental",
-		unique_key="id"
+		unique_key="id",
+        tags=["hourly", "zigpay"]
 	)
 }}
 
@@ -25,7 +26,7 @@ select id
     , transactionid
     , createdat
     , py_timestamp
-{% if is_column_present('{{ this.schema }}','{{ this.table }}', 'op') > 0 %}
+{% if is_column_present(this.schema, this.table, 'op') > 0 %}
     , coalesce(op, 'I') as op
 {% else %}
 	, 'I' as op

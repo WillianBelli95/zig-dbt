@@ -2,7 +2,7 @@
 	config(
 		materialized="incremental",
 		unique_key=["codsessao", "codevento"],
-        tags=["netpdv"]
+        tags=["netpdv", "hourly"]
 	)
 }}
 

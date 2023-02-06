@@ -3,7 +3,7 @@
 		materialized="incremental",
 		unique_key=["tnyServico"],
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["netpdv"]
+        tags=["netpdv", "hourly"]
 	)
 }}
 
