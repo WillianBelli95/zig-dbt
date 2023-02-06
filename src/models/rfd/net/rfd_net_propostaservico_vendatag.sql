@@ -4,12 +4,12 @@
 		unique_key=["Proposta_ID"],
         post_hook="delete from {{this}} where op = 'D'",
         tags=["netpdv", "hourly"],
-        enabled=false
+        enabled=true
 	)
 }}
 
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_net_propostaservico_vendatag' -%}
+{%- set source_table = 'lnd_net_propostaservico_vendatag_f2f42ea9aa2d3c1b0abf113853d511e5' -%}
 
 with cte_table as (
     select

@@ -149,7 +149,7 @@ sources:
       - name: lnd_net_responsabilidadeservico
       - name: lnd_net_propostaservico_comodatotag
       - name: lnd_net_custoresponsabilidadeservico_5c759037b312e5c99d3b0b07d03ea9e0
-      - name: lnd_net_propostaservico_vendatag
+      - name: lnd_net_propostaservico_vendatag_f2f42ea9aa2d3c1b0abf113853d511e5
       - name: lnd_net_propostaservico_setup
       - name: lnd_net_propostaservico_operadores
       - name: lnd_net_tipofuncaoequipetecnica
@@ -164,4 +164,13 @@ sources:
       - name: lnd_net_propostaservico_delivery
       - name: lnd_net_servico_782fc756b8bca0354838b6f616b2bb02
       - name: lnd_net_custoreembolso_7c656c5b0f1088aef126a07552ea35ea
-      
+      - name: lnd_net_transacaoaplicativo
+      - name: lnd_net_adquirente
+      - name: lnd_net_pagamentoadquirente_ea19f794db3f43fb101340c15f0f8ab6
+      - name: lnd_net_transacaositef
+      - name: lnd_net_terminalpos
+      - name: lnd_net_conta
+      - name: lnd_net_transacaoformapagamento_a9f754d8b257426ca46bb827cd49044f
+      - name: lnd_net_pagamentoconta
+      - name: lnd_net_grupoevento
+      - name: lnd_net_statuscartaomifare_c585d55b4f3859c7e3ad2f4aaafbf232
