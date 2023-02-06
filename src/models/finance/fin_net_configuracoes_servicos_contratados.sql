@@ -256,7 +256,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	/*{#select	Bobinas.Proposta_ID,
+	select	Bobinas.Proposta_ID,
 			12 tnyServico,
 			'Valor Unutario - Bobina Padrao' Descricao,
 			null,
@@ -276,7 +276,7 @@ select	PercRemuneracao.Proposta_ID,
 			23 ID
 	from	{{ref('rfd_net_propostaservico_bobinas')}} Bobinas
 
-	union all#}*/
+	union all
 
 	select	RecargaAntecipada.Proposta_ID,
 			13 tnyServico,
@@ -1533,7 +1533,7 @@ select	PercRemuneracao.Proposta_ID,
 
 	union all
 
-	/*{#select	Bobinas.Proposta_ID,
+	select	Bobinas.Proposta_ID,
 			76 tnyServico,
 			'Valor' Descricao,
 			null,
@@ -1542,7 +1542,7 @@ select	PercRemuneracao.Proposta_ID,
 			134 ID
 	from	{{ref('rfd_net_propostaservico_bobinas')}} Bobinas
 
-	union all#}*/
+	union all
 
 	select	Delivery.Proposta_ID,
 			77 tnyServico,

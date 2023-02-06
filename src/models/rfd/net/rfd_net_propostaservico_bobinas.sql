@@ -3,8 +3,7 @@
 		materialized="incremental",
 		unique_key=["Proposta_ID"],
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["netpdv", "hourly"],
-        enabled=false
+        tags=["netpdv", "hourly"]
 	)
 }}
 
