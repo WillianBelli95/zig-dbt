@@ -10,8 +10,8 @@ with cte_table as (
     select *
         , rank() over(partition by "datareferencia" order by "dms_timestamp" desc) as rnk
     from {{source('spectrum','lnd_net_faturamento_forma_pagamento')}}
-    /*where 1=1
-    {{ incremental_partition_where() }}*/
+    where 1=1
+    {{ incremental_partition_where() }}
 )
 select dms_id
     , {{ normalize_null_values('CodEvento', 'int') }} as CodEvento
