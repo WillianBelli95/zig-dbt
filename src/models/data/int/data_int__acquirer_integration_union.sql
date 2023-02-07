@@ -490,7 +490,7 @@ union all
         , 'Pix' as produto
         , 'Pix'  as bandeira
         , 'Venda' as  tipo_evento
-        , (horario - interval '3 hours')   --dt_criacao --data_inicial_transacao
+        ,  horario  as  dt_criacao  
         ,  null --dt_pagamento -- data_prevista_pagamento
         , 'aarin_api' as acquirer       
         , 'consultar_pix_recebidos' as table_origin
