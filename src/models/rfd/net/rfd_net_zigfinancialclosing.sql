@@ -3,7 +3,8 @@
 		materialized="incremental",
 		unique_key="historicoenvio_id",
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["netpdv", "hourly"]
+        tags=["netpdv", "hourly"],
+        enabled=false
 	)
 }}
 
