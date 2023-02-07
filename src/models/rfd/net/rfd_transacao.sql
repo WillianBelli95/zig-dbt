@@ -17,7 +17,7 @@ with cte_table as (
     {% endif %}
 )
 select Transacao.intCodigoCliente as CodigoEvento
-    , Transacao.ClienteData_ID as CodSessao
+    , Transacao.ClienteData_ID as CodigoSessao
 	, Transacao.Transacao_Id
 	, Transacao.sdtDataHora as "data_realizacao"
 	, Transacao.dtmDataHoraCadastro as "data_cadastro"
