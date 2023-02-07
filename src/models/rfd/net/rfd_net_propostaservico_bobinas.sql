@@ -14,7 +14,7 @@ with cte_table as (
     select
         *,
         row_number() over(
-            partition by "Proposta_ID""
+            partition by "Proposta_ID"
             order by
                 dms_timestamp desc
             {%- if is_column_present(source_schema, source_table, 'op') > 0 %}
