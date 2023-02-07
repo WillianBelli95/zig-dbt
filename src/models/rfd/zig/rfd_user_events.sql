@@ -1,6 +1,6 @@
 {{
 	config(
-        tags=["hourly", "zigpay"]
+        tags=["zigpay"]
 	)
 }}
 
