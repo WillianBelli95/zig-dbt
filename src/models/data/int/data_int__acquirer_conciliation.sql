@@ -12,7 +12,9 @@ cte_integration as (
 		produto, 
 		valor_transacao, 
 		valor_comissao_venda, 
-		acquirer, 
+		case
+			when acquirer = 'aarin_api' then 'aarin'
+		else acquirer end as acquirer, 
 		cod_terminal, 
 		chave_concil,
 		cod_ec,
@@ -27,7 +29,7 @@ cte_integration as (
 		and (data_int__acquirer_integration_union.produto <> 'Saldo' or data_int__acquirer_integration_union.produto is null)	
 	    and data_int__acquirer_integration_union.dt_transacao >= '2022-01-01'::date   
 		and data_int__acquirer_integration_union.fl_concil = True
-		and data_int__acquirer_integration_union.acquirer <> 'aarin_api' -- temporario para evitar conflito. 
+		--and data_int__acquirer_integration_union.acquirer <> 'aarin_api' -- temporario para evitar conflito. 
 	group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
 )
 , cte_transaction as (

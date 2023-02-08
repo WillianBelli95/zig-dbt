@@ -1,14 +1,27 @@
+{{
+    config(    
+        tags=['concil']
+    )
+}}
+
+
 with cte_tabela as (
-select data
-, lag(valor, 1) over(order by data asc)
-, valor 
-, lead (valor, 1)over(order by data asc) 
-from finance.fin_aarin_extrato_bancario 
-where 1 = 1 
---and data::date = '2023-02-03' 
-and tipo = 'Tarifa'
-)
-select * 
+select
+          lag(data, 1) over(order by data asc) as data_inicial
+        , data as data_final
+        , lag(valor, 1) over(order by data asc) as lag_valor
+        , valor 
+        , lead(valor, 1)over(order by data asc) as lead_valor
+from 
+        finance.fin_aarin_extrato_bancario 
+where 1 = 1  
+        and tipo = 'Tarifa'
+) 
+select 
+    	data_inicial
+        , data_final
+        , lag_valor
+        , valor 
 from  cte_tabela
-where valor <> "lead"
-order by data asc
+where valor <> lead_valor
+order by data_final asc

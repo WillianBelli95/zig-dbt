@@ -33,6 +33,14 @@ with cte_numrv as (
             cte_ady_comission.commission_sc + cte_ady_comission.markup_sc + cte_ady_comission.scheme_fees_sc + cte_ady_comission.interchange_sc as total_comissao
 	    from 												
                 cte_ady_comission
+
+), cte_range as (
+    select
+		*		
+from 
+		FINANCE.fin_aarin_extrato_bancario_lag
+order by 
+		1 asc
 ), cte_table as (
     select 
     	id as "id"
@@ -481,7 +489,7 @@ union all
         , id_recebimento -- (cartao_bin) || (nsu) ||(numero_serie_leitor)
         , id_cobranca -- codigo_transacao        
         , valor_cobranca_aarin --valor_original_transacao
-        , null --valor_retido_aarin -- taxa_intermediacao
+        , cte_range.valor --valor_retido_aarin -- taxa_intermediacao
         , null --quantidade_parcela
         , valor_cobranca_aarin --valor_parcela
         , null --cte_num_serie.numero_serie_leitor 
@@ -497,11 +505,16 @@ union all
         , True as fl_concil
         , py_timestamp::datetime
     from {{ref('fin_aarin_consultar_pix_recebidos')}}	
+    join
+		cte_range
+on
+		fin_aarin_consultar_pix_recebidos.horario > cte_range.data_inicial and fin_aarin_consultar_pix_recebidos.horario <= cte_range.data_final 		
     where 1=1
-        and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos
+        and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos        
     {%- if is_incremental() %}
         and py_timestamp::datetime > (select max(dms_timestamp) - interval '1 days' from {{ this }} where table_origin = 'consultar_pix_recebidos')
     {%- endif %}
+        
 
 	union all
 
