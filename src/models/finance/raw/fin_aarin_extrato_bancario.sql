@@ -1,6 +1,7 @@
 {{
     config(        
         materialized="incremental",
+        tags=['concil'],
         unique_key = 'id'
     )
 }}
