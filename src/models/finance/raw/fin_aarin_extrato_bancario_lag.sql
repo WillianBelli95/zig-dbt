@@ -13,7 +13,7 @@ select
         , valor 
         , lead(valor, 1)over(order by data asc) as lead_valor
 from 
-        finance.fin_aarin_extrato_bancario 
+        {{ref('fin_aarin_extrato_bancario')}}
 where 1 = 1  
         and tipo = 'Tarifa'
 ) 
