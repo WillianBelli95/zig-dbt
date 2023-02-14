@@ -8,7 +8,12 @@
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_arn_pix' -%}
 
-
+with cte_table as (
+    select *
+        , row_number() over(partition by e2eid order by py_timestamp desc) as rnk
+    from {{source(source_schema, source_table)}}
+    where 1=1
+)
 select 
         nullif(json_extract_path_text(pagador, 'nome', true), '') as nome_pagador, 
         Coalesce(
@@ -24,4 +29,6 @@ select
         infopagador,
         report_account,
         py_timestamp
- from {{source(source_schema, source_table)}}
+ from cte_table
+ where 1 = 1
+    and rnk = 1
