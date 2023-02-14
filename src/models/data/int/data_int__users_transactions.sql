@@ -1,7 +1,10 @@
 select 
         rfd_users.name as nome,
         rfd_users.CPF,
+        rfd_places.id as placeid, 
+        rfd_places.name as place_name, 
         rfd_products.name as produto,
+        (rfd_events.beginat - interval '3 hours') as "data", 
         count(rfd_products.id) as contagem_produto
 from 
         {{ ref('data_int__transaction_payments')}}
@@ -32,4 +35,7 @@ where
 group by
         rfd_users.name,
         rfd_users.CPF,
-        rfd_products.name
+        rfd_places.id, 
+        rfd_places.name, 
+        rfd_products.name,
+        (rfd_events.beginat - interval '3 hours') 
