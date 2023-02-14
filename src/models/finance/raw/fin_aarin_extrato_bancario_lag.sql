@@ -23,5 +23,6 @@ select
         , lag_valor
         , valor 
 from  cte_tabela
-where valor <> lead_valor
+where 1 = 1
+        and valor <> lead_valor or lead_valor is null 
 order by data_final asc

@@ -505,10 +505,10 @@ union all
         , True as fl_concil
         , py_timestamp::datetime
     from {{ref('fin_aarin_consultar_pix_recebidos')}}	
-    left join
+    join
 		cte_range
 on
-		fin_aarin_consultar_pix_recebidos.horario > cte_range.data_inicial and fin_aarin_consultar_pix_recebidos.horario <= cte_range.data_final 		
+		fin_aarin_consultar_pix_recebidos.horario > cte_range.data_inicial and fin_aarin_consultar_pix_recebidos.horario <= coalesce(cte_range.data_final, getdate())		
     where 1=1
         and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos        
     {%- if is_incremental() %}
