@@ -102,8 +102,11 @@ select codigo
     , sum(qtd) as total
     , max(data_registro) as ultimo_registro
     , max(file_name) as ultimo_arquivo
+    , clientes.place_id
 from cte_table
     left join {{ref('clientes')}}
 on cte_table.destino_id = clientes.place_id
 where "filter" = 'considerar'
-group by 1,2,3,4,5,6,7,8,9
+group by
+    1,2,3,4,5,6,7,8,9,
+    13
