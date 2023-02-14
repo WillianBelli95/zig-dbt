@@ -8,6 +8,11 @@
 {%- set source_schema = 'spectrum' -%}
 {%- set source_table = 'lnd_saf_file_type_aj' -%} 
 
+with cte_table as (
+    select *
+         , row_number() over(partition by numero_ro, codigo_ajuste order by dms_timestmp  desc) rnk 
+    from {{source(source_schema, source_table)}} 
+)
 select
       tipo_registro,
       identificacao_loja,
@@ -51,7 +56,8 @@ select
       numero_ro,
       tipo_conta,
       conta_pagamento,
-      dms_timestmp as dms_timestamp
-from {{source(source_schema, source_table)}}
-/*where 1=1
-    {{ incremental_partition_where() }}*/
+      dms_timestmp as dms_timestamp     
+from cte_table
+where 1=1
+      and  rnk = 1    
+   
