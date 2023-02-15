@@ -36,11 +36,11 @@ with cte_numrv as (
 
 ), cte_range as (
     select
-		*		
-from 
-		FINANCE.fin_aarin_extrato_bancario_lag
-order by 
-		1 asc
+		    *
+    from 
+            {{ref('fin_aarin_extrato_bancario_lag')}}
+    order by 
+            1 asc
 ), cte_table as (
     select 
     	id as "id"
@@ -507,7 +507,7 @@ union all
     from {{ref('fin_aarin_consultar_pix_recebidos')}}	
     join
 		cte_range
-on
+    on
 		fin_aarin_consultar_pix_recebidos.horario > cte_range.data_inicial and fin_aarin_consultar_pix_recebidos.horario <= coalesce(cte_range.data_final, getdate())		
     where 1=1
         and cpf_cnpj <> '26356125000142' -- pedido em 14/10/22 por Liliane Santos        
