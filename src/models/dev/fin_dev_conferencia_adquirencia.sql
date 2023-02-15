@@ -1,7 +1,7 @@
 {{
     config(
-        materialized='incremental',
-        unique_key=[]
+		enabled=false
+        materialized='incremental'
     )
 }}
 

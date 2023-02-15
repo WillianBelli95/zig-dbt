@@ -1,7 +1,7 @@
 {{
 	config(
         materialized='view',
-        enabled=true
+        enabled=false
 	)
 }}
 
