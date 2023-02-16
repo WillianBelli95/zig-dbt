@@ -18,9 +18,9 @@ with cte_table as (
 )
 
 
-        select 
-            "id" as ticket_id, 
-            "external_id", 
+        select  
+             {{normalize_null_values('id','bigint') }} as ticket_id, 
+             {{normalize_null_values('external_id','bigint') }} as external_id,
             json_extract_path_text("via", 'channel',  true) as channel, 
             {{normalize_null_values('created_at','datetime') }} as created_at, 
             {{normalize_null_values('updated_at','datetime') }} as updated_at, 
@@ -28,24 +28,24 @@ with cte_table as (
             "subject", 
             "priority", 
             "status", 
-            "recipient", 
-            "requester_id", 
-            "submitter_id", 
-            "assignee_id", 
-            "organization_id", 
-            "group_id", 
-            "collaborator_ids", 
-            "follower_ids", 
-            "problem_id",
+            "recipient",
+             {{normalize_null_values('requester_id','bigint') }} as requester_id,
+             {{normalize_null_values('submitter_id','bigint') }} as submitter_id,
+             {{normalize_null_values('assignee_id','bigint') }} as assignee_id,   
+             {{normalize_null_values('organization_id','bigint') }} as organization_id,   
+             {{normalize_null_values('group_id','bigint') }} as group_id,
+             {{normalize_null_values('collaborator_ids','bigint') }} as collaborator_ids,       
+             {{normalize_null_values('follower_ids','bigint') }} as follower_ids,       
+             {{normalize_null_values('problem_id','bigint') }} as problem_id,                                                                                                   
             "has_incidents", 
             "is_public", 
             json_extract_path_text("satisfaction_rating", 'score',  true) as satisfaction_rating,
-            "custom_status_id", 
-            "ticket_form_id", 
-            "brand_id", 
+             {{normalize_null_values('custom_status_id','bigint') }} as custom_status_id,   
+             {{normalize_null_values('ticket_form_id','bigint') }} as ticket_form_id,   
+             {{normalize_null_values('brand_id','bigint') }} as brand_id,                                         
             "allow_channelback", 
             "allow_attachments", 
-            "deleted_ticket_form_id"
+             {{normalize_null_values('deleted_ticket_form_id','bigint') }} as deleted_ticket_form_id            
 
 
         from cte_table
