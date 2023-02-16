@@ -19,7 +19,7 @@ with cte_table as (
 
 
         select 
-            "id" as user_id, 
+            {{normalize_null_values('id','bigint') }} as user_id, 
             "url", 
             "name" as user_name,
             "email",
@@ -27,7 +27,7 @@ with cte_table as (
             {{normalize_null_values('updated_at','datetime') }} as updated_at,
             "phone", 
             "shared_phone_number", 
-            "organization_id", 
+             {{normalize_null_values('organization_id','bigint') }} as organization_id, 
             "role", 
             "verified", 
             "tags", 
@@ -35,7 +35,7 @@ with cte_table as (
             "active", 
             {{normalize_null_values('last_login_at','datetime') }} as last_login_at,
             "suspended", 
-            "default_group_id", 
+            {{normalize_null_values('default_group_id','bigint') }} as default_group_id,             
             json_extract_path_text("user_fields", 'social_messaging_user_info',  true) as social_messaging_user_info,  
             json_extract_path_text("user_fields", 'whatsapp',  true) as whatsapp 
 
