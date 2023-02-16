@@ -19,7 +19,7 @@ with cte_table as (
 
 
         select 
-            "id" as id, 
+             {{normalize_null_values('id','bigint') }} as id, 
             "url", 
             "name" as place_name,
             "shared_tickets", 
@@ -27,7 +27,7 @@ with cte_table as (
             "external_id" as zig_place_id,
             {{normalize_null_values('created_at','datetime') }} as created_at, 
             {{normalize_null_values('updated_at','datetime') }} as updated_at,
-            "group_id" as group_id, 
+            {{normalize_null_values("group_id",'bigint') }} as group_id, 
             "tags" as tags, 
             json_extract_path_text("organization_fields", 'organizacao',  true) as organization,  
             json_extract_path_text("organization_fields", 'polo',  true) as polo 
