@@ -174,3 +174,5 @@ sources:
       - name: lnd_net_pagamentoconta
       - name: lnd_net_grupoevento
       - name: lnd_net_statuscartaomifare_c585d55b4f3859c7e3ad2f4aaafbf232
+      - name: lnd_net_notafiscal_16a8a31d8879d87c7cdfc3e47e9a45e2
+      - name: lnd_net_nf_logconsulta
