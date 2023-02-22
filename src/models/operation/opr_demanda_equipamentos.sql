@@ -12,8 +12,16 @@ with cte_info_eventos as (
             nome_evento,
             cod_contrato,
             cod_evento,
-            dt_inicio_evento::date as dt_inicio_evento,
-            dt_fim_evento::date as dt_fim_evento,
+            case
+                when dt_inicio_evento::date >= current_date + interval '5 years' then null
+                when dt_inicio_evento::date < '2022-01-01'::date then null
+                else dt_inicio_evento::date
+            end as dt_inicio_evento,
+            case
+                when dt_fim_evento::date >= current_date + interval '5 years' then null
+                when dt_fim_evento::date < '2022-01-01'::date then null
+                else dt_fim_evento::date
+            end as dt_fim_evento,
             trim(split_part(split_part(file_name, '/', 9), '.', 2)) as ano_ref,
             trim(split_part(split_part(file_name, '/', 9), '.', 1)) as mes_ref,
             trim(split_part(split_part(file_name, '/', 9), '.', 4)) as sem_ref,
@@ -27,8 +35,16 @@ with cte_info_eventos as (
             nome_evento,
             cod_contrato,
             cod_evento,
-            dt_inicio_evento::date as dt_inicio_evento,
-            dt_fim_evento::date as dt_fim_evento,
+            case
+                when dt_inicio_evento::date >= current_date + interval '5 years' then null
+                when dt_inicio_evento::date < '2022-01-01'::date then null
+                else dt_inicio_evento::date
+            end as dt_inicio_evento,
+            case
+                when dt_fim_evento::date >= current_date + interval '5 years' then null
+                when dt_fim_evento::date < '2022-01-01'::date then null
+                else dt_fim_evento::date
+            end as dt_fim_evento,
             trim(split_part(split_part(file_name, '/', 9), '.', 2)) as ano_ref,
             trim(split_part(split_part(file_name, '/', 9), '.', 1)) as mes_ref,
             trim(split_part(split_part(file_name, '/', 9), '.', 4)) as sem_ref,
