@@ -138,4 +138,4 @@ select
     {{ normalize_null_values('uniforme_m', 'bigint') }} as uniforme_m,
     {{ normalize_null_values('uniforme_p', 'bigint') }} as uniforme_p
 from {{ ref('opr_dev__planejamento_pivot') }}
-where lista = 'FEV.23.SEMANA.3'
+where lista = 'FEV.23.SEMANA.4'
