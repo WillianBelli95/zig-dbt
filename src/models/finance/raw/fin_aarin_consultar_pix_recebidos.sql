@@ -25,7 +25,7 @@ select
         e2eid as id_recebimento,
         cobrancaid as id_cobranca,
         {{normalize_null_values('valor','float') }} as valor_cobranca_aarin,
-        {{normalize_null_values('horario','datetime') }} - interval '3 hours' as horario,
+        {{normalize_null_values('horario','datetime') }}  as horario,
         infopagador,
         report_account,
         py_timestamp
