@@ -140,7 +140,8 @@ with cte_buyer_payments as (
     select
         rfd_transaction_products.transactionid,
         rfd_transaction_products."date",
-        listagg(rfd_products.name, ', ') within group (order by rfd_products.name) as products
+        listagg(rfd_products.name, ', ') within group (order by rfd_products.id) as products, 
+        listagg(rfd_products.id, ', ') within group (order by rfd_products.id) as product_id
     from
         {{ ref('rfd_transaction_products')}}
     join
