@@ -1,8 +1,6 @@
 {{
 	config(
-		materialized= "incremental",
-        unique_key="dbt_id",
-        tags=["daily"]
+		tags=["daily"]
 	)
 }}
 
