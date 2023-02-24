@@ -2,6 +2,7 @@
 select 
 		distinct
 	     upper(rfd_places."name") as estabelecimento
+		,rfd_places.id as placeid
 		, upper(rfd_events.name) as evento
     	, placelogo
     	, max(rfd_events.beginat::date - interval '3 hours')::date as data
@@ -36,7 +37,9 @@ where 1 = 1
 and 
 	rfd_recharge_rescue_operations.isdeleted = 'false'
 
-group by rfd_places.name, 
+group by 
+		rfd_places.name,
+		rfd_places.id,  
 		rfd_events.name,
         placelogo,
         slug,
