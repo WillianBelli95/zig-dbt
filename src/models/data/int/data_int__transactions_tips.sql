@@ -136,12 +136,11 @@ with cte_buyer_payments as (
     group by
         1, 2, 3, 4, 5
 )
-, cte_products as (
+, cte_products_ids as (
     select
         rfd_transaction_products.transactionid,
         rfd_transaction_products."date",
-        listagg(rfd_products.name, ', ') within group (order by rfd_products.id) as products, 
-        listagg(rfd_products.id, ', ') within group (order by rfd_products.id) as product_id
+        listagg(rfd_products.id, ', ') within group (order by rfd_products.id) as products_id 
     from
         {{ ref('rfd_transaction_products')}}
     join
@@ -150,6 +149,20 @@ with cte_buyer_payments as (
         rfd_transaction_products.productid = rfd_products.id
     group by
         1, 2
+)
+, cte_products as (
+        select 
+                cte_products_ids.*, 
+                rfd_products.name as procucts 
+        from 
+                cte_products_ids
+        join
+
+                {{ ref('rfd_products')}}
+        on
+        cte_products_ids.products_id = rfd_products.id
+
+
 )
 select
     *
