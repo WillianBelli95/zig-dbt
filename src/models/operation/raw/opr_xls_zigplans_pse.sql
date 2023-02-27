@@ -14,6 +14,11 @@ with cte_table as (
 select
         item,
         {{normalize_null_values('solicitacao', 'int')}} as solicitacao,
+        {{normalize_null_values('saida', 'int')}} as saida,
+        {{normalize_null_values('retornooperacao', 'int')}} as retornooperacao,
+        {{normalize_null_values('avaria', 'int')}} as avaria,
+        {{normalize_null_values('conferestoque', 'int')}} as conferestoque,
+        {{normalize_null_values('avaria_adic', 'int')}} as avaria_adic,
         file_name,
         rev,
         py_timestamp
