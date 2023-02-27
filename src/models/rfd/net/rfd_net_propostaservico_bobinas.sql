@@ -3,8 +3,7 @@
 		materialized="incremental",
 		unique_key=["Proposta_ID"],
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["netpdv", "hourly"],
-        enabled=false
+        tags=["netpdv", "hourly"]
 	)
 }}
 
@@ -15,7 +14,7 @@ with cte_table as (
     select
         *,
         row_number() over(
-            partition by "Proposta_ID""
+            partition by "Proposta_ID"
             order by
                 dms_timestamp desc
             {%- if is_column_present(source_schema, source_table, 'op') > 0 %}

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: spectrum
+    tables:
+      - name: lnd_zen_tickets
+      - name: lnd_zen_users
+      - name: lnd_zen_organizations
+      - name: lnd_zen_ticket_metrics
+      

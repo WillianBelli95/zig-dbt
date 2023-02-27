@@ -3,13 +3,12 @@
 		materialized="incremental",
 		unique_key=["Proposta_ID"],
         post_hook="delete from {{this}} where op = 'D'",
-        tags=["netpdv", "hourly"],
-        enabled=false
+        tags=["netpdv", "hourly"]
 	)
 }}
 
 {%- set source_schema = 'spectrum' -%}
-{%- set source_table = 'lnd_net_propostaservico_passagem' -%}
+{%- set source_table = 'lnd_net_propostaservico_passagem_ec97c751a9bf4ad5705e822ff0ac5c35' -%}
 
 with cte_table as (
     select

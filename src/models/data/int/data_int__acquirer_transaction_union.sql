@@ -117,7 +117,7 @@ select
     else 'VALIDAR'
     end as acquirer
     , (rfd_events.beginat - interval '3 hours')::date as beginat
-    , rfd_pix_payments.createdat --"date"
+    , rfd_pix_payments.createdat - interval '3 hours' --"date"
     , True as hassucceded
     , rfd_pix_payments.e2eid as nsu
     , null as authorization_code

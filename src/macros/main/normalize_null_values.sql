@@ -10,6 +10,7 @@
         when ' ' then null
         when '-' then null
         when '"' then null
+        when '"N/A"' then null
     {%- if dtype == 'int' %}
         else nullif(regexp_replace({{ column_name }}, '[^0-9.-]', '', 1, 'ip'), '')
     end::float::int

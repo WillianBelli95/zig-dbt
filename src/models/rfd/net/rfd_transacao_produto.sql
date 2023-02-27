@@ -15,6 +15,8 @@ with cte_table as (
         dms_timestamp::datetime as dms_timestamp
     from {{ ref('rfd_net_transacao') }}
     where 1=1
+        and partition_0 = '2023'
+        and partition_1 = '02'
     {% if is_incremental() %}
         and dms_timestamp::datetime >= (select max(dms_timestamp) from {{ this }})
     {% endif %}

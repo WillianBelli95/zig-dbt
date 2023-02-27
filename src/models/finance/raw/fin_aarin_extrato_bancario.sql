@@ -1,6 +1,7 @@
 {{
     config(        
         materialized="incremental",
+        tags=['concil'],
         unique_key = 'id'
     )
 }}
@@ -28,7 +29,7 @@ with cte_table as (
 
 select 
         id,
-        {{normalize_null_values('data', 'datetime')}} as "data",
+        {{normalize_null_values('data', 'datetime')}}  as "data",
         natureza,
         {{normalize_null_values('valor', 'float')}} / 100.00 as valor,
         tipo,

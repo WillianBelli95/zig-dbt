@@ -1,3 +1,9 @@
+{{
+	config(
+		tags=["hourly"]
+	)
+}}
+
 select 
 	rfd_organizations.id as client_id,
 	rfd_places.id as place_id,
